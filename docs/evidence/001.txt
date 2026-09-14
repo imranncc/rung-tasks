@@ -1,0 +1,15 @@
+Parse reminder offsets and show their lead time
+
+Decision file    ../checks/001-parse-reminder-offsets-and-show-their-lead-time.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 2 tests in 0 suites passed
+
+Files under review
+Package.swift    6b8c797cd542fd427a5b884028feff9d3fca31cdeb3591128f4563389bc9414b
+Shared/Util/Trigger.swift    9d9df1ef8e17c75e5173572fc9f323efaf87f7c5669c37262ba854295e5f5e93
+Tests/RungTests.swift    85d2e74be20ed1e83c7aadb9ebccf1c15d1392fe27626f5bf9b73879a52aa1d9
+
+Scope
+Retest with a second locale and a clean development store.
