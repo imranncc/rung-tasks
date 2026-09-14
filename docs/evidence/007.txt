@@ -1,0 +1,14 @@
+Exclude completed tasks inside the reminder selector
+
+Decision file    ../checks/007-exclude-completed-tasks-inside-the-reminder-selector.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 61 tests in 4 suites passed
+
+Files under review
+Shared/Notifications/NotificationScheduler.swift    ce44fa598c1eb48dd3fbfaa915f207edf95155e6e91475a97c5f5fc4bae73f40
+Tests/RungTests.swift    ea07920719532e7ab974f3ab325e0629baa12fa6e7cdd84e44f97f8ec7bdd00a
+
+Scope
+Check delivery and signed integrations separately.

@@ -1,0 +1,19 @@
+Merge deadline imports with the bounded reminder window
+
+Decision file    ../checks/011-merge-deadline-imports-with-the-bounded-reminder-window.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 92 tests in 5 suites passed
+
+Files under review
+Shared/Model/TaskItem.swift    2583770b2f667b44d7a4f59e589f6e4200cb4d0b923c92c32a0a9c6407a024fd
+Shared/Notifications/NotificationScheduler.swift    f89bbc586e9e9d6ac4780dceb3886461b6730431e866026f1242d2fe9ae2718e
+Tests/NotificationTextTests.swift    7bd4f7ea4d724bcc6c5786619c95764af4cbd6d817640b77287d02658fec717c
+Tests/PromptCutoff.swift    13f31968ad67dbfd3cda844234b6f8c700e1d6a4362eb9eba9f74ecfb5bae9f6
+Tests/RungTests.swift    ea07920719532e7ab974f3ab325e0629baa12fa6e7cdd84e44f97f8ec7bdd00a
+Tests/ScheduleAskTests.swift    c15b7777126640b0464be2fd3fd5ab2ef041aad595151c9749751e15d7dcc88a
+Tests/WindowOrder.swift    0632cc8b702cc525eb7cefbbc8d31f726b796406125b4b6df1dd568a51446f95
+
+Scope
+Check delivery and signed integrations separately.
