@@ -1,0 +1,14 @@
+Stop time prompts when the next morning misses the deadline
+
+Decision file    ../checks/009-stop-time-prompts-when-the-next-morning-misses-the-deadline.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 63 tests in 4 suites passed
+
+Files under review
+Shared/Model/TaskItem.swift    2583770b2f667b44d7a4f59e589f6e4200cb4d0b923c92c32a0a9c6407a024fd
+Tests/PromptCutoff.swift    13f31968ad67dbfd3cda844234b6f8c700e1d6a4362eb9eba9f74ecfb5bae9f6
+
+Scope
+Check delivery and signed integrations separately.

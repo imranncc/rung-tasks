@@ -159,7 +159,9 @@ public final class TaskItem {
             if at9 <= now {
                 guard due > now, let today = cal.date(bySettingHour: 9, minute: 0, second: 0, of: now)
                 else { return nil }
-                return today > now ? today : cal.date(byAdding: .day, value: 1, to: today)
+                let next = today > now ? today : cal.date(byAdding: .day, value: 1, to: today)
+                guard let next, next < due else { return nil }
+                return next
             }
             return at9
         }

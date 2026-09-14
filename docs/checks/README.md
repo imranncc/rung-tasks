@@ -10,3 +10,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Select upcoming alerts and scheduling questions in one window](006-select-upcoming-alerts-and-scheduling-questions-in-one-window.md) · [Evidence](../evidence/006.txt)
 - [Exclude completed tasks inside the reminder selector](007-exclude-completed-tasks-inside-the-reminder-selector.md) · [Evidence](../evidence/007.txt)
 - [Keep tied alerts stable and spend each request slot once](008-keep-tied-alerts-stable-and-spend-each-request-slot-once.md) · [Evidence](../evidence/008.txt)
+- [Stop time prompts when the next morning misses the deadline](009-stop-time-prompts-when-the-next-morning-misses-the-deadline.md) · [Evidence](../evidence/009.txt)
