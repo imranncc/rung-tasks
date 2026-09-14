@@ -1,0 +1,17 @@
+Open a shared task schema and repair duplicate collections
+
+Decision file    ../checks/005-open-a-shared-task-schema-and-repair-duplicate-collections.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 28 tests in 2 suites passed
+
+Files under review
+Shared/Model/Conversation.swift    6a3649ff9554ad2583805d909ed00c4916dad57f5173a67089cd96fd70c10aa0
+Shared/Store/Reconcile.swift    3d1623c21fbeed1f498fc1030ea47d14ac2a768669b4366c37719771f137531f
+Shared/Store/RungStore.swift    5712e69bdc9b871ab023ddee324fd1c79073751bd4314300beb109971df8ab26
+Tests/ReconcileTaskTests.swift    29581ddbd4db4b2a68821b371cdc7ac428a9389a6c2e711c1fe58d9e4b902ed0
+Tests/ReconcileTests.swift    baf9a83dd85abb73549b795151eadd0e6f69a280eccb7da7398ec08ffb24f837
+
+Scope
+Retest with a second locale and a clean development store.

@@ -6,3 +6,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Match five reminder ladders by their offsets](002-match-five-reminder-ladders-by-their-offsets.md) · [Evidence](../evidence/002.txt)
 - [Advance weekday reminders across the weekend](003-advance-weekday-reminders-across-the-weekend.md) · [Evidence](../evidence/003.txt)
 - [Apply saved schedules and roll recurring tasks forward](004-apply-saved-schedules-and-roll-recurring-tasks-forward.md) · [Evidence](../evidence/004.txt)
+- [Open a shared task schema and repair duplicate collections](005-open-a-shared-task-schema-and-repair-duplicate-collections.md) · [Evidence](../evidence/005.txt)
