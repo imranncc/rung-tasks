@@ -1,0 +1,14 @@
+Keep tied alerts stable and spend each request slot once
+
+Decision file    ../checks/008-keep-tied-alerts-stable-and-spend-each-request-slot-once.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 62 tests in 4 suites passed
+
+Files under review
+Shared/Notifications/NotificationScheduler.swift    f89bbc586e9e9d6ac4780dceb3886461b6730431e866026f1242d2fe9ae2718e
+Tests/WindowOrder.swift    0632cc8b702cc525eb7cefbbc8d31f726b796406125b4b6df1dd568a51446f95
+
+Scope
+Check delivery and signed integrations separately.

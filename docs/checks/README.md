@@ -9,3 +9,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Open a shared task schema and repair duplicate collections](005-open-a-shared-task-schema-and-repair-duplicate-collections.md) · [Evidence](../evidence/005.txt)
 - [Select upcoming alerts and scheduling questions in one window](006-select-upcoming-alerts-and-scheduling-questions-in-one-window.md) · [Evidence](../evidence/006.txt)
 - [Exclude completed tasks inside the reminder selector](007-exclude-completed-tasks-inside-the-reminder-selector.md) · [Evidence](../evidence/007.txt)
+- [Keep tied alerts stable and spend each request slot once](008-keep-tied-alerts-stable-and-spend-each-request-slot-once.md) · [Evidence](../evidence/008.txt)

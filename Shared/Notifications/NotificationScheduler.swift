@@ -230,6 +230,7 @@ public final class NotificationScheduler {
     nonisolated static func window(from tasks: [TaskItem],
                                    now: Date = .now,
                                    budget: Int = NotificationScheduler.budget) -> [Item] {
+        guard budget > 0 else { return [] }
         var all: [Item] = []
         for task in tasks where !task.isCompleted {
             guard let due = task.dueDate else { continue }
@@ -264,7 +265,12 @@ public final class NotificationScheduler {
                 kind: .question))
         }
 
-        return all.sorted { $0.fireDate < $1.fireDate }.prefix(budget).map { $0 }
+        var seen = Set<String>()
+        let ordered = all.sorted {
+            if $0.fireDate == $1.fireDate { return $0.identifier < $1.identifier }
+            return $0.fireDate < $1.fireDate
+        }
+        return Array(ordered.filter { seen.insert($0.identifier).inserted }.prefix(budget))
     }
 
     /// Asked in the words of whatever is actually missing.
