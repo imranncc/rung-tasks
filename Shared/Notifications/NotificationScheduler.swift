@@ -231,7 +231,7 @@ public final class NotificationScheduler {
                                    now: Date = .now,
                                    budget: Int = NotificationScheduler.budget) -> [Item] {
         var all: [Item] = []
-        for task in tasks {
+        for task in tasks where !task.isCompleted {
             guard let due = task.dueDate else { continue }
             let triggers = task.triggers
             let nearest = triggers.last?.minutesBefore

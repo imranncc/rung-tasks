@@ -55,8 +55,7 @@ import Foundation
     done.apply(.quiz)
     done.isCompleted = true
     #expect(NotificationScheduler.window(from: [past]).isEmpty)
-    // `window` trusts the caller to filter completed; the fetch predicate does it.
-    #expect(NotificationScheduler.window(from: [done]).isEmpty == false)
+    #expect(NotificationScheduler.window(from: [done]).isEmpty)
 }
 
 /// There is deliberately no per-task cap. iOS limits PENDING notifications to

@@ -8,3 +8,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Apply saved schedules and roll recurring tasks forward](004-apply-saved-schedules-and-roll-recurring-tasks-forward.md) · [Evidence](../evidence/004.txt)
 - [Open a shared task schema and repair duplicate collections](005-open-a-shared-task-schema-and-repair-duplicate-collections.md) · [Evidence](../evidence/005.txt)
 - [Select upcoming alerts and scheduling questions in one window](006-select-upcoming-alerts-and-scheduling-questions-in-one-window.md) · [Evidence](../evidence/006.txt)
+- [Exclude completed tasks inside the reminder selector](007-exclude-completed-tasks-inside-the-reminder-selector.md) · [Evidence](../evidence/007.txt)
