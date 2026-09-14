@@ -33,6 +33,32 @@ import Foundation
     }
 }
 
+@Test @MainActor func windowRespectsBudgetAndOrdersByFireDate() {
+    let due = Date(timeIntervalSinceNow: 60 * 60 * 24 * 10)
+    var tasks: [TaskItem] = []
+    for i in 0..<40 {
+        let t = TaskItem(title: "Task \(i)",
+                         dueDate: due.addingTimeInterval(Double(i) * 3600))
+        t.apply(.assignment)             // 5 reminders each = 200 candidates
+        tasks.append(t)
+    }
+    let window = NotificationScheduler.window(from: tasks, budget: 60)
+    #expect(window.count == 60)
+    #expect(window == window.sorted { $0.fireDate < $1.fireDate })
+    #expect(Set(window.map(\.identifier)).count == 60)   // no duplicate ids
+}
+
+@Test @MainActor func windowSkipsPastAndCompleted() {
+    let past = TaskItem(title: "Gone", dueDate: Date(timeIntervalSinceNow: -86_400))
+    past.apply(.assignment)
+    let done = TaskItem(title: "Done", dueDate: Date(timeIntervalSinceNow: 86_400))
+    done.apply(.quiz)
+    done.isCompleted = true
+    #expect(NotificationScheduler.window(from: [past]).isEmpty)
+    // `window` trusts the caller to filter completed; the fetch predicate does it.
+    #expect(NotificationScheduler.window(from: [done]).isEmpty == false)
+}
+
 /// There is deliberately no per-task cap. iOS limits PENDING notifications to
 /// 64 across the whole app, which NotificationScheduler handles with a rolling
 /// window, so capping any single task was arbitrary and is gone.

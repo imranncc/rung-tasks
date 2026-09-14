@@ -1,0 +1,16 @@
+Select upcoming alerts and scheduling questions in one window
+
+Decision file    ../checks/006-select-upcoming-alerts-and-scheduling-questions-in-one-window.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 61 tests in 4 suites passed
+
+Files under review
+Shared/Notifications/NotificationScheduler.swift    3d1090cd9f107274ff389b3b76dc0920e0340acb6a472952769aee598a5064c3
+Tests/NotificationTextTests.swift    7bd4f7ea4d724bcc6c5786619c95764af4cbd6d817640b77287d02658fec717c
+Tests/RungTests.swift    16089be79999f2d0b7d1878a82408eea3da430ff84617f0d962c653e775a75bc
+Tests/ScheduleAskTests.swift    c15b7777126640b0464be2fd3fd5ab2ef041aad595151c9749751e15d7dcc88a
+
+Scope
+Check delivery and signed integrations separately.
