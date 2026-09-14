@@ -1,0 +1,14 @@
+Advance weekday reminders across the weekend
+
+Decision file    ../checks/003-advance-weekday-reminders-across-the-weekend.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 5 tests in 0 suites passed
+
+Files under review
+Shared/Model/RepeatRule.swift    1234694b7494b54af3f1917fc3cde1bb0fd7ac033b373be91aec60c1244ef71c
+Tests/CalendarRule.swift    764875accfd3d29c049c639154e79304e974076a5ba3e5801f9f2315a0e9f5fa
+
+Scope
+Retest with a second locale and a clean development store.

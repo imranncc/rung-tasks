@@ -4,3 +4,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 
 - [Parse reminder offsets and show their lead time](001-parse-reminder-offsets-and-show-their-lead-time.md) · [Evidence](../evidence/001.txt)
 - [Match five reminder ladders by their offsets](002-match-five-reminder-ladders-by-their-offsets.md) · [Evidence](../evidence/002.txt)
+- [Advance weekday reminders across the weekend](003-advance-weekday-reminders-across-the-weekend.md) · [Evidence](../evidence/003.txt)
