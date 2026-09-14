@@ -19,3 +19,16 @@ import Foundation
     #expect(Trigger(minutesBefore: 1440).label == "1 day early")
     #expect(Trigger(minutesBefore: 2880).label == "2 days early")
 }
+@Test func laddersMatchPresetOffsets() {
+    let fixtures: [(String, [Int])] = [
+        ("assignment",   [2880, 1440, 1080, 720, 60]),
+        ("quiz",         [720, 480, 180, 60]),
+        ("reflection",   [1800, 1440, 720, 480, 180]),
+        ("presentation", [4320, 2880, 1440, 1080, 720]),
+        ("longlead",     [7200, 4320, 1800, 480, 0]),
+    ]
+    for (id, minutes) in fixtures {
+        let triggers = minutes.map(Trigger.init(minutesBefore:))
+        #expect(Ladder.matching(triggers)?.id == id)
+    }
+}

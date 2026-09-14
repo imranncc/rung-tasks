@@ -1,0 +1,15 @@
+Match five reminder ladders by their offsets
+
+Decision file    ../checks/002-match-five-reminder-ladders-by-their-offsets.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 4 tests in 0 suites passed
+
+Files under review
+Shared/Model/Ladder.swift    2cc7cfa7be8177792be4d940004a28f094cc8191c9d64671fb8d1f6835ea6cdb
+Tests/LadderLookup.swift    1683cbd77c0ec76e8474b1b187d5438d2fa64f7f1001ee6fda9932e495f9003a
+Tests/RungTests.swift    1bca3cc662585f39c619fa3d2a2a99c74b7065bc00848f1fb98bb390596cd1c9
+
+Scope
+Retest with a second locale and a clean development store.
