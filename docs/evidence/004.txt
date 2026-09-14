@@ -1,0 +1,16 @@
+Apply saved schedules and roll recurring tasks forward
+
+Decision file    ../checks/004-apply-saved-schedules-and-roll-recurring-tasks-forward.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 7 tests in 0 suites passed
+
+Files under review
+Shared/Model/LadderPreset.swift    b86458a1dd3a5894de15889098fe14055183cfd966f035d3f232b11ae91dd63a
+Shared/Model/TaskItem.swift    89dc87ebc4eef08ba0d64847abf5a7c8a5aaee951287181a92c1be12caecf62e
+Tests/Occurrence.swift    bbe9260a127e0cfaefefd0a0ee3e91386dc1f2073259d857c16c4e1789797fdb
+Tests/RungTests.swift    99759a2414ac770b3fa036083a06fb1c0c781e409c546cc37391b3de9ff65258
+
+Scope
+Retest with a second locale and a clean development store.

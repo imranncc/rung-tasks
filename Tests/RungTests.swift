@@ -32,3 +32,12 @@ import Foundation
         #expect(Ladder.matching(triggers)?.id == id)
     }
 }
+
+/// There is deliberately no per-task cap. iOS limits PENDING notifications to
+/// 64 across the whole app, which NotificationScheduler handles with a rolling
+/// window, so capping any single task was arbitrary and is gone.
+@Test @MainActor func aTaskTakesAsManyRemindersAsTheDeadlineWarrants() {
+    let t = TaskItem(title: "Uncapped", dueDate: .now.addingTimeInterval(86_400))
+    t.triggers = (1...20).map { Trigger(minutesBefore: $0 * 60) }
+    #expect(t.triggers.count == 20)
+}
