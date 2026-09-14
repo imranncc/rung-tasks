@@ -1,0 +1,13 @@
+Refresh reminders after cloud imports
+
+Decision file    ../checks/013-refresh-reminders-after-cloud-imports.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 94 tests in 5 suites passed
+
+Files under review
+Shared/Store/CloudSync.swift    6860408a532444292c7aa00cf658c30bc1b123e9fd82948f429c07f789b14d62
+
+Scope
+Check delivery and signed integrations separately.
