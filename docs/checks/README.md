@@ -7,3 +7,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Advance weekday reminders across the weekend](003-advance-weekday-reminders-across-the-weekend.md) · [Evidence](../evidence/003.txt)
 - [Apply saved schedules and roll recurring tasks forward](004-apply-saved-schedules-and-roll-recurring-tasks-forward.md) · [Evidence](../evidence/004.txt)
 - [Open a shared task schema and repair duplicate collections](005-open-a-shared-task-schema-and-repair-duplicate-collections.md) · [Evidence](../evidence/005.txt)
+- [Import corrected deadlines without duplicating tasks](010-import-corrected-deadlines-without-duplicating-tasks.md) · [Evidence](../evidence/010.txt)

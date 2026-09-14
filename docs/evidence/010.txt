@@ -1,0 +1,15 @@
+Import corrected deadlines without duplicating tasks
+
+Decision file    ../checks/010-import-corrected-deadlines-without-duplicating-tasks.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 57 tests in 3 suites passed
+
+Files under review
+Shared/Import/TaskImport.swift    95113d04c08bded8a41e81ec3cbb92c3400d10f3dbdbdbc8afd884172c3e5886
+Shared/Util/Palette.swift    3d9386de2d0cd544068a73b955be5558cbcafda284e0df7cdd41baeaf40e764e
+Tests/ImportTests.swift    24b0a294c09b6cb78666250d975b67cbd4606d8be120c369584e22363e334b72
+
+Scope
+Check delivery and signed integrations separately.
