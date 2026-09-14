@@ -13,3 +13,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Stop time prompts when the next morning misses the deadline](009-stop-time-prompts-when-the-next-morning-misses-the-deadline.md) · [Evidence](../evidence/009.txt)
 - [Import corrected deadlines without duplicating tasks](010-import-corrected-deadlines-without-duplicating-tasks.md) · [Evidence](../evidence/010.txt)
 - [Merge deadline imports with the bounded reminder window](011-merge-deadline-imports-with-the-bounded-reminder-window.md) · [Evidence](../evidence/011.txt)
+- [Parse trailing dates without eating numbers in task titles](012-parse-trailing-dates-without-eating-numbers-in-task-titles.md) · [Evidence](../evidence/012.txt)

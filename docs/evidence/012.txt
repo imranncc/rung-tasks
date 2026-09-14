@@ -1,0 +1,14 @@
+Parse trailing dates without eating numbers in task titles
+
+Decision file    ../checks/012-parse-trailing-dates-without-eating-numbers-in-task-titles.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 94 tests in 5 suites passed
+
+Files under review
+Shared/Util/DateRecognition.swift    d81336d5a3a5ac14e4c2ea63ff46cf232100ae0f21dd7337a3bfca61701005e4
+Tests/RungTests.swift    074f43ad74377307acc43cf29bb7a2f7389fed4cf62a9732598478b8e2986faa
+
+Scope
+Check delivery and signed integrations separately.

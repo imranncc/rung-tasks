@@ -66,3 +66,14 @@ import Foundation
     t.triggers = (1...20).map { Trigger(minutesBefore: $0 * 60) }
     #expect(t.triggers.count == 20)
 }
+
+@Test func dateRecognitionStripsTrailingDate() {
+    let r = DateRecognition.parse("NOVA - Quiz 7 friday 10pm")
+    #expect(r.cleanedTitle == "NOVA - Quiz 7")
+    #expect(r.date != nil)
+}
+
+@Test func dateRecognitionLeavesMidSentenceNumbersAlone() {
+    let r = DateRecognition.parse("Lab 3 Report")
+    #expect(r.cleanedTitle == "Lab 3 Report")
+}
