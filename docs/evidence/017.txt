@@ -1,0 +1,20 @@
+Merge widget completion with task proposals
+
+Decision file    ../checks/017-merge-widget-completion-with-task-proposals.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 158 tests in 10 suites passed
+
+Files under review
+Shared/Util/Color+Hex.swift    b24a851177b75e856a2ee3a06cef9554dc9535664df4c995acfbc27d4d5e1b01
+Shared/Util/Surfaces.swift    a09a81ff434a6629c8048ac35cd7cee8d853e6cb86dc708dd5da321ff99d8dc6
+Shared/Widget/WidgetData.swift    74d7df8952d7e26fd8d252fd9801fdf282adfd4aaea54fb0e159a42ace86d665
+Shared/Widget/WidgetOptions.swift    67b592c6eb69151fcf5c54d054d562c2e70b4aa03fba9438dd4531345f07ca31
+Shared/Widget/WidgetSnapshot.swift    1e9f8b13cd8c10aad7faaa2d283c35690dd04544e6db58c4692f4c71a7d322fa
+Shared/Widget/WidgetSurface.swift    1133fcaa13f7610432d15f3ad3dca352c8a97943d4ed5284c65618a1fec64470
+Tests/CompletionClearsTests.swift    d7dd3b5580b9bf208841d1f79e7d601ddee8510dca22d3cc423d3dc2a9de08ae
+Tests/WidgetTests.swift    8495ab305509c2fb60f8251553c750186b07dbf77b6cdad276961b48a9adab34
+
+Scope
+Check delivery and signed integrations separately.
