@@ -1,0 +1,22 @@
+Review task proposals and restore unfinished conversations
+
+Decision file    ../checks/016-review-task-proposals-and-restore-unfinished-conversations.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 143 tests in 8 suites passed
+
+Files under review
+Shared/AI/AssistChange.swift    5820bd10ea85cfd505429cf529880abec9cacaf3b34f60dd30a5c8b3dc426f1d
+Shared/AI/AssistEngine.swift    e5a46c2b7ea6aab1bfa0bdc2dc102b23050c25a6338af7ebee169902cf80d830
+Shared/AI/AssistModels.swift    0f0934dc1d175eba506e73c893ef3e18dbc830f3462a694435af051227000571
+Shared/AI/AssistTools.swift    e0990daa590677b192e0afa12d8d7ff18e23a8a0ba5d5224964e569f5aeb2c32
+Shared/AI/AttachmentStore.swift    c56ad6f4f8505fafe41b86808ff5a25f7e519aed2559144c765f7014035a4d67
+Shared/AI/ChangeApplier.swift    4552d29975b991890d6898a6ffcc490e99d0fef09104e50264845b64f219f2e5
+Shared/AI/ContextProfile.swift    63b6b19d78c19a6c07daed9974ec16e7cd1a94cc4327d1fdd55fc9d1968dbf5e
+Shared/AI/Gatekeeper.swift    372ddf7d02e56af579e8eea2afb78aaced8a57ca5cec65fe9b395489e3966f21
+Shared/AI/ThreadStore.swift    5f797e608dcc93434275a5afdf6b6772a715a630c00b62fef7b47134728dad7d
+Tests/AssistTests.swift    2547381e64ab93e01f59ebda1a28d0c029535a81ccacfdc12856d785d23c78b3
+
+Scope
+Check delivery and signed integrations separately.
