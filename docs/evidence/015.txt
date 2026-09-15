@@ -1,0 +1,15 @@
+Translate provider messages without sending a live request
+
+Decision file    ../checks/015-translate-provider-messages-without-sending-a-live-request.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 103 tests in 6 suites passed
+
+Files under review
+Shared/AI/AssistProvider.swift    2a2f59d8572ea38600c4f5c8819d180211df8f832ae21799cb27f3c520f00000
+Shared/AI/Keychain.swift    ef3540b8ff3ba9e3b987d9357ea913bd1517a268bcc0af54612411967859e2fc
+Tests/ProviderTests.swift    8a32e83d4485d4bc7b2e9a2f0931bb8273a253127bddc7e86ac2f37596294835
+
+Scope
+Check delivery and signed integrations separately.

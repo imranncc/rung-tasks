@@ -15,3 +15,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Merge deadline imports with the bounded reminder window](011-merge-deadline-imports-with-the-bounded-reminder-window.md) · [Evidence](../evidence/011.txt)
 - [Parse trailing dates without eating numbers in task titles](012-parse-trailing-dates-without-eating-numbers-in-task-titles.md) · [Evidence](../evidence/012.txt)
 - [Refresh reminders after cloud imports](013-refresh-reminders-after-cloud-imports.md) · [Evidence](../evidence/013.txt)
+- [Translate provider messages without sending a live request](015-translate-provider-messages-without-sending-a-live-request.md) · [Evidence](../evidence/015.txt)
