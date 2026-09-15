@@ -1,0 +1,14 @@
+Reject blank or partially numeric deadline strings
+
+Decision file    ../checks/020-reject-blank-or-partially-numeric-deadline-strings.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 159 tests in 10 suites passed
+
+Files under review
+Shared/Import/TaskImport.swift    6f0cae501d84e369adb2f9191fde2cb9eb642b73ec20b8d0653ab864898fe222
+Tests/DateShape.swift    60f8df5480cf32bf16c7613998c1aa77c77c8dabb417d6aec6884819ce7d5914
+
+Scope
+Check delivery and signed integrations separately.

@@ -214,7 +214,9 @@ public enum TaskImporter {
     /// adding seconds to a reference date: America/Toronto loses an hour on
     /// 1 November, and "23:59" has to stay 23:59 on both sides of it.
     static func parseDue(_ text: String, zone: TimeZone) -> (date: Date, allDay: Bool)? {
-        let parts = text.split(separator: " ", maxSplits: 1).map(String.init)
+        let input = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard input.wholeMatch(of: /[0-9]{4}-[0-9]{2}-[0-9]{2}( [0-9]{2}:[0-9]{2})?/) != nil else { return nil }
+        let parts = input.split(separator: " ", maxSplits: 1).map(String.init)
         let ymd = parts[0].split(separator: "-").compactMap { Int($0) }
         guard ymd.count == 3 else { return nil }
 
