@@ -19,3 +19,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Translate provider messages without sending a live request](015-translate-provider-messages-without-sending-a-live-request.md) · [Evidence](../evidence/015.txt)
 - [Review task proposals and restore unfinished conversations](016-review-task-proposals-and-restore-unfinished-conversations.md) · [Evidence](../evidence/016.txt)
 - [Merge widget completion with task proposals](017-merge-widget-completion-with-task-proposals.md) · [Evidence](../evidence/017.txt)
+- [Capture spoken task descriptions with explicit permission](018-capture-spoken-task-descriptions-with-explicit-permission.md) · [Evidence](../evidence/018.txt)

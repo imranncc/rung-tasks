@@ -1,0 +1,13 @@
+Capture spoken task descriptions with explicit permission
+
+Decision file    ../checks/018-capture-spoken-task-descriptions-with-explicit-permission.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 158 tests in 10 suites passed
+
+Files under review
+Shared/Voice/Dictation.swift    59bb05772dd7df53cf47163c7ba98d60b031769a9a55804efb754231add26524
+
+Scope
+Check delivery and signed integrations separately.
