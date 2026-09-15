@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- Required from 1 May 2024: an app that uses a "required reason" API and does
+       not declare it here is rejected by App Store Connect before review even
+       begins. Rung reaches UserDefaults in two ways and nothing else on the list:
+       no file timestamps, no disk space, no boot time, no active keyboard. -->
+  <key>NSPrivacyAccessedAPITypes</key>
+  <array>
+    <dict>
+      <key>NSPrivacyAccessedAPIType</key>
+      <string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+      <key>NSPrivacyAccessedAPITypeReasons</key>
+      <array>
+        <!-- CA92.1: the app's own defaults - appearance, chosen model, recent
+             reminder offsets. -->
+        <string>CA92.1</string>
+        <!-- 1C8F.1: the group suite the app, the widget and the share extension
+             share, which is how the widget knows which page it is on. -->
+        <string>1C8F.1</string>
+      </array>
+    </dict>
+  </array>
+
+  <key>NSPrivacyTracking</key>
+  <false/>
+  <key>NSPrivacyTrackingDomains</key>
+  <array/>
+
+  <!-- Tasks live in the user's own iCloud and never reach a server of ours.
+       Assist is the one exception: when the user runs it, the text and any
+       attachment they chose go to the Anthropic API under the user's own key.
+       Declared as user content, not linked to an identity, app functionality
+       only - never for tracking. -->
+  <key>NSPrivacyCollectedDataTypes</key>
+  <array>
+    <dict>
+      <key>NSPrivacyCollectedDataType</key>
+      <string>NSPrivacyCollectedDataTypeOtherUserContent</string>
+      <key>NSPrivacyCollectedDataTypeLinked</key>
+      <false/>
+      <key>NSPrivacyCollectedDataTypeTracking</key>
+      <false/>
+      <key>NSPrivacyCollectedDataTypePurposes</key>
+      <array>
+        <string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+      </array>
+    </dict>
+  </array>
+</dict>
+</plist>

@@ -1,0 +1,40 @@
+Connect the app, share sheet and widget to one store
+
+Decision file    ../checks/019-connect-the-app-share-sheet-and-widget-to-one-store.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 158 tests in 10 suites passed
+Unsigned build passed for Mac.
+
+Files under review
+App/NotificationRouter.swift    1816664b434640756e06c4ea40a0ee820e758cb268ceb92b0bf856ec99a4ef76
+App/RungApp.swift    3b288c137296f2b548631c45cb7e2e3fe4207e85d32915ba638ca2b1fe3432a1
+App/Views/AddTaskSheet.swift    9f77b14272903c25891ce1d1b858412e10c9539d35a68de02607dc6d37d46de8
+App/Views/AssistView.swift    32f294282705e35ecfddde4e0324cb6e69478b9bca8eb6d2a20efb204bc9e207
+App/Views/AttachmentPreview.swift    4926d9fc1e611203b2fbbbe42c59c5e0564d144537cb49ca0260470d9a64fa50
+App/Views/DueEditor.swift    9d98c200e2aba2b0462e648cc857faa10bab7fe5a40d21ff11979571ee6a6f67
+App/Views/PopoverSizing.swift    b319bbdbb0ce6dec9babc7164eacc1f39b82d5b3a4403fa212d48e0eadc9166f
+App/Views/ReminderEditor.swift    380d34570f5a890ea03bcc8b46b8bedde48a4d54927b420cbcac50efee4932c7
+App/Views/RepeatEditor.swift    66ad298dc8a19df7048e0fa259f49fd53f62eb5bd851a4f4614754ae545c4586
+App/Views/RootView.swift    56a6ce258e0a99412aa75c5552dfbf517e70c3e8014fdb3aa9295b9f0dcb4bc1
+App/Views/SettingsView.swift    624225b6dd8d5e98ad9eaf1f4f625c7092e1f1c2e5e52c435db3359b14ace744
+App/Views/SidebarView.swift    8cbe313e63eab1842f5d99f754056cc5720872dbf0740986cc8da88ba748c0c7
+App/Views/TaskDetailView.swift    8befe07e0f1a4b3e63e6bc22a2b347ff5b954600f047c5b8b026ab44e0d02682
+App/Views/TaskListView.swift    1afe1b5ff81fe02272e4017a03c779a1f296fb41139f53b2cfe5ad5d02bd3807
+Config/PrivacyInfo.xcprivacy    0074a87254179a4f5c158e03a15dd9ab340248518e018ea893c854637e33fefb
+Config/Rung-macOS.entitlements    ae864896a70765b3c0706dd70bd0ed7240595bf5788c3845f84a3f6f52b62623
+Config/Rung.entitlements    44dd70b3867d92bbc3c2c6c854cc487c536e74b1137d4c27c7bc9a2e5a99419e
+Config/RungShare-Info.plist    4f4138625bcb96af47f351853e4aa3ee62d171f7b54b4f225c8afb505ab920aa
+Config/RungShare.entitlements    7a742d01106329ea4b17b9e3f2e635c38e35486cba246d3d9861164fd16ea533
+Config/RungWidget-Info.plist    79c10222813bae5bd3b77e7bf8353fc4fbf16e8011d448bf1fb267497787d069
+Config/RungWidget-macOS.entitlements    4419d511c193151e2f41280efcea8b2226b5eab7c64634884880ca0137bed87d
+Config/RungWidget.entitlements    7efa257ce9cbe37d3f48555920cc3c8aa89e8c916ad4bf1d7d45c79ac2994640
+Share/ShareRoot.swift    ecded459d080cf27ea11321201ccc65f891fa0a84fa12a52d46bc18022800311
+Share/ShareViewController.swift    6b16912c399babb2d5fea81cf40b5bb73ac83978e720df839b0bdadf6c4fe94e
+Share/SharedItems.swift    d6bbfbc9f4a01afbb2f35698d899cdb64a128f660dacb2c6396b1c5cd7507fe1
+Widget/RungWidget.swift    bb3594744b1674e9a78ba998df363f3463b14fccd7be9bd9a1c087412c630f15
+project.yml    1d85853121fd5dcb71de8516d7561a4d5b79089a7c8103d20b0a32eb5c7586e9
+
+Scope
+Check delivery and signed integrations separately.
