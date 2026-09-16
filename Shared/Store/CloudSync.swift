@@ -35,27 +35,22 @@ import SQLite3
 public final class CloudSync: ObservableObject {
     public static let shared = CloudSync()
 
-    @Published public private(set) var lastImport: Date?
-    @Published public private(set) var lastExport: Date?
-    @Published public private(set) var trouble: String?
+    @Published private var progress = SyncProgress()
+    public var lastImport: Date? { progress.received.success }
+    public var lastExport: Date? { progress.sent.success }
+    public var trouble: String? { progress.problem }
     @Published public private(set) var pushing = false
     @Published public private(set) var note: String?
 
     private var watcher: Task<Void, Never>?
 
-    // Remembered across launches. The first version of this panel only knew
-    // about events it had seen since the app opened, so a phone that had not
-    // synced in a week and a phone that had never synced at all both said
-    // "Never" - which is the one distinction the panel exists to make.
-    private static let importKey = "cloud.lastImport"
-    private static let exportKey = "cloud.lastExport"
-    private static let troubleKey = "cloud.lastTrouble"
-
+    // Earlier timestamps included failed attempts. Start a new ledger.
+    private static let ledgerKey = "cloud.success.v2"
     private init() {
-        let defaults = RungStore.defaults
-        lastImport = defaults.object(forKey: Self.importKey) as? Date
-        lastExport = defaults.object(forKey: Self.exportKey) as? Date
-        trouble = defaults.string(forKey: Self.troubleKey)
+        if let data = RungStore.defaults.data(forKey: Self.ledgerKey),
+           let saved = try? JSONDecoder().decode(SyncProgress.self, from: data) {
+            progress = saved
+        }
     }
 
     /// True when this install is actually mirroring. A local-only store is not
@@ -73,22 +68,14 @@ public final class CloudSync: ObservableObject {
                         as? NSPersistentCloudKitContainer.Event,
                       let ended = event.endDate else { continue }
 
+                let failure = event.succeeded ? nil : (event.error.map(Self.describe) ?? "Transfer failed")
                 switch event.type {
-                case .import:
-                    lastImport = ended
-                    RungStore.defaults.set(ended, forKey: Self.importKey)
-                case .export:
-                    lastExport = ended
-                    RungStore.defaults.set(ended, forKey: Self.exportKey)
-                default: break
+                case .import: progress.received.finish(at: ended, failure: failure)
+                case .export: progress.sent.finish(at: ended, failure: failure)
+                default: continue
                 }
-
-                if event.succeeded {
-                    trouble = nil
-                    RungStore.defaults.removeObject(forKey: Self.troubleKey)
-                } else if let error = event.error {
-                    trouble = Self.describe(error)
-                    RungStore.defaults.set(trouble, forKey: Self.troubleKey)
+                if let data = try? JSONEncoder().encode(progress) {
+                    RungStore.defaults.set(data, forKey: Self.ledgerKey)
                 }
 
                 // A deadline that arrived from the phone has no notification on
