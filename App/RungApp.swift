@@ -123,7 +123,8 @@ enum Bootstrap {
                 let key = NSPersistentCloudKitContainer.eventNotificationUserInfoKey
                 guard let event = note.userInfo?[key]
                         as? NSPersistentCloudKitContainer.Event else { continue }
-                if event.type == .import, event.endDate != nil { return }
+                if SyncProgress.acceptsImport(isImport: event.type == .import,
+                                              ended: event.endDate, success: event.succeeded) { return }
             }
         }
         let timer = Task {

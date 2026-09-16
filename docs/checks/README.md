@@ -37,3 +37,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Distinguish an unreadable upload queue from an empty queue](033-distinguish-an-unreadable-upload-queue-from-an-empty-queue.md) · [Evidence](../evidence/033.txt)
 - [Block bulk resend before a successful import](034-block-bulk-resend-before-a-successful-import.md) · [Evidence](../evidence/034.txt)
 - [Stop claiming delivery when an export times out](035-stop-claiming-delivery-when-an-export-times-out.md) · [Evidence](../evidence/035.txt)
+- [Wait through failed imports before seeding local defaults](036-wait-through-failed-imports-before-seeding-local-defaults.md) · [Evidence](../evidence/036.txt)

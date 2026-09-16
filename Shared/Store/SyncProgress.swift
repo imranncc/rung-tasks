@@ -34,3 +34,9 @@ extension SyncProgress.Lane {
         return "Export observed. Check receipt on the other device."
     }
 }
+
+extension SyncProgress {
+    static func acceptsImport(isImport: Bool, ended: Date?, success: Bool) -> Bool {
+        isImport && ended != nil && success
+    }
+}

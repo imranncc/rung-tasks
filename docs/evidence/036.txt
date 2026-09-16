@@ -1,0 +1,15 @@
+Wait through failed imports before seeding local defaults
+
+Decision file    ../checks/036-wait-through-failed-imports-before-seeding-local-defaults.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 169 tests in 10 suites passed
+
+Files under review
+App/RungApp.swift    f98c5b197cc053ac3eddf613a28297360906cca226e29d0326b0a7cc3a021056
+Shared/Store/SyncProgress.swift    abe63e197edee0bbb4855cd0b9401e7aa1a175ed6fb289b8c806eff20b5c9593
+Tests/BootstrapEvent.swift    ed5ea7b1d93b4f99180ce67c31e3ed10943d29ba25026e196342806dbc773927
+
+Scope
+Check delivery and signed integrations separately.
