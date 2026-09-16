@@ -35,3 +35,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Track successful cloud transfers separately in each direction](031-track-successful-cloud-transfers-separately-in-each-direction.md) · [Evidence](../evidence/031.txt)
 - [Summarize nested cloud errors without saving record text](032-summarize-nested-cloud-errors-without-saving-record-text.md) · [Evidence](../evidence/032.txt)
 - [Distinguish an unreadable upload queue from an empty queue](033-distinguish-an-unreadable-upload-queue-from-an-empty-queue.md) · [Evidence](../evidence/033.txt)
+- [Block bulk resend before a successful import](034-block-bulk-resend-before-a-successful-import.md) · [Evidence](../evidence/034.txt)

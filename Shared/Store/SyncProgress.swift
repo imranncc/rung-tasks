@@ -22,3 +22,7 @@ struct SyncProgress: Codable, Equatable {
         return messages.isEmpty ? nil : messages.joined(separator: "\n")
     }
 }
+
+extension SyncProgress {
+    var readyForResend: Bool { received.success != nil && problem == nil }
+}

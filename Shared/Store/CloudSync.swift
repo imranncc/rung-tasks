@@ -144,6 +144,7 @@ public final class CloudSync: ObservableObject {
     /// the others hold. Re-sending from it makes its copy the newest write for
     /// every task, which is exactly how a phone that is eight tasks behind
     /// quietly becomes the version everything else gets corrected to.
+    public var canResend: Bool { mirroring && !pushing && progress.readyForResend }
     public var neverReceived: Bool { lastImport == nil }
 
     /// Nudges the queue without touching a single task.
@@ -197,7 +198,10 @@ public final class CloudSync: ObservableObject {
             return note ?? ""
         }
 
-        let tasks = (try? context.fetch(FetchDescriptor<TaskItem>())) ?? []
+        guard progress.readyForResend else { return "Confirm a successful import and resolve sync errors first." }
+        let tasks: [TaskItem]
+        do { tasks = try context.fetch(FetchDescriptor<TaskItem>()) }
+        catch { note = "Cannot read the local tasks."; return note ?? "" }
         let stamp = Date.now
         for task in tasks { task.modifiedAt = stamp }
         do {

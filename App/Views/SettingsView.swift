@@ -226,7 +226,7 @@ struct SettingsView: View {
             Button(cloud.pushing ? "Sending\u{2026}" : "Re-send everything from this device") {
                 Task { await cloud.pushEverything(context: context) }
             }
-            .disabled(cloud.pushing || !cloud.mirroring)
+            .disabled(!cloud.canResend)
 
             if let note = cloud.note {
                 Text(note)
