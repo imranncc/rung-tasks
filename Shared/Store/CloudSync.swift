@@ -118,26 +118,24 @@ public final class CloudSync: ObservableObject {
     /// Zero here with a task still missing on another device means the record
     /// went up and the other device has not come down for it - which is a
     /// different problem, and worth being able to tell apart.
-    public func pendingUploads(container: ModelContainer) -> Int {
-        guard let url = container.configurations.first?.url else { return 0 }
+    public func pendingUploads(container: ModelContainer) -> Int? {
+        guard let url = container.configurations.first?.url else { return nil }
         return Self.countPending(at: url)
     }
 
-    nonisolated static func countPending(at url: URL) -> Int {
+    nonisolated static func countPending(at url: URL) -> Int? {
         // The mirroring tables are Core Data's own, not part of our schema, so
         // this reads them through sqlite rather than pretending they are
-        // modelled. Read-only, and a failure to open just reports zero.
-        var count = 0
+        // modelled. An unreadable store leaves the queue size unknown.
         var db: OpaquePointer?
-        guard sqlite3_open_v2(url.path, &db, SQLITE_OPEN_READONLY, nil) == SQLITE_OK else { return 0 }
-        defer { sqlite3_close(db) }
+        defer { if let db { sqlite3_close(db) } }
+        guard sqlite3_open_v2(url.path, &db, SQLITE_OPEN_READONLY, nil) == SQLITE_OK else { return nil }
         var stmt: OpaquePointer?
+        defer { sqlite3_finalize(stmt) }
         let sql = "select count(*) from ANSCKRECORDMETADATA where ZNEEDSUPLOAD = 1"
-        if sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK, sqlite3_step(stmt) == SQLITE_ROW {
-            count = Int(sqlite3_column_int(stmt, 0))
-        }
-        sqlite3_finalize(stmt)
-        return count
+        guard sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK,
+              sqlite3_step(stmt) == SQLITE_ROW else { return nil }
+        return Int(sqlite3_column_int64(stmt, 0))
     }
 
     /// True when this device has no business being the source of truth.

@@ -183,9 +183,11 @@ struct SettingsView: View {
                 LabeledContent("Last sent", value: Self.ago(cloud.lastExport))
 
                 let waiting = cloud.pendingUploads(container: context.container)
-                if waiting > 0 {
+                if let waiting, waiting > 0 {
                     LabeledContent("Waiting to upload", value: "\(waiting)")
                         .foregroundStyle(.orange)
+                } else if waiting == nil {
+                    LabeledContent("Upload queue", value: "Unavailable")
                 }
             }
 

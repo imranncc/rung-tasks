@@ -34,3 +34,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Explain why I replaced my TickTick subscription](030-explain-why-i-replaced-my-ticktick-subscription.md) · [Evidence](../evidence/030.txt)
 - [Track successful cloud transfers separately in each direction](031-track-successful-cloud-transfers-separately-in-each-direction.md) · [Evidence](../evidence/031.txt)
 - [Summarize nested cloud errors without saving record text](032-summarize-nested-cloud-errors-without-saving-record-text.md) · [Evidence](../evidence/032.txt)
+- [Distinguish an unreadable upload queue from an empty queue](033-distinguish-an-unreadable-upload-queue-from-an-empty-queue.md) · [Evidence](../evidence/033.txt)
