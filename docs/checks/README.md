@@ -26,3 +26,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Require a positive interval in stored repeat rules](022-require-a-positive-interval-in-stored-repeat-rules.md) · [Evidence](../evidence/022.txt)
 - [Skip ambiguous task edits and deletions after confirmation](023-skip-ambiguous-task-edits-and-deletions-after-confirmation.md) · [Evidence](../evidence/023.txt)
 - [Merge strict import checks with safer proposal matching](024-merge-strict-import-checks-with-safer-proposal-matching.md) · [Evidence](../evidence/024.txt)
+- [Replay two overlapping deadlines in a disposable store](025-replay-two-overlapping-deadlines-in-a-disposable-store.md) · [Evidence](../evidence/025.txt)

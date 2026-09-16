@@ -1,0 +1,14 @@
+Replay two overlapping deadlines in a disposable store
+
+Decision file    ../checks/025-replay-two-overlapping-deadlines-in-a-disposable-store.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 163 tests in 10 suites passed
+
+Files under review
+Tests/Observatory.swift    d99c9e1e8a5dd4dd095cfc1a7fb588b144a2ba9c683ff8979d29a087ad60f3df
+examples/observatory.json    c6149512ed306c167f60ad6d9d13bc0cbc36d7494c02b07c1d89e4c3042904d5
+
+Scope
+Check delivery and signed integrations separately.

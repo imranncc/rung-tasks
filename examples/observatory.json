@@ -1,0 +1,22 @@
+{
+  "defaultTimeZone": "UTC",
+  "tasks": [
+    {
+      "title": "Open dome",
+      "due": "2030-01-01 12:00",
+      "reminders": [
+        60,
+        15,
+        0
+      ]
+    },
+    {
+      "title": "Align lens",
+      "due": "2030-01-01 12:30",
+      "reminders": [
+        30,
+        0
+      ]
+    }
+  ]
+}
