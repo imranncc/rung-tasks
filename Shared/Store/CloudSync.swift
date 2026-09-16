@@ -164,16 +164,18 @@ public final class CloudSync: ObservableObject {
             return note ?? ""
         }
 
-        try? context.save()
-        let before = (lastExport, lastImport)
+        do { try context.save() }
+        catch { note = "Local save failed. Check storage before retrying."; return note ?? "" }
+        let before = progress
         let deadline = Date.now.addingTimeInterval(30)
-        while Date.now < deadline, (lastExport, lastImport) == before {
-            try? await Task.sleep(for: .milliseconds(400))
+        while Date.now < deadline, progress == before {
+            do { try await Task.sleep(for: .milliseconds(400)) }
+            catch { note = "Stopped waiting for iCloud."; return note ?? "" }
         }
 
         if let failure = trouble {
             note = "iCloud is still refusing:\n\(failure)"
-        } else if (lastExport, lastImport) == before {
+        } else if progress == before {
             note = "No answer from iCloud in 30 seconds. It may still finish in the background."
         } else {
             note = "iCloud answered."
@@ -213,20 +215,14 @@ public final class CloudSync: ObservableObject {
 
         // Exporting is asynchronous; wait for the engine to say it finished
         // rather than claiming success the instant the save returns.
-        let before = lastExport
+        let before = progress.sent
         let deadline = Date.now.addingTimeInterval(30)
-        while Date.now < deadline, lastExport == before {
-            try? await Task.sleep(for: .milliseconds(400))
+        while Date.now < deadline, progress.sent == before {
+            do { try await Task.sleep(for: .milliseconds(400)) }
+            catch { note = "Stopped waiting for iCloud."; return note ?? "" }
         }
 
-        if let failure = trouble {
-            note = "iCloud refused the upload:\n\(failure)"
-        } else if lastExport == before {
-            note = "Sent \(tasks.count) task(s). iCloud has not confirmed yet - "
-                 + "it will finish in the background."
-        } else {
-            note = "Sent \(tasks.count) task(s) to iCloud."
-        }
+        note = progress.sent.report(since: before)
         return note ?? ""
     }
 

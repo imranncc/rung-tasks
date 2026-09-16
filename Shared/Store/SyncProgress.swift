@@ -26,3 +26,11 @@ struct SyncProgress: Codable, Equatable {
 extension SyncProgress {
     var readyForResend: Bool { received.success != nil && problem == nil }
 }
+
+extension SyncProgress.Lane {
+    func report(since prior: Self) -> String {
+        if let failure { return "Export failed. " + failure }
+        if success == prior.success { return "Waiting for an export confirmation." }
+        return "Export observed. Check receipt on the other device."
+    }
+}

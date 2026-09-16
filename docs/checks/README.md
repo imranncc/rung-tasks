@@ -36,3 +36,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Summarize nested cloud errors without saving record text](032-summarize-nested-cloud-errors-without-saving-record-text.md) · [Evidence](../evidence/032.txt)
 - [Distinguish an unreadable upload queue from an empty queue](033-distinguish-an-unreadable-upload-queue-from-an-empty-queue.md) · [Evidence](../evidence/033.txt)
 - [Block bulk resend before a successful import](034-block-bulk-resend-before-a-successful-import.md) · [Evidence](../evidence/034.txt)
+- [Stop claiming delivery when an export times out](035-stop-claiming-delivery-when-an-export-times-out.md) · [Evidence](../evidence/035.txt)
