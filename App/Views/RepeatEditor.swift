@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 
 // The date picker that used to live here is now `DueEditor`, shared with the

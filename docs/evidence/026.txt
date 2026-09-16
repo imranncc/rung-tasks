@@ -1,0 +1,14 @@
+Declare the recurrence editor’s SwiftData dependency
+
+Decision file    ../checks/026-declare-the-recurrence-editor-s-swiftdata-dependency.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 163 tests in 10 suites passed
+Unsigned build passed for Mac and iOS.
+
+Files under review
+App/Views/RepeatEditor.swift    a560fbbfb975db55ac79d2b7b863bd652360de4ab55678d8d9b5e68b7e148493
+
+Scope
+Check delivery and signed integrations separately.

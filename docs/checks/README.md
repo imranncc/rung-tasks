@@ -27,3 +27,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Skip ambiguous task edits and deletions after confirmation](023-skip-ambiguous-task-edits-and-deletions-after-confirmation.md) · [Evidence](../evidence/023.txt)
 - [Merge strict import checks with safer proposal matching](024-merge-strict-import-checks-with-safer-proposal-matching.md) · [Evidence](../evidence/024.txt)
 - [Replay two overlapping deadlines in a disposable store](025-replay-two-overlapping-deadlines-in-a-disposable-store.md) · [Evidence](../evidence/025.txt)
+- [Declare the recurrence editor’s SwiftData dependency](026-declare-the-recurrence-editor-s-swiftdata-dependency.md) · [Evidence](../evidence/026.txt)
