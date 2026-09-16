@@ -1,0 +1,14 @@
+Normalize custom reminder offsets when saving a draft
+
+Decision file    ../checks/038-normalize-custom-reminder-offsets-when-saving-a-draft.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 165 tests in 10 suites passed
+
+Files under review
+Shared/Model/DueDraft.swift    9d334db22114f15f58efe7cfb45171ca317dd88d2623b10a3d6bfa829035d2b4
+Tests/DraftOffsets.swift    47c946a37f080fa1cb061767ddfdb5cb7cebc457ae38ee0f4460774829a2bc6e
+
+Scope
+Check delivery and signed integrations separately.

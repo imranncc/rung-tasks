@@ -33,3 +33,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Walk through the two-slot reminder replay](029-walk-through-the-two-slot-reminder-replay.md) · [Evidence](../evidence/029.txt)
 - [Explain why I replaced my TickTick subscription](030-explain-why-i-replaced-my-ticktick-subscription.md) · [Evidence](../evidence/030.txt)
 - [Exercise the same deadline draft for add and edit](037-exercise-the-same-deadline-draft-for-add-and-edit.md) · [Evidence](../evidence/037.txt)
+- [Normalize custom reminder offsets when saving a draft](038-normalize-custom-reminder-offsets-when-saving-a-draft.md) · [Evidence](../evidence/038.txt)

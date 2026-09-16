@@ -66,8 +66,8 @@ struct DueDraft: Equatable {
             // Set together, in this order: assigning triggers re-derives
             // ladderID from the offsets, which would drop a custom ladder's
             // name on the floor.
-            task.reminderMinutes = ladderMinutes.sorted(by: >)
-            task.ladderID = ladderMinutes.isEmpty ? nil : ladderID
+            task.reminderMinutes = Set(ladderMinutes.filter { $0 >= 0 }).sorted(by: >)
+            task.ladderID = task.reminderMinutes.isEmpty ? nil : ladderID
         }
         // Setting a real time answers the question the app was going to ask,
         // so it stops asking.
