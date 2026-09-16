@@ -1,0 +1,14 @@
+Reject local deadlines inside the spring clock gap
+
+Decision file    ../checks/021-reject-local-deadlines-inside-the-spring-clock-gap.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 160 tests in 10 suites passed
+
+Files under review
+Shared/Import/TaskImport.swift    fc26cb3d44de12fde1617dfc59a826c0af66cb4f9a42043ee391434577bb138f
+Tests/ClockGap.swift    8bdc54d83396532f4f0947c386976d2c69b54fd5b7afebf0c41df47046710708
+
+Scope
+Check delivery and signed integrations separately.

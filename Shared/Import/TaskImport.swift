@@ -237,8 +237,9 @@ public enum TaskImporter {
         // `date(from:)` returns a date for 31 February; asking for the components
         // back is what catches it.
         guard let date = cal.date(from: c) else { return nil }
-        let back = cal.dateComponents([.year, .month, .day], from: date)
-        guard back.year == ymd[0], back.month == ymd[1], back.day == ymd[2] else { return nil }
+        let back = cal.dateComponents([.year, .month, .day, .hour, .minute], from: date)
+        guard back.year == ymd[0], back.month == ymd[1], back.day == ymd[2],
+              back.hour == hour, back.minute == minute else { return nil }
         return (date, allDay)
     }
 
