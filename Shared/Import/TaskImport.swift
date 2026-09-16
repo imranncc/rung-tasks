@@ -214,7 +214,9 @@ public enum TaskImporter {
     /// adding seconds to a reference date: America/Toronto loses an hour on
     /// 1 November, and "23:59" has to stay 23:59 on both sides of it.
     static func parseDue(_ text: String, zone: TimeZone) -> (date: Date, allDay: Bool)? {
-        let parts = text.split(separator: " ", maxSplits: 1).map(String.init)
+        let input = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard input.wholeMatch(of: /[0-9]{4}-[0-9]{2}-[0-9]{2}( [0-9]{2}:[0-9]{2})?/) != nil else { return nil }
+        let parts = input.split(separator: " ", maxSplits: 1).map(String.init)
         let ymd = parts[0].split(separator: "-").compactMap { Int($0) }
         guard ymd.count == 3 else { return nil }
 
@@ -235,8 +237,9 @@ public enum TaskImporter {
         // `date(from:)` returns a date for 31 February; asking for the components
         // back is what catches it.
         guard let date = cal.date(from: c) else { return nil }
-        let back = cal.dateComponents([.year, .month, .day], from: date)
-        guard back.year == ymd[0], back.month == ymd[1], back.day == ymd[2] else { return nil }
+        let back = cal.dateComponents([.year, .month, .day, .hour, .minute], from: date)
+        guard back.year == ymd[0], back.month == ymd[1], back.day == ymd[2],
+              back.hour == hour, back.minute == minute else { return nil }
         return (date, allDay)
     }
 

@@ -21,4 +21,8 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Merge widget completion with task proposals](017-merge-widget-completion-with-task-proposals.md) · [Evidence](../evidence/017.txt)
 - [Capture spoken task descriptions with explicit permission](018-capture-spoken-task-descriptions-with-explicit-permission.md) · [Evidence](../evidence/018.txt)
 - [Connect the app, share sheet and widget to one store](019-connect-the-app-share-sheet-and-widget-to-one-store.md) · [Evidence](../evidence/019.txt)
+- [Reject blank or partially numeric deadline strings](020-reject-blank-or-partially-numeric-deadline-strings.md) · [Evidence](../evidence/020.txt)
+- [Reject local deadlines inside the spring clock gap](021-reject-local-deadlines-inside-the-spring-clock-gap.md) · [Evidence](../evidence/021.txt)
+- [Require a positive interval in stored repeat rules](022-require-a-positive-interval-in-stored-repeat-rules.md) · [Evidence](../evidence/022.txt)
 - [Skip ambiguous task edits and deletions after confirmation](023-skip-ambiguous-task-edits-and-deletions-after-confirmation.md) · [Evidence](../evidence/023.txt)
+- [Merge strict import checks with safer proposal matching](024-merge-strict-import-checks-with-safer-proposal-matching.md) · [Evidence](../evidence/024.txt)
