@@ -1,0 +1,17 @@
+Document recovery and collect reproducible reports
+
+Decision file    ../checks/028-document-recovery-and-collect-reproducible-reports.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 163 tests in 10 suites passed
+
+Files under review
+.github/ISSUE_TEMPLATE/behavior.md    7edc267083157c4cb335d705e1b5144e4d6d236e997047be6b9744101bfaa6e3
+.github/pull_request_template.md    a511a2ea46ae81a586cac698197758ae7cbdc1dad34f5bd0a25316a4b4fedc1c
+CONTRIBUTING.md    f030112a25e5ec242588700f2ea20a308a7db9ec99a1461cd66b7768302301a1
+SECURITY.md    c65bfe07dd838495074c51f4f46befa6bf6bd4e723c4d12bbdd8e7fed16716ff
+runbooks/diagnosis.md    b04aae2492c0b4630a0d605630b67b436f8fd2e1fd01f00346d1277431cb7f49
+
+Scope
+Check delivery and signed integrations separately.

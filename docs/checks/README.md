@@ -29,3 +29,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Replay two overlapping deadlines in a disposable store](025-replay-two-overlapping-deadlines-in-a-disposable-store.md) · [Evidence](../evidence/025.txt)
 - [Declare the recurrence editor’s SwiftData dependency](026-declare-the-recurrence-editor-s-swiftdata-dependency.md) · [Evidence](../evidence/026.txt)
 - [Explain reminder selection and its delivery limits](027-explain-reminder-selection-and-its-delivery-limits.md) · [Evidence](../evidence/027.txt)
+- [Document recovery and collect reproducible reports](028-document-recovery-and-collect-reproducible-reports.md) · [Evidence](../evidence/028.txt)
