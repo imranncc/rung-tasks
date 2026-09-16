@@ -31,3 +31,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Explain reminder selection and its delivery limits](027-explain-reminder-selection-and-its-delivery-limits.md) · [Evidence](../evidence/027.txt)
 - [Document recovery and collect reproducible reports](028-document-recovery-and-collect-reproducible-reports.md) · [Evidence](../evidence/028.txt)
 - [Walk through the two-slot reminder replay](029-walk-through-the-two-slot-reminder-replay.md) · [Evidence](../evidence/029.txt)
+- [Explain why I replaced my TickTick subscription](030-explain-why-i-replaced-my-ticktick-subscription.md) · [Evidence](../evidence/030.txt)

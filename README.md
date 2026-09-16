@@ -1,6 +1,10 @@
 # Rung
 
-Give a task a ladder of alerts, then let the nearest upcoming reminders fill a shared window. Complete a task and the next requests take its place. Rung includes a SwiftData app, widget, iOS share extension and optional assistant.
+I built Rung because I was paying for TickTick and wanted to stop paying a subscription for my own task list. I wanted the parts I used every day on my iPhone and Mac, with more control over how they worked. I started with reminders. A deadline might need a nudge two days out, another the night before and one an hour before it was due. I wanted to choose that whole sequence once.
+
+I call those sequences **ladders**. I can save my own, change one task without changing its preset, and check the next deadline from a widget. My calendar handles where I need to be. Rung handles what I need to finish.
+
+The iPhone and Mac apps share SwiftData models. CloudKit can mirror changes between signed installs. The assistant is optional. You can run the examples without a provider, credentials or a live account.
 
 ## Try it in memory
 

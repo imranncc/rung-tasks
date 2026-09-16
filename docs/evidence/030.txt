@@ -1,0 +1,13 @@
+Explain why I replaced my TickTick subscription
+
+Decision file    ../checks/030-explain-why-i-replaced-my-ticktick-subscription.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 163 tests in 10 suites passed
+
+Files under review
+README.md    c3e29d25613c12c144fe0faac87bccc82ff06253e43081abb37a431d2a7bf03d
+
+Scope
+Check delivery and signed integrations separately.
