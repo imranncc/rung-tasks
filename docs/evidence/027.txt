@@ -1,0 +1,16 @@
+Explain reminder selection and its delivery limits
+
+Decision file    ../checks/027-explain-reminder-selection-and-its-delivery-limits.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 163 tests in 10 suites passed
+
+Files under review
+docs/adr/001-window.md    9e2a4b73b54e29853365c20d4b92e34fe4cbf77caca3a1079597d3c9fab858b3
+docs/adr/002-clock.md    0d7e7778384d877477c6044abb565a832dbd6d3e6b5f0605e17fce49dc0290aa
+docs/architecture.md    e602445ac44984a403788a8afc4ff7638e10614725d52cf4127f880725823ec9
+docs/import.md    d83daf49f650b2a2324c2a782a33aa5c069102bf6ec76ec67655dab377ce08c4
+
+Scope
+Check delivery and signed integrations separately.
