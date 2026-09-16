@@ -48,9 +48,9 @@ public enum RepeatRule: Hashable, Sendable {
         case "monthly":  self = .monthly
         case "yearly":   self = .yearly
         default:
-            let parts = (raw ?? "").split(separator: ":")
+            let parts = (raw ?? "").split(separator: ":", omittingEmptySubsequences: false)
             if parts.count == 3, parts[0] == "every",
-               let n = Int(parts[1]), let u = Unit(rawValue: String(parts[2])) {
+               let n = Int(parts[1]), n > 0, let u = Unit(rawValue: String(parts[2])) {
                 self = .every(n, u)
             } else {
                 self = .never

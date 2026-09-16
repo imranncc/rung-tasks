@@ -1,0 +1,14 @@
+Require a positive interval in stored repeat rules
+
+Decision file    ../checks/022-require-a-positive-interval-in-stored-repeat-rules.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 161 tests in 10 suites passed
+
+Files under review
+Shared/Model/RepeatRule.swift    fa161fb24f51bb599cea17d88db437a2afa6a3de6bd8f57ccd1ba4b5a543ccc3
+Tests/RepeatInput.swift    89f11269e95a0d1efcf541ebacb3f10f029cc8a286d9a35f27baf442690fb5bf
+
+Scope
+Check delivery and signed integrations separately.

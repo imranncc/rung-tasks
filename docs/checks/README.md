@@ -23,3 +23,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Connect the app, share sheet and widget to one store](019-connect-the-app-share-sheet-and-widget-to-one-store.md) · [Evidence](../evidence/019.txt)
 - [Reject blank or partially numeric deadline strings](020-reject-blank-or-partially-numeric-deadline-strings.md) · [Evidence](../evidence/020.txt)
 - [Reject local deadlines inside the spring clock gap](021-reject-local-deadlines-inside-the-spring-clock-gap.md) · [Evidence](../evidence/021.txt)
+- [Require a positive interval in stored repeat rules](022-require-a-positive-interval-in-stored-repeat-rules.md) · [Evidence](../evidence/022.txt)
