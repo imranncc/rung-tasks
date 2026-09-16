@@ -21,3 +21,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Merge widget completion with task proposals](017-merge-widget-completion-with-task-proposals.md) · [Evidence](../evidence/017.txt)
 - [Capture spoken task descriptions with explicit permission](018-capture-spoken-task-descriptions-with-explicit-permission.md) · [Evidence](../evidence/018.txt)
 - [Connect the app, share sheet and widget to one store](019-connect-the-app-share-sheet-and-widget-to-one-store.md) · [Evidence](../evidence/019.txt)
+- [Skip ambiguous task edits and deletions after confirmation](023-skip-ambiguous-task-edits-and-deletions-after-confirmation.md) · [Evidence](../evidence/023.txt)

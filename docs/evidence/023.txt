@@ -1,0 +1,14 @@
+Skip ambiguous task edits and deletions after confirmation
+
+Decision file    ../checks/023-skip-ambiguous-task-edits-and-deletions-after-confirmation.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 159 tests in 10 suites passed
+
+Files under review
+Shared/AI/ChangeApplier.swift    5543c1263e586aaa56fc5e34978f1f94ed78f422c15b3b00d86e313ca2e5b861
+Tests/AmbiguousTarget.swift    31591ebb490d8be0da7c8286f451f2ec0388ce608115447f09f9426547203236
+
+Scope
+Check delivery and signed integrations separately.

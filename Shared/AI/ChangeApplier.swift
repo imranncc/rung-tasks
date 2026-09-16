@@ -143,10 +143,10 @@ public enum ChangeApplier {
     /// cost the user the change.
     private static func find(_ title: String?, in tasks: [TaskItem]) -> TaskItem? {
         guard let needle = title?.trimmed, !needle.isEmpty else { return nil }
-        if let exact = tasks.first(where: { $0.title == needle }) { return exact }
-        if let loose = tasks.first(where: { $0.title.caseInsensitiveCompare(needle) == .orderedSame }) {
-            return loose
-        }
+        let exact = tasks.filter { $0.title == needle }
+        if !exact.isEmpty { return exact.count == 1 ? exact[0] : nil }
+        let loose = tasks.filter { $0.title.caseInsensitiveCompare(needle) == .orderedSame }
+        if !loose.isEmpty { return loose.count == 1 ? loose[0] : nil }
         let prefixed = tasks.filter { $0.title.lowercased().hasPrefix(needle.lowercased()) }
         return prefixed.count == 1 ? prefixed[0] : nil
     }
