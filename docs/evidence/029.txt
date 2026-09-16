@@ -1,0 +1,13 @@
+Walk through the two-slot reminder replay
+
+Decision file    ../checks/029-walk-through-the-two-slot-reminder-replay.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 163 tests in 10 suites passed
+
+Files under review
+README.md    c56fe19d79a41f63a621dda418f7d173d4b3d7a5d77eaf01209f0201fbe6d2c1
+
+Scope
+Check delivery and signed integrations separately.

@@ -30,3 +30,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Declare the recurrence editor’s SwiftData dependency](026-declare-the-recurrence-editor-s-swiftdata-dependency.md) · [Evidence](../evidence/026.txt)
 - [Explain reminder selection and its delivery limits](027-explain-reminder-selection-and-its-delivery-limits.md) · [Evidence](../evidence/027.txt)
 - [Document recovery and collect reproducible reports](028-document-recovery-and-collect-reproducible-reports.md) · [Evidence](../evidence/028.txt)
+- [Walk through the two-slot reminder replay](029-walk-through-the-two-slot-reminder-replay.md) · [Evidence](../evidence/029.txt)
