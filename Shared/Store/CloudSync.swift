@@ -96,22 +96,20 @@ public final class CloudSync: ObservableObject {
     /// `partialErrorsByItemID`. Showing only the wrapper is how a sync that has
     /// been broken for days reads as a mystery.
     nonisolated static func describe(_ error: Error) -> String {
-        let outer = error as NSError
-        guard let byItem = outer.userInfo[CKPartialErrorsByItemIDKey]
-                as? [AnyHashable: Error], !byItem.isEmpty else {
-            return "\(outer.localizedDescription) [\(outer.domain) \(outer.code)]"
-        }
-
-        // One line per distinct reason, with a count: fifty records failing for
-        // one reason is one problem, not fifty.
         var counts: [String: Int] = [:]
-        for (_, sub) in byItem {
-            let inner = sub as NSError
-            counts["\(inner.localizedDescription) [\(inner.code)]", default: 0] += 1
+        func collect(_ current: NSError, depth: Int) {
+            if depth < 4, let nested = current.userInfo[CKPartialErrorsByItemIDKey]
+                as? [AnyHashable: Error], !nested.isEmpty {
+                for value in nested.values { collect(value as NSError, depth: depth + 1) }
+            } else if depth < 4, let cause = current.userInfo[NSUnderlyingErrorKey] as? NSError {
+                collect(cause, depth: depth + 1)
+            } else {
+                let kind = current.domain == CKErrorDomain ? "CloudKit" : "System"
+                counts["\(kind) \(current.code)", default: 0] += 1
+            }
         }
-        return counts.sorted { $0.value > $1.value }
-            .map { "\($0.value) record(s): \($0.key)" }
-            .joined(separator: "\n")
+        collect(error as NSError, depth: 0)
+        return counts.keys.sorted().map { "\($0) × \(counts[$0] ?? 0)" }.joined(separator: ", ")
     }
 
     /// How many tasks the mirroring engine has not acknowledged yet.
