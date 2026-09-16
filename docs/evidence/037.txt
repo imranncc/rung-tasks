@@ -1,0 +1,15 @@
+Exercise the same deadline draft for add and edit
+
+Decision file    ../checks/037-exercise-the-same-deadline-draft-for-add-and-edit.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 164 tests in 10 suites passed
+
+Files under review
+App/Views/DueEditor.swift    ec633bd23ce88a4f7a638ec60713e072b87db9d0b10245858235d828947321d2
+Shared/Model/DueDraft.swift    be78b7c4982035d9c665060ba9fa09c4c80f0ae887ada7aff1a980fe502ece32
+Tests/DueRoundTrip.swift    f77fba0bab247cbae10f128b8463663dd79aa9725951550fc206221a406b2265
+
+Scope
+Check delivery and signed integrations separately.
