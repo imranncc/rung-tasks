@@ -67,16 +67,7 @@ struct TaskListView: View {
     /// them at the bottom, which is also the only order that makes the top of
     /// the list mean anything.
     private func ordered(_ list: [TaskItem]) -> [TaskItem] {
-        list.sorted { a, b in
-            switch (a.dueDate, b.dueDate) {
-            case let (x?, y?):
-                if x != y { return x < y }
-            case (_?, nil): return true
-            case (nil, _?): return false
-            case (nil, nil): break
-            }
-            return a.title.localizedStandardCompare(b.title) == .orderedAscending
-        }
+        ListRules.ordered(list)
     }
 
     private var rawTasks: [TaskItem] {

@@ -41,3 +41,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Exercise the same deadline draft for add and edit](037-exercise-the-same-deadline-draft-for-add-and-edit.md) · [Evidence](../evidence/037.txt)
 - [Normalize custom reminder offsets when saving a draft](038-normalize-custom-reminder-offsets-when-saving-a-draft.md) · [Evidence](../evidence/038.txt)
 - [Merge cloud diagnostics with shared deadline editing](039-merge-cloud-diagnostics-with-shared-deadline-editing.md) · [Evidence](../evidence/039.txt)
+- [Stabilize rows with matching dates and titles](040-stabilize-rows-with-matching-dates-and-titles.md) · [Evidence](../evidence/040.txt)
