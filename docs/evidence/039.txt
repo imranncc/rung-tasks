@@ -1,0 +1,22 @@
+Merge cloud diagnostics with shared deadline editing
+
+Decision file    ../checks/039-merge-cloud-diagnostics-with-shared-deadline-editing.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 171 tests in 10 suites passed
+
+Files under review
+App/RungApp.swift    f98c5b197cc053ac3eddf613a28297360906cca226e29d0326b0a7cc3a021056
+App/Views/SettingsView.swift    58f6156f53a3a4fae09925724d892b88eccd2fd92b566a38811d4cc93a0249ff
+Shared/Store/CloudSync.swift    8aea9c83aa72bead519c6657489f762dc005358c13e32269725e679154ed0e64
+Shared/Store/SyncProgress.swift    abe63e197edee0bbb4855cd0b9401e7aa1a175ed6fb289b8c806eff20b5c9593
+Tests/BootstrapEvent.swift    ed5ea7b1d93b4f99180ce67c31e3ed10943d29ba25026e196342806dbc773927
+Tests/ExportReceipt.swift    b92991ff00fc460d9a14c38804c65f47c65eb46d67129f8a781a1cbe595d656b
+Tests/QueueProbe.swift    1f7a70b3667d3cc476005a5e4f7637842991e23770abb76622838aa579a20057
+Tests/ResendGuard.swift    7f8355148850798c683395b6fbd2901f80b0d120cc893b56bfc84558e64ef615
+Tests/SyncDirection.swift    1f0b8a1c9d7a6e33b930a27b0a947500ecbfaf149f87f58ed68920946e3dc02d
+Tests/SyncRedaction.swift    08b7479f4d02f6d46d4ffd82fd8d82544f3d1cded0f6b4cf1e937cc4d9f5237c
+
+Scope
+Check delivery and signed integrations separately.

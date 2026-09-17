@@ -1,0 +1,14 @@
+Summarize nested cloud errors without saving record text
+
+Decision file    ../checks/032-summarize-nested-cloud-errors-without-saving-record-text.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 165 tests in 10 suites passed
+
+Files under review
+Shared/Store/CloudSync.swift    ece2de55c5368956a71412dbbcf4124573a57a7c9dcecf885e11bf31deee5811
+Tests/SyncRedaction.swift    08b7479f4d02f6d46d4ffd82fd8d82544f3d1cded0f6b4cf1e937cc4d9f5237c
+
+Scope
+Check delivery and signed integrations separately.

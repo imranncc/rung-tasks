@@ -1,0 +1,16 @@
+Block bulk resend before a successful import
+
+Decision file    ../checks/034-block-bulk-resend-before-a-successful-import.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 167 tests in 10 suites passed
+
+Files under review
+App/Views/SettingsView.swift    58f6156f53a3a4fae09925724d892b88eccd2fd92b566a38811d4cc93a0249ff
+Shared/Store/CloudSync.swift    c0f05e2a0b880eca360824766a8a753f59cbe4d37b248299a8ceb055821d71f3
+Shared/Store/SyncProgress.swift    b0c1f3096bc6eed04dd4c0e22ae4ceeab62433515dbbb2d7f31b92f951b34f7d
+Tests/ResendGuard.swift    7f8355148850798c683395b6fbd2901f80b0d120cc893b56bfc84558e64ef615
+
+Scope
+Check delivery and signed integrations separately.

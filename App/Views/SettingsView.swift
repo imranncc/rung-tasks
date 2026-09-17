@@ -183,9 +183,11 @@ struct SettingsView: View {
                 LabeledContent("Last sent", value: Self.ago(cloud.lastExport))
 
                 let waiting = cloud.pendingUploads(container: context.container)
-                if waiting > 0 {
+                if let waiting, waiting > 0 {
                     LabeledContent("Waiting to upload", value: "\(waiting)")
                         .foregroundStyle(.orange)
+                } else if waiting == nil {
+                    LabeledContent("Upload queue", value: "Unavailable")
                 }
             }
 
@@ -224,7 +226,7 @@ struct SettingsView: View {
             Button(cloud.pushing ? "Sending\u{2026}" : "Re-send everything from this device") {
                 Task { await cloud.pushEverything(context: context) }
             }
-            .disabled(cloud.pushing || !cloud.mirroring)
+            .disabled(!cloud.canResend)
 
             if let note = cloud.note {
                 Text(note)

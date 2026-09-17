@@ -35,27 +35,22 @@ import SQLite3
 public final class CloudSync: ObservableObject {
     public static let shared = CloudSync()
 
-    @Published public private(set) var lastImport: Date?
-    @Published public private(set) var lastExport: Date?
-    @Published public private(set) var trouble: String?
+    @Published private var progress = SyncProgress()
+    public var lastImport: Date? { progress.received.success }
+    public var lastExport: Date? { progress.sent.success }
+    public var trouble: String? { progress.problem }
     @Published public private(set) var pushing = false
     @Published public private(set) var note: String?
 
     private var watcher: Task<Void, Never>?
 
-    // Remembered across launches. The first version of this panel only knew
-    // about events it had seen since the app opened, so a phone that had not
-    // synced in a week and a phone that had never synced at all both said
-    // "Never" - which is the one distinction the panel exists to make.
-    private static let importKey = "cloud.lastImport"
-    private static let exportKey = "cloud.lastExport"
-    private static let troubleKey = "cloud.lastTrouble"
-
+    // Earlier timestamps included failed attempts. Start a new ledger.
+    private static let ledgerKey = "cloud.success.v2"
     private init() {
-        let defaults = RungStore.defaults
-        lastImport = defaults.object(forKey: Self.importKey) as? Date
-        lastExport = defaults.object(forKey: Self.exportKey) as? Date
-        trouble = defaults.string(forKey: Self.troubleKey)
+        if let data = RungStore.defaults.data(forKey: Self.ledgerKey),
+           let saved = try? JSONDecoder().decode(SyncProgress.self, from: data) {
+            progress = saved
+        }
     }
 
     /// True when this install is actually mirroring. A local-only store is not
@@ -73,22 +68,14 @@ public final class CloudSync: ObservableObject {
                         as? NSPersistentCloudKitContainer.Event,
                       let ended = event.endDate else { continue }
 
+                let failure = event.succeeded ? nil : (event.error.map(Self.describe) ?? "Transfer failed")
                 switch event.type {
-                case .import:
-                    lastImport = ended
-                    RungStore.defaults.set(ended, forKey: Self.importKey)
-                case .export:
-                    lastExport = ended
-                    RungStore.defaults.set(ended, forKey: Self.exportKey)
-                default: break
+                case .import: progress.received.finish(at: ended, failure: failure)
+                case .export: progress.sent.finish(at: ended, failure: failure)
+                default: continue
                 }
-
-                if event.succeeded {
-                    trouble = nil
-                    RungStore.defaults.removeObject(forKey: Self.troubleKey)
-                } else if let error = event.error {
-                    trouble = Self.describe(error)
-                    RungStore.defaults.set(trouble, forKey: Self.troubleKey)
+                if let data = try? JSONEncoder().encode(progress) {
+                    RungStore.defaults.set(data, forKey: Self.ledgerKey)
                 }
 
                 // A deadline that arrived from the phone has no notification on
@@ -109,22 +96,20 @@ public final class CloudSync: ObservableObject {
     /// `partialErrorsByItemID`. Showing only the wrapper is how a sync that has
     /// been broken for days reads as a mystery.
     nonisolated static func describe(_ error: Error) -> String {
-        let outer = error as NSError
-        guard let byItem = outer.userInfo[CKPartialErrorsByItemIDKey]
-                as? [AnyHashable: Error], !byItem.isEmpty else {
-            return "\(outer.localizedDescription) [\(outer.domain) \(outer.code)]"
-        }
-
-        // One line per distinct reason, with a count: fifty records failing for
-        // one reason is one problem, not fifty.
         var counts: [String: Int] = [:]
-        for (_, sub) in byItem {
-            let inner = sub as NSError
-            counts["\(inner.localizedDescription) [\(inner.code)]", default: 0] += 1
+        func collect(_ current: NSError, depth: Int) {
+            if depth < 4, let nested = current.userInfo[CKPartialErrorsByItemIDKey]
+                as? [AnyHashable: Error], !nested.isEmpty {
+                for value in nested.values { collect(value as NSError, depth: depth + 1) }
+            } else if depth < 4, let cause = current.userInfo[NSUnderlyingErrorKey] as? NSError {
+                collect(cause, depth: depth + 1)
+            } else {
+                let kind = current.domain == CKErrorDomain ? "CloudKit" : "System"
+                counts["\(kind) \(current.code)", default: 0] += 1
+            }
         }
-        return counts.sorted { $0.value > $1.value }
-            .map { "\($0.value) record(s): \($0.key)" }
-            .joined(separator: "\n")
+        collect(error as NSError, depth: 0)
+        return counts.keys.sorted().map { "\($0) × \(counts[$0] ?? 0)" }.joined(separator: ", ")
     }
 
     /// How many tasks the mirroring engine has not acknowledged yet.
@@ -133,26 +118,24 @@ public final class CloudSync: ObservableObject {
     /// Zero here with a task still missing on another device means the record
     /// went up and the other device has not come down for it - which is a
     /// different problem, and worth being able to tell apart.
-    public func pendingUploads(container: ModelContainer) -> Int {
-        guard let url = container.configurations.first?.url else { return 0 }
+    public func pendingUploads(container: ModelContainer) -> Int? {
+        guard let url = container.configurations.first?.url else { return nil }
         return Self.countPending(at: url)
     }
 
-    nonisolated static func countPending(at url: URL) -> Int {
+    nonisolated static func countPending(at url: URL) -> Int? {
         // The mirroring tables are Core Data's own, not part of our schema, so
         // this reads them through sqlite rather than pretending they are
-        // modelled. Read-only, and a failure to open just reports zero.
-        var count = 0
+        // modelled. An unreadable store leaves the queue size unknown.
         var db: OpaquePointer?
-        guard sqlite3_open_v2(url.path, &db, SQLITE_OPEN_READONLY, nil) == SQLITE_OK else { return 0 }
-        defer { sqlite3_close(db) }
+        defer { if let db { sqlite3_close(db) } }
+        guard sqlite3_open_v2(url.path, &db, SQLITE_OPEN_READONLY, nil) == SQLITE_OK else { return nil }
         var stmt: OpaquePointer?
+        defer { sqlite3_finalize(stmt) }
         let sql = "select count(*) from ANSCKRECORDMETADATA where ZNEEDSUPLOAD = 1"
-        if sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK, sqlite3_step(stmt) == SQLITE_ROW {
-            count = Int(sqlite3_column_int(stmt, 0))
-        }
-        sqlite3_finalize(stmt)
-        return count
+        guard sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK,
+              sqlite3_step(stmt) == SQLITE_ROW else { return nil }
+        return Int(sqlite3_column_int64(stmt, 0))
     }
 
     /// True when this device has no business being the source of truth.
@@ -161,6 +144,7 @@ public final class CloudSync: ObservableObject {
     /// the others hold. Re-sending from it makes its copy the newest write for
     /// every task, which is exactly how a phone that is eight tasks behind
     /// quietly becomes the version everything else gets corrected to.
+    public var canResend: Bool { mirroring && !pushing && progress.readyForResend }
     public var neverReceived: Bool { lastImport == nil }
 
     /// Nudges the queue without touching a single task.
@@ -180,16 +164,18 @@ public final class CloudSync: ObservableObject {
             return note ?? ""
         }
 
-        try? context.save()
-        let before = (lastExport, lastImport)
+        do { try context.save() }
+        catch { note = "Local save failed. Check storage before retrying."; return note ?? "" }
+        let before = progress
         let deadline = Date.now.addingTimeInterval(30)
-        while Date.now < deadline, (lastExport, lastImport) == before {
-            try? await Task.sleep(for: .milliseconds(400))
+        while Date.now < deadline, progress == before {
+            do { try await Task.sleep(for: .milliseconds(400)) }
+            catch { note = "Stopped waiting for iCloud."; return note ?? "" }
         }
 
         if let failure = trouble {
             note = "iCloud is still refusing:\n\(failure)"
-        } else if (lastExport, lastImport) == before {
+        } else if progress == before {
             note = "No answer from iCloud in 30 seconds. It may still finish in the background."
         } else {
             note = "iCloud answered."
@@ -214,7 +200,10 @@ public final class CloudSync: ObservableObject {
             return note ?? ""
         }
 
-        let tasks = (try? context.fetch(FetchDescriptor<TaskItem>())) ?? []
+        guard progress.readyForResend else { return "Confirm a successful import and resolve sync errors first." }
+        let tasks: [TaskItem]
+        do { tasks = try context.fetch(FetchDescriptor<TaskItem>()) }
+        catch { note = "Cannot read the local tasks."; return note ?? "" }
         let stamp = Date.now
         for task in tasks { task.modifiedAt = stamp }
         do {
@@ -226,20 +215,14 @@ public final class CloudSync: ObservableObject {
 
         // Exporting is asynchronous; wait for the engine to say it finished
         // rather than claiming success the instant the save returns.
-        let before = lastExport
+        let before = progress.sent
         let deadline = Date.now.addingTimeInterval(30)
-        while Date.now < deadline, lastExport == before {
-            try? await Task.sleep(for: .milliseconds(400))
+        while Date.now < deadline, progress.sent == before {
+            do { try await Task.sleep(for: .milliseconds(400)) }
+            catch { note = "Stopped waiting for iCloud."; return note ?? "" }
         }
 
-        if let failure = trouble {
-            note = "iCloud refused the upload:\n\(failure)"
-        } else if lastExport == before {
-            note = "Sent \(tasks.count) task(s). iCloud has not confirmed yet - "
-                 + "it will finish in the background."
-        } else {
-            note = "Sent \(tasks.count) task(s) to iCloud."
-        }
+        note = progress.sent.report(since: before)
         return note ?? ""
     }
 

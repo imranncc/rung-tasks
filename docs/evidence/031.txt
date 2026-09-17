@@ -1,0 +1,15 @@
+Track successful cloud transfers separately in each direction
+
+Decision file    ../checks/031-track-successful-cloud-transfers-separately-in-each-direction.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 164 tests in 10 suites passed
+
+Files under review
+Shared/Store/CloudSync.swift    6c05521e3f797a0ad60a7e556c134fbf07807cc7b4b9c029346d2f5f7e08078d
+Shared/Store/SyncProgress.swift    ebe3f1d0fe3be41cad334eb5036a62312098fcf038f5afbb0428f6195a693375
+Tests/SyncDirection.swift    1f0b8a1c9d7a6e33b930a27b0a947500ecbfaf149f87f58ed68920946e3dc02d
+
+Scope
+Check delivery and signed integrations separately.

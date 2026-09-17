@@ -1,0 +1,15 @@
+Distinguish an unreadable upload queue from an empty queue
+
+Decision file    ../checks/033-distinguish-an-unreadable-upload-queue-from-an-empty-queue.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 166 tests in 10 suites passed
+
+Files under review
+App/Views/SettingsView.swift    f0f25acc9f3bee9e826e0f69aaf09c2e5eccc09cfe1ddecb7f0dee2606bbdab4
+Shared/Store/CloudSync.swift    afe04f551def7a888109a7c208b80f5097a14ac8fb3263598be0d2079201ffec
+Tests/QueueProbe.swift    1f7a70b3667d3cc476005a5e4f7637842991e23770abb76622838aa579a20057
+
+Scope
+Check delivery and signed integrations separately.

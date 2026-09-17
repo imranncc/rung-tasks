@@ -1,0 +1,15 @@
+Stop claiming delivery when an export times out
+
+Decision file    ../checks/035-stop-claiming-delivery-when-an-export-times-out.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 168 tests in 10 suites passed
+
+Files under review
+Shared/Store/CloudSync.swift    8aea9c83aa72bead519c6657489f762dc005358c13e32269725e679154ed0e64
+Shared/Store/SyncProgress.swift    a239d67c03486d8f3fae7a31042383d008776410d31fd44e0adccdb8bed98896
+Tests/ExportReceipt.swift    b92991ff00fc460d9a14c38804c65f47c65eb46d67129f8a781a1cbe595d656b
+
+Scope
+Check delivery and signed integrations separately.
