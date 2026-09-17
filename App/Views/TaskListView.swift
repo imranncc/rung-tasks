@@ -83,20 +83,10 @@ struct TaskListView: View {
         switch selection {
         case .none:
             return []
-        case .today:
-            // Overdue belongs here. Filtering to strictly today is how the one
-            // thing you have already missed becomes the one thing the app never
-            // shows you.
-            let end = cal.date(bySettingHour: 23, minute: 59, second: 59, of: .now) ?? .now
-            return allTasks.filter { live($0) && ($0.dueDate.map { $0 <= end } ?? false) }
-        case .next7:
-            // To the end of the seventh day, not to this hour seven days out.
-            // A deadline at 11:30 pm on day seven is still inside the week,
-            // and a rolling 168 hours quietly drops it.
-            let seventh = cal.date(byAdding: .day, value: 7, to: .now) ?? .now
-            let end = cal.date(bySettingHour: 23, minute: 59, second: 59,
-                               of: seventh) ?? seventh
-            return allTasks.filter { live($0) && ($0.dueDate.map { $0 <= end } ?? false) }
+        case .today, .next7:
+            let end = ListRules.cutoff(daysAhead: selection == .today ? 0 : 7,
+                                       now: .now, calendar: cal)
+            return allTasks.filter { live($0) && ($0.dueDate.map { $0 < end } ?? false) }
         case .all:
             // Every open task, including the ones with no date. Today and Next
             // 7 Days both require a due date, and a list only shows what was

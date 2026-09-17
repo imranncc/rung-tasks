@@ -1,0 +1,16 @@
+Use one midnight cutoff for rows and sidebar counts
+
+Decision file    ../checks/041-use-one-midnight-cutoff-for-rows-and-sidebar-counts.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 173 tests in 10 suites passed
+
+Files under review
+App/Views/SidebarView.swift    d6e1925962aeef61d9a78e79f4d18bed2d3c850c09be17aa3e03ad50bd9cf228
+App/Views/TaskListView.swift    0a6ef3b3eb23f465b4985bbd67ebb9c9c0a1b72523729064371ce0d3ca48649c
+Shared/Model/ListRules.swift    fec6e3237f2ca5bcf09e66a8c58be08c3b8688b08b9152a5e08f94fbd42ee13f
+Tests/ListCutoff.swift    ebaf7a5aa956e1ff063a0a7eb4ff93dbd99c6688f7cbf22ec105ad611d4ecea9
+
+Scope
+Check delivery and signed integrations separately.

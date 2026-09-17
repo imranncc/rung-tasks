@@ -42,3 +42,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Normalize custom reminder offsets when saving a draft](038-normalize-custom-reminder-offsets-when-saving-a-draft.md) · [Evidence](../evidence/038.txt)
 - [Merge cloud diagnostics with shared deadline editing](039-merge-cloud-diagnostics-with-shared-deadline-editing.md) · [Evidence](../evidence/039.txt)
 - [Stabilize rows with matching dates and titles](040-stabilize-rows-with-matching-dates-and-titles.md) · [Evidence](../evidence/040.txt)
+- [Use one midnight cutoff for rows and sidebar counts](041-use-one-midnight-cutoff-for-rows-and-sidebar-counts.md) · [Evidence](../evidence/041.txt)

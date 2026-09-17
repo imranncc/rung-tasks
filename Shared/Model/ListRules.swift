@@ -14,3 +14,10 @@ enum ListRules {
         }
     }
 }
+
+extension ListRules {
+    static func cutoff(daysAhead: Int, now: Date, calendar: Calendar) -> Date {
+        calendar.date(byAdding: .day, value: daysAhead + 1,
+                      to: calendar.startOfDay(for: now)) ?? now
+    }
+}
