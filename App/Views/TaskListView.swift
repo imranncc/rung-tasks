@@ -30,7 +30,7 @@ struct TaskListView: View {
 
     /// Ticked in the last few seconds. They stay on screen, struck through, so
     /// a mis-tap costs one tap back instead of a hunt through Completed.
-    @State private var justDone: Set<String> = []
+    @State private var justDone = CompletionGrace()
     /// Which day sections are folded away. TickTick's headings collapse, and a
     /// term view with a heavy week in it is unreadable without that.
     @State private var collapsed: Set<String> = []
@@ -114,7 +114,7 @@ struct TaskListView: View {
     /// Still open, or ticked so recently that whipping it off screen would feel
     /// like the app swallowed it.
     private func live(_ task: TaskItem) -> Bool {
-        !task.isCompleted || justDone.contains(task.uid)
+        !task.isCompleted || justDone.token(task.uid) != nil
     }
 
     // MARK: Grouping
@@ -374,9 +374,9 @@ struct TaskListView: View {
             if task.isCompleted {
                 task.isCompleted = false
                 task.completedAt = nil
-                justDone.remove(task.uid)
+                justDone.undo(task.uid)
             } else if !task.completeOrRecur() {
-                justDone.insert(task.uid)
+                justDone.begin(task.uid)
             }
         }
         if task.isCompleted { linger(task) }
@@ -391,12 +391,13 @@ struct TaskListView: View {
 
     private func linger(_ task: TaskItem) {
         let uid = task.uid
+        guard let ticket = justDone.token(uid) else { return }
         Task { @MainActor in
             try? await Task.sleep(for: Self.linger)
             // Only if it is still ticked: undone inside the window, it stays.
-            guard justDone.contains(uid) else { return }
+            guard justDone.token(uid) == ticket else { return }
             withAnimation(.easeInOut(duration: 0.3)) {
-                _ = justDone.remove(uid)
+                justDone.expire(uid, ticket: ticket)
             }
         }
     }

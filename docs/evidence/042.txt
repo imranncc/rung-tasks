@@ -1,0 +1,15 @@
+Give a second completion its own undo interval
+
+Decision file    ../checks/042-give-a-second-completion-its-own-undo-interval.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 174 tests in 10 suites passed
+
+Files under review
+App/Views/TaskListView.swift    ba86cf1645663203fae1d99d03099673d15a574ba19acc6723f9960c9e3aa6c5
+Shared/Model/ListRules.swift    085bb427cfa0cbe2b77e901a9ea1ad3b3e7b9f30688ac690acfbcb3a4618e3ba
+Tests/UndoTicket.swift    8cd22f519c0ba1dc7da2e34ad9548fa36bb78a9bd38a5d9dcafad9cc95b13a1d
+
+Scope
+Check delivery and signed integrations separately.

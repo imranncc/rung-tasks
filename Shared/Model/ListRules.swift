@@ -21,3 +21,13 @@ extension ListRules {
                       to: calendar.startOfDay(for: now)) ?? now
     }
 }
+
+struct CompletionGrace {
+    private var tokens: [String: UUID] = [:]
+    mutating func begin(_ uid: String) { tokens[uid] = UUID() }
+    mutating func undo(_ uid: String) { tokens[uid] = nil }
+    func token(_ uid: String) -> UUID? { tokens[uid] }
+    mutating func expire(_ uid: String, ticket: UUID) {
+        if tokens[uid] == ticket { undo(uid) }
+    }
+}

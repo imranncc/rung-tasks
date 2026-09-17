@@ -43,3 +43,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Merge cloud diagnostics with shared deadline editing](039-merge-cloud-diagnostics-with-shared-deadline-editing.md) · [Evidence](../evidence/039.txt)
 - [Stabilize rows with matching dates and titles](040-stabilize-rows-with-matching-dates-and-titles.md) · [Evidence](../evidence/040.txt)
 - [Use one midnight cutoff for rows and sidebar counts](041-use-one-midnight-cutoff-for-rows-and-sidebar-counts.md) · [Evidence](../evidence/041.txt)
+- [Give a second completion its own undo interval](042-give-a-second-completion-its-own-undo-interval.md) · [Evidence](../evidence/042.txt)
