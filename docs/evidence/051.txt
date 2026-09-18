@@ -1,0 +1,13 @@
+Check the saved completion marker across two local contexts
+
+Decision file    ../checks/051-check-the-saved-completion-marker-across-two-local-contexts.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 177 tests in 10 suites passed
+
+Files under review
+Tests/CompletionTransfer.swift    b62e2dac193d4f4d6e43ffae862b40fc9d6601b02a95677de79901b9aa0905e1
+
+Scope
+Check delivery and signed integrations separately.
