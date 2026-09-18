@@ -1,0 +1,14 @@
+Select open widget rows before applying the space limit
+
+Decision file    ../checks/046-select-open-widget-rows-before-applying-the-space-limit.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 177 tests in 10 suites passed
+
+Files under review
+Shared/Widget/WidgetData.swift    cee8974e5c5811f220423499771963a965ad4a1e86f94350090c4a6414fb86e0
+Tests/WidgetCapacity.swift    ffd226461efdeffb4adf215641753d607b0950e855bb54f70c0b4cd9a8bee240
+
+Scope
+Check delivery and signed integrations separately.
