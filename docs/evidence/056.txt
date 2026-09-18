@@ -1,0 +1,13 @@
+Verify completion timestamps survive a local store reopen
+
+Decision file    ../checks/056-verify-completion-timestamps-survive-a-local-store-reopen.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 186 tests in 10 suites passed
+
+Files under review
+Tests/DurableCompletion.swift    979e1422be022eac90ff20645ae0e4bf1652ac07c5c2fa3b8ea37e093629dc77
+
+Scope
+Check delivery and signed integrations separately.

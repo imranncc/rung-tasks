@@ -57,3 +57,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Exercise all nine widget size and text combinations](053-exercise-all-nine-widget-size-and-text-combinations.md) · [Evidence](../evidence/053.txt)
 - [Keep meaningful work visible under a long course prefix](054-keep-meaningful-work-visible-under-a-long-course-prefix.md) · [Evidence](../evidence/054.txt)
 - [Check cleanup on both sides of the delivery tolerance](055-check-cleanup-on-both-sides-of-the-delivery-tolerance.md) · [Evidence](../evidence/055.txt)
+- [Verify completion timestamps survive a local store reopen](056-verify-completion-timestamps-survive-a-local-store-reopen.md) · [Evidence](../evidence/056.txt)
