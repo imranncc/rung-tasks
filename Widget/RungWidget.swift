@@ -31,7 +31,7 @@ struct Provider: AppIntentTimelineProvider {
         // wording ("Today" becoming "Yesterday") and a task going overdue. The
         // first happens at midnight, the second at the soonest due instant.
         // Waking hourly for a view that can only change twice was waste.
-        let midnight = Calendar.current.startOfDay(for: now.addingTimeInterval(86_400))
+        let midnight = ListRules.cutoff(daysAhead: 0, now: now, calendar: .current)
         let nextDue = entry.items.filter { !$0.done && $0.due > now }.map(\.due).min()
         var wake = min(nextDue ?? midnight, midnight)
 

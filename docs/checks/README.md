@@ -49,3 +49,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Merge stable day sections with widget capture](045-merge-stable-day-sections-with-widget-capture.md) · [Evidence](../evidence/045.txt)
 - [Select open widget rows before applying the space limit](046-select-open-widget-rows-before-applying-the-space-limit.md) · [Evidence](../evidence/046.txt)
 - [Align widget date ranges with the sidebar](047-align-widget-date-ranges-with-the-sidebar.md) · [Evidence](../evidence/047.txt)
+- [Wake the widget at local midnight across clock changes](048-wake-the-widget-at-local-midnight-across-clock-changes.md) · [Evidence](../evidence/048.txt)
