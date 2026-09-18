@@ -54,3 +54,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Refuse an ambiguous widget toggle during reconciliation](050-refuse-an-ambiguous-widget-toggle-during-reconciliation.md) · [Evidence](../evidence/050.txt)
 - [Check the saved completion marker across two local contexts](051-check-the-saved-completion-marker-across-two-local-contexts.md) · [Evidence](../evidence/051.txt)
 - [Merge widget expiry with saved completion checks](052-merge-widget-expiry-with-saved-completion-checks.md) · [Evidence](../evidence/052.txt)
+- [Exercise all nine widget size and text combinations](053-exercise-all-nine-widget-size-and-text-combinations.md) · [Evidence](../evidence/053.txt)

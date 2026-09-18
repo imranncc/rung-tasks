@@ -1,0 +1,13 @@
+Exercise all nine widget size and text combinations
+
+Decision file    ../checks/053-exercise-all-nine-widget-size-and-text-combinations.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 183 tests in 10 suites passed
+
+Files under review
+Tests/WidgetMatrix.swift    07d42d720993f6805048d76cb82e945a92944a65ec7f7f6acb1df3d56e51a0d5
+
+Scope
+Check delivery and signed integrations separately.
