@@ -1,0 +1,10 @@
+{
+  "Development": {
+    "CD_isCompleted": "BOOLEAN",
+    "CD_completedAt": "DATE/TIME"
+  },
+  "Production": {
+    "CD_isCompleted": "BOOLEAN",
+    "CD_completedAt": "DATE/TIME"
+  }
+}

@@ -1,0 +1,14 @@
+Flag missing completion fields in a schema comparison
+
+Decision file    ../checks/057-flag-missing-completion-fields-in-a-schema-comparison.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 183 tests in 10 suites passed
+
+Files under review
+Tests/SchemaInventory.swift    83eaf04a5a83cd6cab92d0d1470e06bf85ac1cfbfe11bf940247034dd07b2a21
+examples/schema.json    abc826e0cefc694146a11fca07664d5f51f2fa077cc34dbe951355b49569f3de
+
+Scope
+Check delivery and signed integrations separately.
