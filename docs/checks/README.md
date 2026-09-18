@@ -44,3 +44,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Stabilize rows with matching dates and titles](040-stabilize-rows-with-matching-dates-and-titles.md) · [Evidence](../evidence/040.txt)
 - [Use one midnight cutoff for rows and sidebar counts](041-use-one-midnight-cutoff-for-rows-and-sidebar-counts.md) · [Evidence](../evidence/041.txt)
 - [Give a second completion its own undo interval](042-give-a-second-completion-its-own-undo-interval.md) · [Evidence](../evidence/042.txt)
+- [Mark list completion and undo as fresh edits](043-mark-list-completion-and-undo-as-fresh-edits.md) · [Evidence](../evidence/043.txt)

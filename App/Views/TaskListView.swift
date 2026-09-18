@@ -379,6 +379,7 @@ struct TaskListView: View {
                 justDone.begin(task.uid)
             }
         }
+        task.modifiedAt = .now
         if task.isCompleted { linger(task) }
         try? context.save()
         Task { await NotificationScheduler.shared.refresh(context: context) }
