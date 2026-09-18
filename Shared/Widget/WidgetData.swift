@@ -24,6 +24,11 @@ public enum WidgetData {
             sortBy: [SortDescriptor(\.dueDate, order: .forward)])
         let dated = (try? context.fetch(descriptor)) ?? []
 
+        return project(dated, limit: limit, options: options, now: now)
+    }
+
+    static func project(_ tasks: [TaskItem], limit: Int, options: WidgetOptions, now: Date) -> Entry {
+        let dated = ListRules.ordered(tasks.filter { $0.dueDate != nil })
         let inScope = dated.filter { scope(options.scope, holds: $0, now: now) }
         let cutoff = now.addingTimeInterval(-WidgetAction.completedGrace)
         let visible = inScope.filter { task in
@@ -36,7 +41,7 @@ public enum WidgetData {
         // ticked row hold a slot that belonged to something still owed. Entry
         // still does the final ordering - see Entry.init.
         let ranked = visible.filter { !$0.isCompleted } + visible.filter(\.isCompleted)
-        let items = ranked.prefix(limit).map { task in
+        let items = ranked.prefix(max(0, limit)).map { task in
             let parts = NotificationScheduler.split(for: task)
             return Entry.Item(
                 id: task.uid,
@@ -76,15 +81,24 @@ public enum WidgetData {
         switch scope {
         case .upcoming:
             return true
-        case .today:
-            let end = cal.date(bySettingHour: 23, minute: 59, second: 59, of: now) ?? now
-            return due <= end
-        case .next7:
-            let seventh = cal.date(byAdding: .day, value: 7, to: now) ?? now
-            let end = cal.date(bySettingHour: 23, minute: 59, second: 59, of: seventh) ?? seventh
-            return due <= end
+        case .today, .next7:
+            return due < ListRules.cutoff(daysAhead: scope == .today ? 0 : 7,
+                                          now: now, calendar: cal)
         case .inbox:
             return task.board?.isInbox ?? true
         }
+    }
+}
+
+extension WidgetData {
+    static func timeline(starting initial: Entry, load: (Date) -> Entry) -> [Entry] {
+        var result = [initial]
+        while let last = result.last, let next = last.clearsAt, next > last.date,
+              result.count <= 16 {
+            let updated = load(next)
+            guard updated.date >= next else { break }
+            result.append(updated)
+        }
+        return result
     }
 }

@@ -51,7 +51,8 @@ public enum WidgetAction {
         // captured String on every OS this ships to, and the list a widget
         // draws from is small enough that it does not matter.
         let all = (try? context.fetch(FetchDescriptor<TaskItem>())) ?? []
-        guard let task = all.first(where: { $0.uid == uid }) else { return false }
+        let matches = all.filter { $0.uid == uid }
+        guard matches.count == 1, let task = matches.first else { return false }
 
         if task.isCompleted {
             // A ticked row stays on screen for a while, so the tap that put it
@@ -65,8 +66,8 @@ public enum WidgetAction {
             _ = task.completeOrRecur()
         }
         task.modifiedAt = .now
-        try? context.save()
-        return true
+        do { try context.save(); return true }
+        catch { return false }
     }
 
     /// How long a ticked row lingers before the list closes over it.

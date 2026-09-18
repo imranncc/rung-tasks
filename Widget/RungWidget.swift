@@ -31,23 +31,16 @@ struct Provider: AppIntentTimelineProvider {
         // wording ("Today" becoming "Yesterday") and a task going overdue. The
         // first happens at midnight, the second at the soonest due instant.
         // Waking hourly for a view that can only change twice was waste.
-        let midnight = Calendar.current.startOfDay(for: now.addingTimeInterval(86_400))
+        let midnight = ListRules.cutoff(daysAhead: 0, now: now, calendar: .current)
         let nextDue = entry.items.filter { !$0.done && $0.due > now }.map(\.due).min()
         var wake = min(nextDue ?? midnight, midnight)
 
-        // A ticked row lingers for a few seconds and then has to go. That used
-        // to be a reload request an hour out, which WidgetKit is free to honour
-        // late, so rows stayed struck through for hours. The cleared state is
-        // now a second entry in this timeline, drawn at its own date.
-        var entries = [entry]
-        if let clears = entry.clearsAt, clears > now {
-            let later = WidgetData.load(limit: WidgetLayout.rows(for: context.family,
-                                                                 size: configuration.textSize),
-                                        options: configuration,
-                                        now: clears.addingTimeInterval(0.5))
-            entries.append(later)
-            if let again = later.clearsAt { wake = min(wake, again) }
+        // Include every visible expiry in the current timeline.
+        let entries = WidgetData.timeline(starting: entry) { instant in
+            WidgetData.load(limit: WidgetLayout.rows(for: context.family, size: configuration.textSize),
+                            options: configuration, now: instant)
         }
+        if let pending = entries.last?.clearsAt { wake = min(wake, pending) }
         return Timeline(entries: entries, policy: .after(wake))
     }
 }

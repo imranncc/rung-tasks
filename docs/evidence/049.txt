@@ -1,0 +1,15 @@
+Expire successive widget completions in the same timeline
+
+Decision file    ../checks/049-expire-successive-widget-completions-in-the-same-timeline.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 180 tests in 10 suites passed
+
+Files under review
+Shared/Widget/WidgetData.swift    4ff5bd3b827f60eabbba8ff7c5bfbb98685c669f616898e465ed08c6ee8b7528
+Tests/WidgetExpiry.swift    0997087ae3ed9b522ede9045f5cdd55bd6b3982062038713eba719945b84ac7e
+Widget/RungWidget.swift    75e037cb03a08e27aa14e1eb7a26cbf9d5c788deb2973db7cd16344d3a872530
+
+Scope
+Check delivery and signed integrations separately.

@@ -1,0 +1,14 @@
+Wake the widget at local midnight across clock changes
+
+Decision file    ../checks/048-wake-the-widget-at-local-midnight-across-clock-changes.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 179 tests in 10 suites passed
+
+Files under review
+Tests/WidgetMidnight.swift    146090cc06edde19e83d04096ec7e1b6b8ccc58bf4b6bd2f014e3486534d8220
+Widget/RungWidget.swift    d8681aa3d8d542c629c063a3634e25ab8d8be43d7a42e4715d11ad061a004b0a
+
+Scope
+Check delivery and signed integrations separately.

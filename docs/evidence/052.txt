@@ -1,0 +1,21 @@
+Merge widget expiry with saved completion checks
+
+Decision file    ../checks/052-merge-widget-expiry-with-saved-completion-checks.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 182 tests in 10 suites passed
+Unsigned build passed for Mac and iOS.
+
+Files under review
+Shared/Widget/WidgetData.swift    4ff5bd3b827f60eabbba8ff7c5bfbb98685c669f616898e465ed08c6ee8b7528
+Shared/Widget/WidgetSurface.swift    0411c88f007a1441124c2b8f0eb143b14ac7db4b459d3141445f20ef52a3d7c1
+Tests/WidgetCapacity.swift    ffd226461efdeffb4adf215641753d607b0950e855bb54f70c0b4cd9a8bee240
+Tests/WidgetDay.swift    3a55fda09d0cc4a0a79f1e9c97c4aeadb9b881cdcdd6e4a11efe04a7c750fe58
+Tests/WidgetDuplicate.swift    edba6d6920f8f2a7f2d4f7528358c020d93cfd380cb88c276b08ca25bbc1ca13
+Tests/WidgetExpiry.swift    0997087ae3ed9b522ede9045f5cdd55bd6b3982062038713eba719945b84ac7e
+Tests/WidgetMidnight.swift    146090cc06edde19e83d04096ec7e1b6b8ccc58bf4b6bd2f014e3486534d8220
+Widget/RungWidget.swift    75e037cb03a08e27aa14e1eb7a26cbf9d5c788deb2973db7cd16344d3a872530
+
+Scope
+Check delivery and signed integrations separately.
