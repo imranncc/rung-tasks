@@ -55,3 +55,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Check the saved completion marker across two local contexts](051-check-the-saved-completion-marker-across-two-local-contexts.md) · [Evidence](../evidence/051.txt)
 - [Merge widget expiry with saved completion checks](052-merge-widget-expiry-with-saved-completion-checks.md) · [Evidence](../evidence/052.txt)
 - [Exercise all nine widget size and text combinations](053-exercise-all-nine-widget-size-and-text-combinations.md) · [Evidence](../evidence/053.txt)
+- [Keep meaningful work visible under a long course prefix](054-keep-meaningful-work-visible-under-a-long-course-prefix.md) · [Evidence](../evidence/054.txt)
