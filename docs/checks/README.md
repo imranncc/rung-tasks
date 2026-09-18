@@ -41,3 +41,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Exercise the same deadline draft for add and edit](037-exercise-the-same-deadline-draft-for-add-and-edit.md) · [Evidence](../evidence/037.txt)
 - [Normalize custom reminder offsets when saving a draft](038-normalize-custom-reminder-offsets-when-saving-a-draft.md) · [Evidence](../evidence/038.txt)
 - [Merge cloud diagnostics with shared deadline editing](039-merge-cloud-diagnostics-with-shared-deadline-editing.md) · [Evidence](../evidence/039.txt)
+- [Consume a widget add request once at the app root](044-consume-a-widget-add-request-once-at-the-app-root.md) · [Evidence](../evidence/044.txt)

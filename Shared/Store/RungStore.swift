@@ -62,3 +62,11 @@ public enum RungStore {
     /// so the intent leaves a note here and the app reads it on becoming active.
     public static let widgetWantsAddKey = "widget.wantsAdd"
 }
+
+extension RungStore {
+    @MainActor static func takeWidgetAdd(from defaults: UserDefaults) -> Bool {
+        guard defaults.bool(forKey: widgetWantsAddKey) else { return false }
+        defaults.removeObject(forKey: widgetWantsAddKey)
+        return true
+    }
+}

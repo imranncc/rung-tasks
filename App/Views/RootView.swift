@@ -137,8 +137,7 @@ struct RootView: View {
     private var canAdd: Bool { selection != .completed }
 
     private func consumeWidgetAdd() {
-        guard RungStore.defaults.bool(forKey: RungStore.widgetWantsAddKey) else { return }
-        RungStore.defaults.set(false, forKey: RungStore.widgetWantsAddKey)
+        guard RungStore.takeWidgetAdd(from: RungStore.defaults) else { return }
         if selection == .completed { selection = .inbox }
         adding = true
     }

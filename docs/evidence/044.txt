@@ -1,0 +1,15 @@
+Consume a widget add request once at the app root
+
+Decision file    ../checks/044-consume-a-widget-add-request-once-at-the-app-root.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 172 tests in 10 suites passed
+
+Files under review
+App/Views/RootView.swift    09fabaff943f79f322ccc7564e8547a0b2db22b5479c2b86c5f0d630c5ee8ad2
+Shared/Store/RungStore.swift    eddcdc5070509667782428335e6b42755d631b14274c1ed087e9061e5ccdab72
+Tests/WidgetHandoff.swift    9fa245079a8882f82f47ed088e149b66e06ab4e6527e73d2e08590a1f5f053ea
+
+Scope
+Check delivery and signed integrations separately.
