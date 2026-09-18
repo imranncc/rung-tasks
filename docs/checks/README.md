@@ -61,3 +61,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Flag missing completion fields in a schema comparison](057-flag-missing-completion-fields-in-a-schema-comparison.md) · [Evidence](../evidence/057.txt)
 - [Merge the schema fixture with local persistence checks](058-merge-the-schema-fixture-with-local-persistence-checks.md) · [Evidence](../evidence/058.txt)
 - [Compare app and extension build numbers before beta review](059-compare-app-and-extension-build-numbers-before-beta-review.md) · [Evidence](../evidence/059.txt)
+- [Separate TestFlight upload from tester installation](060-separate-testflight-upload-from-tester-installation.md) · [Evidence](../evidence/060.txt)
