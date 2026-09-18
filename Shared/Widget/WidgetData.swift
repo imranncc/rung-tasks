@@ -81,13 +81,9 @@ public enum WidgetData {
         switch scope {
         case .upcoming:
             return true
-        case .today:
-            let end = cal.date(bySettingHour: 23, minute: 59, second: 59, of: now) ?? now
-            return due <= end
-        case .next7:
-            let seventh = cal.date(byAdding: .day, value: 7, to: now) ?? now
-            let end = cal.date(bySettingHour: 23, minute: 59, second: 59, of: seventh) ?? seventh
-            return due <= end
+        case .today, .next7:
+            return due < ListRules.cutoff(daysAhead: scope == .today ? 0 : 7,
+                                          now: now, calendar: cal)
         case .inbox:
             return task.board?.isInbox ?? true
         }

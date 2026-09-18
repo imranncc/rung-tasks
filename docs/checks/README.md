@@ -48,3 +48,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Consume a widget add request once at the app root](044-consume-a-widget-add-request-once-at-the-app-root.md) · [Evidence](../evidence/044.txt)
 - [Merge stable day sections with widget capture](045-merge-stable-day-sections-with-widget-capture.md) · [Evidence](../evidence/045.txt)
 - [Select open widget rows before applying the space limit](046-select-open-widget-rows-before-applying-the-space-limit.md) · [Evidence](../evidence/046.txt)
+- [Align widget date ranges with the sidebar](047-align-widget-date-ranges-with-the-sidebar.md) · [Evidence](../evidence/047.txt)

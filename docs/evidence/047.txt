@@ -1,0 +1,14 @@
+Align widget date ranges with the sidebar
+
+Decision file    ../checks/047-align-widget-date-ranges-with-the-sidebar.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 178 tests in 10 suites passed
+
+Files under review
+Shared/Widget/WidgetData.swift    68c557fd5b36e57d808ff5b718bade2b464bb7d2c2700f768a4967f0d8f2ea0f
+Tests/WidgetDay.swift    3a55fda09d0cc4a0a79f1e9c97c4aeadb9b881cdcdd6e4a11efe04a7c750fe58
+
+Scope
+Check delivery and signed integrations separately.
