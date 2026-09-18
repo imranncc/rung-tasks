@@ -60,3 +60,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Verify completion timestamps survive a local store reopen](056-verify-completion-timestamps-survive-a-local-store-reopen.md) · [Evidence](../evidence/056.txt)
 - [Flag missing completion fields in a schema comparison](057-flag-missing-completion-fields-in-a-schema-comparison.md) · [Evidence](../evidence/057.txt)
 - [Merge the schema fixture with local persistence checks](058-merge-the-schema-fixture-with-local-persistence-checks.md) · [Evidence](../evidence/058.txt)
+- [Compare app and extension build numbers before beta review](059-compare-app-and-extension-build-numbers-before-beta-review.md) · [Evidence](../evidence/059.txt)

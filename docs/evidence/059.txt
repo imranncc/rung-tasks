@@ -1,0 +1,15 @@
+Compare app and extension build numbers before beta review
+
+Decision file    ../checks/059-compare-app-and-extension-build-numbers-before-beta-review.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 187 tests in 10 suites passed
+
+Files under review
+examples/beta.json    f9aade5b88800578bf16253a672a911c5a0a268f627d7dd9b6355c6269045fa2
+tools/beta_check.py    5072a8505e6930e5cde16a2f69fef2576c1919ade9c850896b0ca87aca657ce8
+tools/test_beta_check.py    96e13d7cf315a0ae9351c576cd3ba3f4daa50862900ccaaa040ac54839698f73
+
+Scope
+Check delivery and signed integrations separately.
