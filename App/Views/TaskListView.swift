@@ -30,7 +30,7 @@ struct TaskListView: View {
 
     /// Ticked in the last few seconds. They stay on screen, struck through, so
     /// a mis-tap costs one tap back instead of a hunt through Completed.
-    @State private var justDone: Set<String> = []
+    @State private var justDone = CompletionGrace()
     /// Which day sections are folded away. TickTick's headings collapse, and a
     /// term view with a heavy week in it is unreadable without that.
     @State private var collapsed: Set<String> = []
@@ -67,16 +67,7 @@ struct TaskListView: View {
     /// them at the bottom, which is also the only order that makes the top of
     /// the list mean anything.
     private func ordered(_ list: [TaskItem]) -> [TaskItem] {
-        list.sorted { a, b in
-            switch (a.dueDate, b.dueDate) {
-            case let (x?, y?):
-                if x != y { return x < y }
-            case (_?, nil): return true
-            case (nil, _?): return false
-            case (nil, nil): break
-            }
-            return a.title.localizedStandardCompare(b.title) == .orderedAscending
-        }
+        ListRules.ordered(list)
     }
 
     private var rawTasks: [TaskItem] {
@@ -92,20 +83,10 @@ struct TaskListView: View {
         switch selection {
         case .none:
             return []
-        case .today:
-            // Overdue belongs here. Filtering to strictly today is how the one
-            // thing you have already missed becomes the one thing the app never
-            // shows you.
-            let end = cal.date(bySettingHour: 23, minute: 59, second: 59, of: .now) ?? .now
-            return allTasks.filter { live($0) && ($0.dueDate.map { $0 <= end } ?? false) }
-        case .next7:
-            // To the end of the seventh day, not to this hour seven days out.
-            // A deadline at 11:30 pm on day seven is still inside the week,
-            // and a rolling 168 hours quietly drops it.
-            let seventh = cal.date(byAdding: .day, value: 7, to: .now) ?? .now
-            let end = cal.date(bySettingHour: 23, minute: 59, second: 59,
-                               of: seventh) ?? seventh
-            return allTasks.filter { live($0) && ($0.dueDate.map { $0 <= end } ?? false) }
+        case .today, .next7:
+            let end = ListRules.cutoff(daysAhead: selection == .today ? 0 : 7,
+                                       now: .now, calendar: cal)
+            return allTasks.filter { live($0) && ($0.dueDate.map { $0 < end } ?? false) }
         case .all:
             // Every open task, including the ones with no date. Today and Next
             // 7 Days both require a due date, and a list only shows what was
@@ -133,7 +114,7 @@ struct TaskListView: View {
     /// Still open, or ticked so recently that whipping it off screen would feel
     /// like the app swallowed it.
     private func live(_ task: TaskItem) -> Bool {
-        !task.isCompleted || justDone.contains(task.uid)
+        !task.isCompleted || justDone.token(task.uid) != nil
     }
 
     // MARK: Grouping
@@ -393,11 +374,12 @@ struct TaskListView: View {
             if task.isCompleted {
                 task.isCompleted = false
                 task.completedAt = nil
-                justDone.remove(task.uid)
+                justDone.undo(task.uid)
             } else if !task.completeOrRecur() {
-                justDone.insert(task.uid)
+                justDone.begin(task.uid)
             }
         }
+        task.modifiedAt = .now
         if task.isCompleted { linger(task) }
         try? context.save()
         Task { await NotificationScheduler.shared.refresh(context: context) }
@@ -410,12 +392,13 @@ struct TaskListView: View {
 
     private func linger(_ task: TaskItem) {
         let uid = task.uid
+        guard let ticket = justDone.token(uid) else { return }
         Task { @MainActor in
             try? await Task.sleep(for: Self.linger)
             // Only if it is still ticked: undone inside the window, it stays.
-            guard justDone.contains(uid) else { return }
+            guard justDone.token(uid) == ticket else { return }
             withAnimation(.easeInOut(duration: 0.3)) {
-                _ = justDone.remove(uid)
+                justDone.expire(uid, ticket: ticket)
             }
         }
     }

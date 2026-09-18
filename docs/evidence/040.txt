@@ -1,0 +1,15 @@
+Stabilize rows with matching dates and titles
+
+Decision file    ../checks/040-stabilize-rows-with-matching-dates-and-titles.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 172 tests in 10 suites passed
+
+Files under review
+App/Views/TaskListView.swift    2d4595f60c5fa4266a1726063af2a1a0b535e5ccd2df4898f722b40f6fc78194
+Shared/Model/ListRules.swift    dc90ef5d8081e9d8c1a42aaca250397ff34fdf7b9fbcb305d14d654835f5a45b
+Tests/StableList.swift    303b8458ab6f7eccec49dce255d85d14da352b78c940332255a1a220f5cbb19f
+
+Scope
+Check delivery and signed integrations separately.

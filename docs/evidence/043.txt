@@ -1,0 +1,14 @@
+Mark list completion and undo as fresh edits
+
+Decision file    ../checks/043-mark-list-completion-and-undo-as-fresh-edits.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 175 tests in 10 suites passed
+
+Files under review
+App/Views/TaskListView.swift    4d88cf900e1ae9c094f30df522313240248f0a43df78900b059dfa4fe5d38ee8
+Tests/ListTimestamp.swift    693d321e0b0f5464f244a907300ed037fdafcacb2fd1028040dd48fc35dc7bb2
+
+Scope
+Check delivery and signed integrations separately.

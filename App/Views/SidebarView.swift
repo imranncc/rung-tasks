@@ -152,17 +152,10 @@ struct SidebarView: View {
     private func count(for sel: Selection) -> Int? {
         let cal = Calendar.current
         switch sel {
-        case .today:
-            let end = cal.date(bySettingHour: 23, minute: 59, second: 59, of: .now) ?? .now
-            return allTasks.filter { !$0.isCompleted && ($0.dueDate.map { $0 <= end } ?? false) }.count
-        case .next7:
-            // To the end of the seventh day, not to this hour seven days out.
-            // A deadline at 11:30 pm on day seven is still inside the week,
-            // and a rolling 168 hours quietly drops it.
-            let seventh = cal.date(byAdding: .day, value: 7, to: .now) ?? .now
-            let end = cal.date(bySettingHour: 23, minute: 59, second: 59,
-                               of: seventh) ?? seventh
-            return allTasks.filter { !$0.isCompleted && ($0.dueDate.map { $0 <= end } ?? false) }.count
+        case .today, .next7:
+            let end = ListRules.cutoff(daysAhead: sel == .today ? 0 : 7,
+                                       now: .now, calendar: cal)
+            return allTasks.filter { !$0.isCompleted && ($0.dueDate.map { $0 < end } ?? false) }.count
         case .all:
             return allTasks.filter { !$0.isCompleted }.count
         case .tag(let name):
