@@ -51,3 +51,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Align widget date ranges with the sidebar](047-align-widget-date-ranges-with-the-sidebar.md) · [Evidence](../evidence/047.txt)
 - [Wake the widget at local midnight across clock changes](048-wake-the-widget-at-local-midnight-across-clock-changes.md) · [Evidence](../evidence/048.txt)
 - [Expire successive widget completions in the same timeline](049-expire-successive-widget-completions-in-the-same-timeline.md) · [Evidence](../evidence/049.txt)
+- [Refuse an ambiguous widget toggle during reconciliation](050-refuse-an-ambiguous-widget-toggle-during-reconciliation.md) · [Evidence](../evidence/050.txt)

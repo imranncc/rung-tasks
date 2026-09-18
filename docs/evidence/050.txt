@@ -1,0 +1,14 @@
+Refuse an ambiguous widget toggle during reconciliation
+
+Decision file    ../checks/050-refuse-an-ambiguous-widget-toggle-during-reconciliation.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 181 tests in 10 suites passed
+
+Files under review
+Shared/Widget/WidgetSurface.swift    0411c88f007a1441124c2b8f0eb143b14ac7db4b459d3141445f20ef52a3d7c1
+Tests/WidgetDuplicate.swift    edba6d6920f8f2a7f2d4f7528358c020d93cfd380cb88c276b08ca25bbc1ca13
+
+Scope
+Check delivery and signed integrations separately.
