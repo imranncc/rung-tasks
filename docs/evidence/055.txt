@@ -1,0 +1,13 @@
+Check cleanup on both sides of the delivery tolerance
+
+Decision file    ../checks/055-check-cleanup-on-both-sides-of-the-delivery-tolerance.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 185 tests in 10 suites passed
+
+Files under review
+Tests/AlertBoundary.swift    4e60776a65aaa51337a926eb88525825c040cbef933fac40ab5d08f195a615ec
+
+Scope
+Check delivery and signed integrations separately.

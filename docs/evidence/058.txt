@@ -1,0 +1,16 @@
+Merge the schema fixture with local persistence checks
+
+Decision file    ../checks/058-merge-the-schema-fixture-with-local-persistence-checks.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 187 tests in 10 suites passed
+
+Files under review
+Tests/AlertBoundary.swift    4e60776a65aaa51337a926eb88525825c040cbef933fac40ab5d08f195a615ec
+Tests/DurableCompletion.swift    979e1422be022eac90ff20645ae0e4bf1652ac07c5c2fa3b8ea37e093629dc77
+Tests/WidgetMatrix.swift    07d42d720993f6805048d76cb82e945a92944a65ec7f7f6acb1df3d56e51a0d5
+Tests/WidgetTitle.swift    b7907a7128339495f804f5557dbb90ba331bde4ade530f2c2f2947105a1d2a4b
+
+Scope
+Check delivery and signed integrations separately.

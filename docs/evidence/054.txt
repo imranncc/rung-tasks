@@ -1,0 +1,13 @@
+Keep meaningful work visible under a long course prefix
+
+Decision file    ../checks/054-keep-meaningful-work-visible-under-a-long-course-prefix.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 184 tests in 10 suites passed
+
+Files under review
+Tests/WidgetTitle.swift    b7907a7128339495f804f5557dbb90ba331bde4ade530f2c2f2947105a1d2a4b
+
+Scope
+Check delivery and signed integrations separately.
