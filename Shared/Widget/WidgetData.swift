@@ -89,3 +89,16 @@ public enum WidgetData {
         }
     }
 }
+
+extension WidgetData {
+    static func timeline(starting initial: Entry, load: (Date) -> Entry) -> [Entry] {
+        var result = [initial]
+        while let last = result.last, let next = last.clearsAt, next > last.date,
+              result.count <= 16 {
+            let updated = load(next)
+            guard updated.date >= next else { break }
+            result.append(updated)
+        }
+        return result
+    }
+}
