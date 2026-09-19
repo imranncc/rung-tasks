@@ -1,0 +1,16 @@
+Merge beta validation with the paired-device test plan
+
+Decision file    ../checks/064-merge-beta-validation-with-the-paired-device-test-plan.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 187 tests in 10 suites passed
+
+Files under review
+examples/beta.json    f9aade5b88800578bf16253a672a911c5a0a268f627d7dd9b6355c6269045fa2
+runbooks/testflight.md    6adfa03fc4e0f7da880388275b33554f9eca3fb4c1eddeaa6d3199421e5338e2
+tools/beta_check.py    83cf52e9e2def2e61e51417ed3d569726dd055f8f5b6c2fd41911ed296ca8cf4
+tools/test_beta_check.py    648c2e89615c67c410b4441a51ceb640f92efe8b400932511e47e8ffea7ded2f
+
+Scope
+Check delivery and signed integrations separately.

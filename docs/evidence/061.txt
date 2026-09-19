@@ -1,0 +1,13 @@
+Record beta evidence without packaging signing material
+
+Decision file    ../checks/061-record-beta-evidence-without-packaging-signing-material.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 187 tests in 10 suites passed
+
+Files under review
+runbooks/testflight.md    6adfa03fc4e0f7da880388275b33554f9eca3fb4c1eddeaa6d3199421e5338e2
+
+Scope
+Check delivery and signed integrations separately.

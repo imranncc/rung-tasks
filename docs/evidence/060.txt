@@ -1,0 +1,14 @@
+Separate TestFlight upload from tester installation
+
+Decision file    ../checks/060-separate-testflight-upload-from-tester-installation.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 187 tests in 10 suites passed
+
+Files under review
+tools/beta_check.py    83cf52e9e2def2e61e51417ed3d569726dd055f8f5b6c2fd41911ed296ca8cf4
+tools/test_beta_check.py    648c2e89615c67c410b4441a51ceb640f92efe8b400932511e47e8ffea7ded2f
+
+Scope
+Check delivery and signed integrations separately.
