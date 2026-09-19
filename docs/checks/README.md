@@ -76,3 +76,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Explain how to inspect a disputed completion before retrying](072-explain-how-to-inspect-a-disputed-completion-before-retrying.md) · [Evidence](../evidence/072.txt)
 - [Keep unreadable shares from opening a previous conversation](073-keep-unreadable-shares-from-opening-a-previous-conversation.md) · [Evidence](../evidence/073.txt)
 - [Reject durations that cannot represent a whole lead minute](74-rejectLossyOffsets.md) · [Evidence](../evidence/074.txt)
+- [Keep residual minutes visible on long reminder offsets](75-longLeadLabels.md) · [Evidence](../evidence/075.txt)

@@ -81,6 +81,8 @@ public struct Trigger: Hashable, Codable, Sendable {
         default:
             let d = minutesBefore / (24 * 60)
             let h = (minutesBefore % (24 * 60)) / 60
+            let m = minutesBefore % 60
+            if m != 0 { return "\(d)d " + (h > 0 ? "\(h)h " : "") + "\(m)m early" }
             if h == 0 { return "\(d) day\(d == 1 ? "" : "s") early" }
             return "\(d)d \(h)h early"
         }
@@ -96,6 +98,7 @@ public struct Trigger: Hashable, Codable, Sendable {
             return minutesBefore % 60 == 0 ? "\(h)h" : "\(h)h\(minutesBefore % 60)m"
         default:
             let d = minutesBefore / (24 * 60)
+            if minutesBefore % 60 != 0 { return "\(minutesBefore / 60)h\(minutesBefore % 60)m" }
             return minutesBefore % (24 * 60) == 0 ? "\(d)d" : "\(minutesBefore / 60)h"
         }
     }

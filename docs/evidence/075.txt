@@ -1,0 +1,19 @@
+Keep residual minutes visible on long reminder offsets
+
+Decision file    ../checks/75-longLeadLabels.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 197 tests in 10 suites passed
+Passed    longLeadLabels()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    dbc5da7c8644878a8a2cdc0d60a6736eba9377e7d8540a6b8885166887187659
+
+Files under review
+Tests/longLeadLabels.swift    e33def83a0046edc1a5875366e1e4308e31ac4df773c7425363c7a0645f9a335
+Shared/Util/Trigger.swift    ca304beab419ddd9e202fce168197bce1de7786507714324ec6f30d071adc08c
+
+Scope
+Recheck with a signed disposable store.
