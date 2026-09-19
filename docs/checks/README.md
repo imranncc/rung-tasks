@@ -73,3 +73,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Check the next reminder after a recurring widget tap](069-check-the-next-reminder-after-a-recurring-widget-tap.md) · [Evidence](../evidence/069.txt)
 - [Check the share and widget configuration against the app](070-check-the-share-and-widget-configuration-against-the-app.md) · [Evidence](../evidence/070.txt)
 - [Trace independent completion delays across the list and widget](071-trace-independent-completion-delays-across-the-list-and-widget.md) · [Evidence](../evidence/071.txt)
+- [Explain how to inspect a disputed completion before retrying](072-explain-how-to-inspect-a-disputed-completion-before-retrying.md) · [Evidence](../evidence/072.txt)

@@ -1,0 +1,17 @@
+Explain how to inspect a disputed completion before retrying
+
+Decision file    ../checks/072-explain-how-to-inspect-a-disputed-completion-before-retrying.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 194 tests in 10 suites passed
+Passed    protectCompletionConflict()
+Unsigned build passed for Mac and iOS.
+
+Files under review
+docs/adr/004-repair.md    698ebfc2d9617ca6e8a715e97c76b0a2a2f7ff376f46ad14b4a1d232f188bb86
+runbooks/recovery.md    b16a650da437b9232677d00ff14d8d08cc10de5b70bc0a7d9af88db517f620f4
+README.md    5a0a493fdc0430dd5302145ac287658471761debad87719ba1e530b08c5f0f75
+
+Scope
+Obtain agreement on the repair policy and test restoration separately.

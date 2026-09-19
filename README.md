@@ -51,4 +51,14 @@ Read [the architecture](docs/architecture.md) and [deadline file contract](docs/
 
 The walkthrough calculates requests in memory. Delivery, extension refresh, speech recognition and cross-device sync need separate checks. The app limits the planned window to 60. A long ladder can occupy several slots. Repeated local times in autumn remain ambiguous.
 
+## Try a conflicting completion
+
+On a Mac, run the following from the package root.
+
+    swift test --jobs 4 --no-parallel --filter protectCompletionConflict
+
+The fixture creates three rows. Two carry the same identifier and disagree about completion. The third looks like the open copy. After two repairs all three should remain, exactly one should retain its timestamp and the widget should refuse the ambiguous tap. [Why preserve duplicates?](docs/adr/004-repair.md)
+
+Use the [recovery guide](runbooks/recovery.md) for an uncertain export and the [surface walkthrough](runbooks/surfaces.md) to compare the list, widget and share extension. Neither requires a live account for its package checks.
+
 [Browse individual decisions and recorded checks](docs/checks/README.md)
