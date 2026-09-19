@@ -1,0 +1,14 @@
+Replay failed transfers across a restart and a late callback
+
+Decision file    ../checks/068-replay-failed-transfers-across-a-restart-and-a-late-callback.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 190 tests in 10 suites passed
+Passed    retryAfterRestart()
+
+Files under review
+Tests/Restart.swift    3c8fb6b28f4beb99e9fd4cd1ac32993378e9017a207c94d1ad247a179d4045c6
+
+Scope
+Observe import and export events separately on signed devices.
