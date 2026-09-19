@@ -72,3 +72,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Replay failed transfers across a restart and a late callback](068-replay-failed-transfers-across-a-restart-and-a-late-callback.md) · [Evidence](../evidence/068.txt)
 - [Check the next reminder after a recurring widget tap](069-check-the-next-reminder-after-a-recurring-widget-tap.md) · [Evidence](../evidence/069.txt)
 - [Check the share and widget configuration against the app](070-check-the-share-and-widget-configuration-against-the-app.md) · [Evidence](../evidence/070.txt)
+- [Trace independent completion delays across the list and widget](071-trace-independent-completion-delays-across-the-list-and-widget.md) · [Evidence](../evidence/071.txt)

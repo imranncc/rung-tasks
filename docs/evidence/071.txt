@@ -1,0 +1,15 @@
+Trace independent completion delays across the list and widget
+
+Decision file    ../checks/071-trace-independent-completion-delays-across-the-list-and-widget.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 194 tests in 10 suites passed
+Passed    compareListAndWidget()
+
+Files under review
+Tests/SurfaceReplay.swift    eeaf10fdef8858c7425c75f98c04d9e25bcb135ce767d076217b934a593c053e
+runbooks/surfaces.md    bc8a905387e14548d0ceecd6ee669107042b8b88d32ddee0613acc220654dd8e
+
+Scope
+Measure focus, motion, truncation and refresh latency on devices.
