@@ -1,0 +1,14 @@
+Document the phone completion failure and recovery checks
+
+Decision file    ../checks/062-document-the-phone-completion-failure-and-recovery-checks.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 187 tests in 10 suites passed
+
+Files under review
+docs/adr/003-sync.md    b2ce5bf5e9142f83be7065fbe21e937fefcb1390a176464ef1363b1e8c0eca8e
+runbooks/paired-sync.md    2ba9cf22ee3beb03e7d07cc906cb32641e09fcfad59277b56568c5d629e2b225
+
+Scope
+Check delivery and signed integrations separately.
