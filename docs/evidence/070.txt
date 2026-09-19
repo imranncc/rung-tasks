@@ -1,0 +1,14 @@
+Check the share and widget configuration against the app
+
+Decision file    ../checks/070-check-the-share-and-widget-configuration-against-the-app.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 193 tests in 10 suites passed
+Passed    checkExtensionConfiguration()
+
+Files under review
+Tests/ExtensionContract.swift    32b1bbb4d7f7f09aade3d6da613cef8da3bb6765a2714b80ecb9bdfade479f39
+
+Scope
+Compare generated and signed entitlements, then check attachment cancellation on a phone.

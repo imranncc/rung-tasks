@@ -71,3 +71,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Compare task deadlines and board names without flattening them](067-compare-task-deadlines-and-board-names-without-flattening-them.md) · [Evidence](../evidence/067.txt)
 - [Replay failed transfers across a restart and a late callback](068-replay-failed-transfers-across-a-restart-and-a-late-callback.md) · [Evidence](../evidence/068.txt)
 - [Check the next reminder after a recurring widget tap](069-check-the-next-reminder-after-a-recurring-widget-tap.md) · [Evidence](../evidence/069.txt)
+- [Check the share and widget configuration against the app](070-check-the-share-and-widget-configuration-against-the-app.md) · [Evidence](../evidence/070.txt)
