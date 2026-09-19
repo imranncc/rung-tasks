@@ -75,3 +75,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Trace independent completion delays across the list and widget](071-trace-independent-completion-delays-across-the-list-and-widget.md) · [Evidence](../evidence/071.txt)
 - [Explain how to inspect a disputed completion before retrying](072-explain-how-to-inspect-a-disputed-completion-before-retrying.md) · [Evidence](../evidence/072.txt)
 - [Keep unreadable shares from opening a previous conversation](073-keep-unreadable-shares-from-opening-a-previous-conversation.md) · [Evidence](../evidence/073.txt)
+- [Reject durations that cannot represent a whole lead minute](74-rejectLossyOffsets.md) · [Evidence](../evidence/074.txt)

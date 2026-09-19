@@ -1,0 +1,19 @@
+Reject durations that cannot represent a whole lead minute
+
+Decision file    ../checks/74-rejectLossyOffsets.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 196 tests in 10 suites passed
+Passed    rejectLossyOffsets()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    107eeafdb2f973240fea767840f9000ce9b10fe5db669d0c1900fcfd594690ab
+
+Files under review
+Tests/StrictOffset.swift    2dfce4f1a0dab8cda93f893c4fd12e31f7980e0ce3f1cb4982cad2a9e32ba94a
+Shared/Util/Trigger.swift    1610661152a46058b19ac72ba0b04a34a5e4fc2675c501eb322a29de50a4e3bb
+
+Scope
+Check the same path on an isolated signed build.

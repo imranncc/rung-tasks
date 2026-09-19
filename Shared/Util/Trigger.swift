@@ -18,37 +18,42 @@ public struct Trigger: Hashable, Codable, Sendable {
     // MARK: Parsing
 
     public init?(rfc5545 raw: String) {
-        var s = raw.trimmingCharacters(in: .whitespaces).uppercased()
-        if let r = s.range(of: "TRIGGER:") { s.removeSubrange(r) }
-        // Strip any parameters TickTick doesn't use but other sources might.
-        if let semi = s.firstIndex(of: ";") { s = String(s[s.index(after: semi)...]) }
-
-        var negative = false
-        if s.hasPrefix("-") { negative = true; s.removeFirst() }
-        else if s.hasPrefix("+") { s.removeFirst() }
-        guard s.hasPrefix("P") else { return nil }
-        s.removeFirst()
-
+        var s = raw.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+        if s.hasPrefix("TRIGGER:") { s.removeFirst(8) }
+        if s == "PT0S" || s == "PT0M" { self.init(minutesBefore: 0); return }
+        guard s.hasPrefix("-P") else { return nil }
+        s.removeFirst(2)
+        let inWeeks = s.hasSuffix("W")
+        let parts = s.split(separator: "T", omittingEmptySubsequences: false)
+        guard !parts.isEmpty, parts.count <= 2 else { return nil }
         var total = 0
-        var number = ""
-        var inTime = false
-        for ch in s {
-            switch ch {
-            case "T": inTime = true; number = ""
-            case "0"..."9": number.append(ch)
-            case "W": total += (Int(number) ?? 0) * 7 * 24 * 60; number = ""
-            case "D": total += (Int(number) ?? 0) * 24 * 60;     number = ""
-            case "H": total += (Int(number) ?? 0) * 60;          number = ""
-            case "M":
-                // M before T is months (we treat as unsupported); after T it's minutes.
-                guard inTime else { return nil }
-                total += Int(number) ?? 0; number = ""
-            case "S": total += (Int(number) ?? 0) / 60;          number = ""
-            default: return nil
-            }
+        func add(_ text: Substring, scale: Int) -> Bool {
+            guard !text.isEmpty, text.allSatisfy({ $0.isASCII && $0.isNumber }),
+                  let n = Int(text), n <= (Int.max - total) / scale else { return false }
+            total += n * scale
+            return true
         }
-        // A positive trigger fires *after* the due date; we don't model those.
-        self.init(minutesBefore: negative ? total : 0)
+        if !parts[0].isEmpty {
+            guard parts[0].last == (inWeeks ? "W" : "D"),
+                  add(parts[0].dropLast(), scale: inWeeks ? 10080 : 1440) else { return nil }
+        } else if parts.count == 1 { return nil }
+        if parts.count == 2 {
+            var time = parts[1]
+            guard !inWeeks, !time.isEmpty else { return nil }
+            for (unit, scale) in [(Character("H"), 60), (Character("M"), 1)] {
+                if let end = time.firstIndex(of: unit) {
+                    guard add(time[..<end], scale: scale) else { return nil }
+                    time = time[time.index(after: end)...]
+                }
+            }
+            if time.hasSuffix("S") {
+                let seconds = time.dropLast()
+                guard seconds.allSatisfy({ $0.isASCII && $0.isNumber }),
+                      let n = Int(seconds), n % 60 == 0, n / 60 <= Int.max - total else { return nil }
+                total += n / 60
+            } else if !time.isEmpty { return nil }
+        }
+        self.init(minutesBefore: total)
     }
 
     // MARK: Serialising
