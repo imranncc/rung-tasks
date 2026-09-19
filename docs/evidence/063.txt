@@ -1,0 +1,14 @@
+Turn my list and widget feedback into a repeatable UI review
+
+Decision file    ../checks/063-turn-my-list-and-widget-feedback-into-a-repeatable-ui-review.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 187 tests in 10 suites passed
+
+Files under review
+docs/owner-testing.md    a88db5c51d8ea41b0c3dce091445381aacdbe42313adf5c9822d77b017f3b870
+templates/device-check.md    20cf5c2ccbc577855af76887049fadf25ddea705bd3c4fc59cc5cf0daa3e6ba4
+
+Scope
+Check delivery and signed integrations separately.

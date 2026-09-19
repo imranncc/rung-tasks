@@ -61,3 +61,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Flag missing completion fields in a schema comparison](057-flag-missing-completion-fields-in-a-schema-comparison.md) · [Evidence](../evidence/057.txt)
 - [Merge the schema fixture with local persistence checks](058-merge-the-schema-fixture-with-local-persistence-checks.md) · [Evidence](../evidence/058.txt)
 - [Document the phone completion failure and recovery checks](062-document-the-phone-completion-failure-and-recovery-checks.md) · [Evidence](../evidence/062.txt)
+- [Turn my list and widget feedback into a repeatable UI review](063-turn-my-list-and-widget-feedback-into-a-repeatable-ui-review.md) · [Evidence](../evidence/063.txt)
