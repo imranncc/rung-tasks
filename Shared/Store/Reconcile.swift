@@ -157,13 +157,17 @@ public enum Reconcile {
         let tasks = (try? context.fetch(FetchDescriptor<TaskItem>())) ?? []
         guard !tasks.isEmpty else { return 0 }
 
-        // uid first. Two rows carrying one uid are the same record by the
-        // app's own definition, whatever else drifted. Then the ones that
-        // merely read the same.
-        var groups = Dictionary(grouping: tasks, by: \.uid)
+        // Reserve all repeated IDs before matching by appearance. A finished
+        // occurrence can't tell us whether another device reopened the task.
+        let repeated = Dictionary(grouping: tasks, by: \.uid)
             .values.filter { $0.count > 1 }
-        let byUid = Set(groups.flatMap { $0 }.map(\.uid))
-        groups += Dictionary(grouping: tasks.filter { !$0.isCompleted && !byUid.contains($0.uid) },
+        let byUid = Set(repeated.flatMap { $0 }.map(\.uid))
+        var groups = repeated.filter { rows in
+            rows.allSatisfy { !$0.isCompleted && $0.completedAt == nil }
+        }
+        groups += Dictionary(grouping: tasks.filter {
+            !$0.isCompleted && $0.completedAt == nil && !byUid.contains($0.uid)
+        },
                              by: { duplicateKey($0) })
             .values.filter { $0.count > 1 }
 

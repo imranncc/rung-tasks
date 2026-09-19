@@ -1,0 +1,15 @@
+Keep conflicting completions out of automatic task repair
+
+Decision file    ../checks/066-keep-conflicting-completions-out-of-automatic-task-repair.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 188 tests in 10 suites passed
+Passed    protectCompletionConflict()
+
+Files under review
+Tests/Conflict.swift    31f766450a9ddcf5bfbbc5ab486597c0a6d8aabb1b3c3eec3647046f3bf952d4
+Shared/Store/Reconcile.swift    a9e2ca88336e8e4c1ad34fc16fa77d90041a3ab63f3e6670269554ba8598fb1d
+
+Scope
+Decide how to surface unresolved IDs in the app.

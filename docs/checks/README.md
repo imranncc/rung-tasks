@@ -67,3 +67,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Turn my list and widget feedback into a repeatable UI review](063-turn-my-list-and-widget-feedback-into-a-repeatable-ui-review.md) · [Evidence](../evidence/063.txt)
 - [Merge beta validation with the paired-device test plan](064-merge-beta-validation-with-the-paired-device-test-plan.md) · [Evidence](../evidence/064.txt)
 - [Connect the reviewer walkthrough to beta and sync evidence](065-connect-the-reviewer-walkthrough-to-beta-and-sync-evidence.md) · [Evidence](../evidence/065.txt)
+- [Keep conflicting completions out of automatic task repair](066-keep-conflicting-completions-out-of-automatic-task-repair.md) · [Evidence](../evidence/066.txt)
