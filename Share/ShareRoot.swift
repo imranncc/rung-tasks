@@ -21,7 +21,7 @@ struct ShareRoot: View {
                 VStack(spacing: 12) {
                     Image(systemName: "exclamationmark.triangle")
                         .font(.largeTitle).foregroundStyle(.secondary)
-                    Text("Rung couldn't open its deadlines.")
+                    Text("Rung couldn't open this share.")
                         .font(.headline)
                     Text(failure).font(.caption).foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -33,6 +33,11 @@ struct ShareRoot: View {
             }
         }
         .task {
+            // Empty input would otherwise restore the most recent conversation.
+            guard ShareInput.canStart(hasAttachments: !files.isEmpty, note: note) else {
+                failure = "No readable content. Try sharing text, an image or a PDF."
+                return
+            }
             do { container = try RungStore.container() }
             catch { failure = String(describing: error) }
         }

@@ -1,0 +1,18 @@
+Keep unreadable shares from opening a previous conversation
+
+Decision file    ../checks/073-keep-unreadable-shares-from-opening-a-previous-conversation.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 195 tests in 10 suites passed
+Passed    rejectEmptyShare()
+Unsigned build passed for Mac and iOS.
+
+Files under review
+Shared/AI/ShareInput.swift    8ec33e7fd65f7a442e8f6eb2a3d6296994b3b30524da929df901b41552407904
+Tests/ShareInputTests.swift    13eeb5f7e74753c2c14bf5ca2dbcb409b7c96783df7e443a1a95b96f7b9fc34a
+Share/ShareRoot.swift    9cb3574a4135870114ffba71d6dabf2b1cfbdb469505808473433ea3d158b4bf
+runbooks/surfaces.md    1a4e0e84a5e10e3aef6da71f1f0e44e065b1679234171b39a051fac1e55a7aa8
+
+Scope
+On iOS verify the old thread stays hidden and check partial attachment loss separately.
