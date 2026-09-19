@@ -78,3 +78,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Reject durations that cannot represent a whole lead minute](74-rejectLossyOffsets.md) · [Evidence](../evidence/074.txt)
 - [Keep residual minutes visible on long reminder offsets](75-longLeadLabels.md) · [Evidence](../evidence/075.txt)
 - [Resume unanswered prompts on their original cadence](76-catchUpAfterAbsence.md) · [Evidence](../evidence/076.txt)
+- [Advance recurring work in its saved time zone](77-travelClock.md) · [Evidence](../evidence/077.txt)

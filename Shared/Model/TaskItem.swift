@@ -205,8 +205,10 @@ public final class TaskItem {
     /// Returns true when it recurred rather than completed.
     @discardableResult
     public func completeOrRecur() -> Bool {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = timeZone
         guard repeatRule.isRepeating, let due = dueDate,
-              let next = repeatRule.next(after: due) else {
+              let next = repeatRule.next(after: due, calendar: calendar), next > due else {
             isCompleted = true
             completedAt = .now
             return false

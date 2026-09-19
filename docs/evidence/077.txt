@@ -1,0 +1,19 @@
+Advance recurring work in its saved time zone
+
+Decision file    ../checks/77-travelClock.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 199 tests in 10 suites passed
+Passed    travelClock()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    3914632d0ac44f594db0f3d0f51fa73b7ebff095c9a9f92ddc4139bd249f693f
+
+Files under review
+Tests/travelClock.swift    edd2f1b79f2b9871313d80cb04c34cc55d954090b7e25ab56acd6e767512ee91
+Shared/Model/TaskItem.swift    807592915e9f0b2869083f9053698220153de0a5a556d2ce341ce6a98e569e95
+
+Scope
+Change the phone zone between creating and completing a task.
