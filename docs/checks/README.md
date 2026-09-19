@@ -66,3 +66,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Document the phone completion failure and recovery checks](062-document-the-phone-completion-failure-and-recovery-checks.md) · [Evidence](../evidence/062.txt)
 - [Turn my list and widget feedback into a repeatable UI review](063-turn-my-list-and-widget-feedback-into-a-repeatable-ui-review.md) · [Evidence](../evidence/063.txt)
 - [Merge beta validation with the paired-device test plan](064-merge-beta-validation-with-the-paired-device-test-plan.md) · [Evidence](../evidence/064.txt)
+- [Connect the reviewer walkthrough to beta and sync evidence](065-connect-the-reviewer-walkthrough-to-beta-and-sync-evidence.md) · [Evidence](../evidence/065.txt)

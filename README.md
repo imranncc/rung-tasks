@@ -6,6 +6,18 @@ I call those sequences **ladders**. I can save my own, change one task without c
 
 The iPhone and Mac apps share SwiftData models. CloudKit can mirror changes between signed installs. The assistant is optional. You can run the examples without a provider, credentials or a live account.
 
+## What I learned testing it
+
+I compared the day list with TickTick on my phone and Mac. That changed the way tasks group, how long a completed row stays visible and how much space the date gets. [My testing notes](docs/owner-testing.md) explain the trade-offs.
+
+The hardest problem showed up when I completed work on the phone. The Mac could export successfully while the phone had a blocked queue. Read [the incident](docs/adr/003-sync.md) and [the paired-device test](runbooks/paired-sync.md).
+
+The iOS distribution name was **Belay**. The code and Xcode scheme use **Rung**. The [TestFlight checklist](runbooks/testflight.md) shows how I distinguish a validated archive from a build actually installed on a phone. Run the offline example with Python 3.10 or newer.
+
+    python3 -B tools/beta_check.py examples/beta.json
+
+The fictional result is processed. No tester installation is recorded in that sample.
+
 ## Try it in memory
 
 Use a Mac running macOS 15 or newer with full Xcode and Swift 6. From this directory run the following in a disposable copy.

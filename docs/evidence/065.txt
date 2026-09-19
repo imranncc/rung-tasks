@@ -1,0 +1,13 @@
+Connect the reviewer walkthrough to beta and sync evidence
+
+Decision file    ../checks/065-connect-the-reviewer-walkthrough-to-beta-and-sync-evidence.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 187 tests in 10 suites passed
+
+Files under review
+README.md    088db6fd9c7e0943570fa4358ae3fbb1033a31f80ec449081780cc05d4f88781
+
+Scope
+Check delivery and signed integrations separately.
