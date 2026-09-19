@@ -1,0 +1,19 @@
+Resume unanswered prompts on their original cadence
+
+Decision file    ../checks/76-catchUpAfterAbsence.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 198 tests in 10 suites passed
+Passed    catchUpAfterAbsence()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    f9927f12ea69ecb47005058782a3a1c990c2dcfe7876fc43978b0cc9c1e83cc8
+
+Files under review
+Tests/ResumePrompt.swift    343154925db8a1d346a8985eb8e89bf456349217373040fed67c7ace4ae8242a
+Shared/Model/TaskItem.swift    175e468389f906b27ca8fcc2e1b9cf5d20c6b232b65b82cf1b9c9a393b9a3111
+
+Scope
+Check the same path on an isolated signed build.

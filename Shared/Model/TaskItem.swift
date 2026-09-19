@@ -169,7 +169,13 @@ public final class TaskItem {
         let from = scheduleAskedAt ?? now
         guard let next = cal.date(byAdding: .day, value: days, to: from),
               let at9 = cal.date(bySettingHour: 9, minute: 0, second: 0, of: next) else { return nil }
-        return at9 > now ? at9 : cal.date(byAdding: .day, value: days, to: at9)
+        if at9 > now { return at9 }
+        let elapsed = cal.dateComponents([.day], from: cal.startOfDay(for: at9),
+                                         to: cal.startOfDay(for: now)).day ?? 0
+        let last = elapsed - elapsed % days
+        if let today = cal.date(byAdding: .day, value: last, to: at9), today > now { return today }
+        guard last <= Int.max - days else { return nil }
+        return cal.date(byAdding: .day, value: last + days, to: at9)
     }
 
     public func apply(_ ladder: Ladder) {

@@ -77,3 +77,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Keep unreadable shares from opening a previous conversation](073-keep-unreadable-shares-from-opening-a-previous-conversation.md) · [Evidence](../evidence/073.txt)
 - [Reject durations that cannot represent a whole lead minute](74-rejectLossyOffsets.md) · [Evidence](../evidence/074.txt)
 - [Keep residual minutes visible on long reminder offsets](75-longLeadLabels.md) · [Evidence](../evidence/075.txt)
+- [Resume unanswered prompts on their original cadence](76-catchUpAfterAbsence.md) · [Evidence](../evidence/076.txt)
