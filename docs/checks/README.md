@@ -70,3 +70,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Keep conflicting completions out of automatic task repair](066-keep-conflicting-completions-out-of-automatic-task-repair.md) · [Evidence](../evidence/066.txt)
 - [Compare task deadlines and board names without flattening them](067-compare-task-deadlines-and-board-names-without-flattening-them.md) · [Evidence](../evidence/067.txt)
 - [Replay failed transfers across a restart and a late callback](068-replay-failed-transfers-across-a-restart-and-a-late-callback.md) · [Evidence](../evidence/068.txt)
+- [Check the next reminder after a recurring widget tap](069-check-the-next-reminder-after-a-recurring-widget-tap.md) · [Evidence](../evidence/069.txt)

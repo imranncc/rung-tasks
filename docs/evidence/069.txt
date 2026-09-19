@@ -1,0 +1,14 @@
+Check the next reminder after a recurring widget tap
+
+Decision file    ../checks/069-check-the-next-reminder-after-a-recurring-widget-tap.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 192 tests in 10 suites passed
+Passed    widgetRollsReminderWindow()
+
+Files under review
+Tests/WidgetRepeat.swift    560285d78b648a4047b7c55b052000eb28ca27e38d39d01a776e50504a5e0cef
+
+Scope
+Verify actual delivery and a change of device time zone.
