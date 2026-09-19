@@ -213,6 +213,8 @@ public final class TaskItem {
             completedAt = .now
             return false
         }
+        isCompleted = false
+        completedAt = nil
         dueDate = next
         modifiedAt = .now
         return true

@@ -1,0 +1,19 @@
+Clear stale completion markers on the next occurrence
+
+Decision file    ../checks/78-clearRolledMarker.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 200 tests in 10 suites passed
+Passed    clearRolledMarker()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    f674536773af92800ec6ee6837f91ec31a128328f60529d04d3fc4643d82ee09
+
+Files under review
+Tests/clearRolledMarker.swift    50d2d9d10e682414a6db9e288046c5d1bdd616748602ddd0a6a64118ceeedb8c
+Shared/Model/TaskItem.swift    03361ab142f2fb21b6efb77f03037be45a34d8e8dafdca10928f5b83466e2a3f
+
+Scope
+Recheck with a signed disposable store.
