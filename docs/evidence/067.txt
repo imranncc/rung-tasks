@@ -1,0 +1,15 @@
+Compare task deadlines and board names without flattening them
+
+Decision file    ../checks/067-compare-task-deadlines-and-board-names-without-flattening-them.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 189 tests in 10 suites passed
+Passed    preserveSeparateDeadlines()
+
+Files under review
+Tests/Distinct.swift    058299eb7c1c07c88ce1d33cb8f9ba9e77b62ac69d1674b1a33b3073ba7d7a88
+Shared/Store/Reconcile.swift    5e6b80bdf381f90a072511b78d227fd111e35e463b0c2d39390a8f2fc8d566cf
+
+Scope
+Review whether close timestamps from independent devices should ever be merged.

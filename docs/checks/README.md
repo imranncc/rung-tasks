@@ -68,3 +68,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Merge beta validation with the paired-device test plan](064-merge-beta-validation-with-the-paired-device-test-plan.md) · [Evidence](../evidence/064.txt)
 - [Connect the reviewer walkthrough to beta and sync evidence](065-connect-the-reviewer-walkthrough-to-beta-and-sync-evidence.md) · [Evidence](../evidence/065.txt)
 - [Keep conflicting completions out of automatic task repair](066-keep-conflicting-completions-out-of-automatic-task-repair.md) · [Evidence](../evidence/066.txt)
+- [Compare task deadlines and board names without flattening them](067-compare-task-deadlines-and-board-names-without-flattening-them.md) · [Evidence](../evidence/067.txt)

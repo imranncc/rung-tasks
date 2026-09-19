@@ -194,9 +194,14 @@ public enum Reconcile {
         return merged
     }
 
-    private static func duplicateKey(_ t: TaskItem) -> String {
-        let due = t.dueDate.map { String(Int($0.timeIntervalSince1970)) } ?? "none"
-        return "\(key(t.title))|\(due)|\(key(t.board?.name ?? ""))"
+    private struct DuplicateKey: Hashable {
+        let title: String
+        let due: Date?
+        let board: String?
+    }
+
+    private static func duplicateKey(_ task: TaskItem) -> DuplicateKey {
+        DuplicateKey(title: key(task.title), due: task.dueDate, board: task.board.map { key($0.name) })
     }
 
     /// Keeps the copy that carries the most, then the oldest, then the lowest
