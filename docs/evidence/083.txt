@@ -1,0 +1,19 @@
+Keep a deadline’s zone on a notes-only proposal
+
+Decision file    ../checks/83-keepEditZone.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 205 tests in 10 suites passed
+Passed    keepEditZone()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    a1279fc5364d1e213ec0e04904398eaddb8377aa6f5b1c3ad7298edb591574cb
+
+Files under review
+Tests/keepEditZone.swift    3fc95234cce860aae3cb365ace5203edeb0d983fb439e91ff064febfaa808799
+Shared/AI/ChangeApplier.swift    4c4192fd03d7c5f527d26530b9b027e5fcd53231ec8f77f5951ccc648055aba2
+
+Scope
+Recheck with a signed disposable store.

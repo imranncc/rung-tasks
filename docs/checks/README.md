@@ -84,3 +84,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Retire a waiting schedule when its time is supplied](80-retireQuestionAnchor.md) · [Evidence](../evidence/080.txt)
 - [Refuse a proposed rename with an unreadable deadline](81-rejectPartialEdits.md) · [Evidence](../evidence/081.txt)
 - [Use the import clock rules when reading proposed dates](82-strictAssistantClock.md) · [Evidence](../evidence/082.txt)
+- [Keep a deadline’s zone on a notes-only proposal](83-keepEditZone.md) · [Evidence](../evidence/083.txt)

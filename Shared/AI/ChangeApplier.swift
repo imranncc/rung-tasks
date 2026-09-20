@@ -106,7 +106,7 @@ public enum ChangeApplier {
         if let allDay = change.allDay { task.isAllDay = allDay }
         if let priority = change.priority { task.priority = priority }
         if let raw = change.repeatRule { task.repeatRaw = RepeatRule(raw: raw).raw }
-        task.timeZoneID = zone.identifier
+        if change.kind == .createTask || change.due != nil { task.timeZoneID = zone.identifier }
 
         if let name = change.list?.trimmed,
            let board = boards.first(where: { $0.name.caseInsensitiveCompare(name) == .orderedSame }) {
