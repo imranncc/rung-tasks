@@ -1,0 +1,19 @@
+Use the import clock rules when reading proposed dates
+
+Decision file    ../checks/82-strictAssistantClock.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 204 tests in 10 suites passed
+Passed    strictAssistantClock()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    e2003592ca900f95d7b9f50c2223ed3d94b9c0fe471dada7eccf291944f9de55
+
+Files under review
+Tests/strictAssistantClock.swift    30cf213fa3c00d81b5b395e6b7880b0657e3816bbf3b9c063ba3aded4c23110a
+Shared/AI/AssistChange.swift    b24f03043de0d68febe404f33ea17c3dc63914544b397b264d7c7d42f0f9a622
+
+Scope
+Recheck with a signed disposable store.

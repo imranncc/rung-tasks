@@ -82,21 +82,8 @@ public struct AssistChange: Codable, Identifiable, Hashable, Sendable {
     /// offset, because "due 23:59" means 23:59 where the student is sitting.
     public static func date(from string: String?, zone: TimeZone = .current) -> Date? {
         guard let string, !string.isEmpty else { return nil }
-        let f = DateFormatter()
-        f.locale = Locale(identifier: "en_US_POSIX")
-        f.timeZone = zone
-        for format in ["yyyy-MM-dd'T'HH:mm", "yyyy-MM-dd HH:mm", "yyyy-MM-dd"] {
-            f.dateFormat = format
-            if let d = f.date(from: string) {
-                // A bare date means end of day, matching how a syllabus reads.
-                if format == "yyyy-MM-dd" {
-                    var cal = Calendar.current; cal.timeZone = zone
-                    return cal.date(bySettingHour: 23, minute: 59, second: 0, of: d) ?? d
-                }
-                return d
-            }
-        }
-        return nil
+        let input = string.replacingOccurrences(of: "T", with: " ")
+        return TaskImporter.parseDue(input, zone: zone)?.date
     }
 
     public func dueDate(zone: TimeZone = .current) -> Date? { Self.date(from: due, zone: zone) }
