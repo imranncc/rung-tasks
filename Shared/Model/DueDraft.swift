@@ -60,7 +60,10 @@ struct DueDraft: Equatable {
         task.dueDate = resolvedDate(in: task.timeZone)
         task.isAllDay = isAllDay
         task.awaitsSchedule = awaitsSchedule
-        task.scheduleAskDays = scheduleAskDays
+        task.scheduleAskDays = max(1, scheduleAskDays)
+        if awaitsSchedule, date == nil, task.scheduleAskedAt == nil {
+            task.scheduleAskedAt = .now
+        }
         if includingReminders {
             task.repeatRule = repeatRule
             // Set together, in this order: assigning triggers re-derives

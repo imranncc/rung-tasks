@@ -1,0 +1,19 @@
+Anchor undated questions when saving the deadline editor
+
+Decision file    ../checks/79-anchorEditorQuestion.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 201 tests in 10 suites passed
+Passed    anchorEditorQuestion()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    584042d6c1950480e6095dd55ac658844d58f36125bb132dcbc9988664c1c064
+
+Files under review
+Tests/anchorEditorQuestion.swift    2bb896b0bd6dbeb3473ddef3fab99f8c4695c15b91ccf6482ab5456286ad90be
+Shared/Model/DueDraft.swift    06e51d98dee4f36790205f70f8f6567a6703a2fe74c4e5b62fe45bd2900b319b
+
+Scope
+Recheck with a signed disposable store.
