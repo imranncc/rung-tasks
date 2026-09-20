@@ -1,0 +1,19 @@
+Reject a proposal that would silently cancel recurrence
+
+Decision file    ../checks/84-proposalRepeat.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 206 tests in 10 suites passed
+Passed    proposalRepeat()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    d4ea193f5f371351ac9995c3ba1563f30cf5b7320dd6b8b43ad02f5855a56d21
+
+Files under review
+Tests/proposalRepeat.swift    b278d52a698b96eaf1300238e649ace3f7f389b3322577bda02d56116e3e29a8
+Shared/AI/ChangeApplier.swift    d642da2e067c2ccf51663d00863498db886b0833ee334adf756936564191464d
+
+Scope
+Recheck with a signed disposable store.

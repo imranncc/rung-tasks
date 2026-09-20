@@ -59,6 +59,7 @@ public enum ChangeApplier {
         for change in changes where change.isTask {
             if change.kind != .deleteTask, change.due != nil,
                change.dueDate(zone: zone) == nil { continue }
+            if change.kind != .deleteTask, let raw = change.repeatRule, RepeatRule.parse(raw) == nil { continue }
             switch change.kind {
             case .createTask:
                 guard let title = change.title?.trimmed, !title.isEmpty else { continue }
@@ -105,7 +106,7 @@ public enum ChangeApplier {
         if let notes = change.notes, !notes.isEmpty { task.notes = notes }
         if let allDay = change.allDay { task.isAllDay = allDay }
         if let priority = change.priority { task.priority = priority }
-        if let raw = change.repeatRule { task.repeatRaw = RepeatRule(raw: raw).raw }
+        if let raw = change.repeatRule, let rule = RepeatRule.parse(raw) { task.repeatRule = rule }
         if change.kind == .createTask || change.due != nil { task.timeZoneID = zone.identifier }
 
         if let name = change.list?.trimmed,
