@@ -80,7 +80,9 @@ public enum ChangeApplier {
                 applied += 1
 
             case .deleteTask:
-                guard let task = find(change.match, in: tasks) else { continue }
+                guard let task = find(change.match, in: tasks),
+                      let name = change.match?.trimmed,
+                      task.title.caseInsensitiveCompare(name) == .orderedSame else { continue }
                 context.delete(task)
                 tasks.removeAll { $0.persistentModelID == task.persistentModelID }
                 applied += 1

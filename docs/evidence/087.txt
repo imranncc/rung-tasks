@@ -1,0 +1,19 @@
+Require the complete task title for a proposed deletion
+
+Decision file    ../checks/87-noPrefixDelete.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 209 tests in 10 suites passed
+Passed    noPrefixDelete()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    eb29b62ab70d35432e866d652ebff8fd403835f89a6ea19eff743bd79687839b
+
+Files under review
+Tests/noPrefixDelete.swift    640fb0f210771827c5649e2b50c160a3f428baeccabfee5b817e52b6c7b859b5
+Shared/AI/ChangeApplier.swift    aed386b9675167f964f73ed2fae65a7e317b7772a908dce55350aac059d1b986
+
+Scope
+Recheck with a signed disposable store.

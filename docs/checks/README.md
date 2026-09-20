@@ -88,3 +88,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Reject a proposal that would silently cancel recurrence](84-proposalRepeat.md) · [Evidence](../evidence/084.txt)
 - [Validate proposed ladders before inserting a preset](85-proposalPreset.md) · [Evidence](../evidence/085.txt)
 - [Preserve existing alarms on a malformed reminder edit](86-proposalMinutes.md) · [Evidence](../evidence/086.txt)
+- [Require the complete task title for a proposed deletion](87-noPrefixDelete.md) · [Evidence](../evidence/087.txt)
