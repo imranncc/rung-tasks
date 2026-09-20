@@ -1,0 +1,19 @@
+Refuse a proposed rename with an unreadable deadline
+
+Decision file    ../checks/81-rejectPartialEdits.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 203 tests in 10 suites passed
+Passed    rejectPartialEdits()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    3716e5de234059454e5897a0ed080475cf5c20fc5d4249b77660497596961bb8
+
+Files under review
+Tests/ProposalDate.swift    f0cea14a317fbb677896f1982940353f56486ce242093b4ba9806ae7f4cc4b8d
+Shared/AI/ChangeApplier.swift    1b32e41ed1199f248b3976d216a4548257efcc2114706e3d786cceb208ac54a4
+
+Scope
+Check the same path on an isolated signed build.

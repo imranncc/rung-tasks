@@ -57,6 +57,8 @@ public enum ChangeApplier {
 
         // Pass 2: the tasks themselves.
         for change in changes where change.isTask {
+            if change.kind != .deleteTask, change.due != nil,
+               change.dueDate(zone: zone) == nil { continue }
             switch change.kind {
             case .createTask:
                 guard let title = change.title?.trimmed, !title.isEmpty else { continue }

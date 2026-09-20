@@ -82,3 +82,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Clear stale completion markers on the next occurrence](78-clearRolledMarker.md) · [Evidence](../evidence/078.txt)
 - [Anchor undated questions when saving the deadline editor](79-anchorEditorQuestion.md) · [Evidence](../evidence/079.txt)
 - [Retire a waiting schedule when its time is supplied](80-retireQuestionAnchor.md) · [Evidence](../evidence/080.txt)
+- [Refuse a proposed rename with an unreadable deadline](81-rejectPartialEdits.md) · [Evidence](../evidence/081.txt)
