@@ -60,6 +60,7 @@ public enum ChangeApplier {
         for change in changes where change.isTask {
             if change.kind != .deleteTask, change.due != nil,
                change.dueDate(zone: zone) == nil { continue }
+            if change.kind != .deleteTask, let minutes = change.reminders, minutes.contains(where: { $0 < 0 }) { continue }
             if change.kind != .deleteTask, let raw = change.repeatRule, RepeatRule.parse(raw) == nil { continue }
             switch change.kind {
             case .createTask:

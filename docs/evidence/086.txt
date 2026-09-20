@@ -1,0 +1,19 @@
+Preserve existing alarms on a malformed reminder edit
+
+Decision file    ../checks/86-proposalMinutes.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 208 tests in 10 suites passed
+Passed    proposalMinutes()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    b555fb85c8c36200950b73a2cb1e1b72e7bb0dfd8b43edaad245899d4cbe5162
+
+Files under review
+Tests/proposalMinutes.swift    dd9871a761decc5790579b2eb5eb92e80c2e8cd2f5934743a7692e151956d229
+Shared/AI/ChangeApplier.swift    d9817c4633d370dcd85e3357697ac50eeec6ee88ff44265aae73c938529dc032
+
+Scope
+Recheck with a signed disposable store.
