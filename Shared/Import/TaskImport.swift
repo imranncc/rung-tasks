@@ -325,9 +325,10 @@ public enum TaskImporter {
                                          reminders: [], detail: "multiple matching tasks"))
                 continue
             }
-            let zone = entry.timeZone.flatMap(TimeZone.init(identifier:)) ?? fileZone
-            if entry.timeZone != nil, TimeZone(identifier: entry.timeZone!) == nil {
-                report.problems.append("'\(entry.title)': unknown time zone '\(entry.timeZone!)'; used \(zone.identifier)")
+            guard let zone = TimeZone(identifier: entry.timeZone ?? zoneName) else {
+                report.rows.append(.init(title: entry.title, action: "rejected", due: entry.due,
+                                         reminders: [], detail: "unknown task time zone"))
+                continue
             }
 
             // A deadline that does not parse must not quietly become an undated

@@ -90,3 +90,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Preserve existing alarms on a malformed reminder edit](86-proposalMinutes.md) · [Evidence](../evidence/086.txt)
 - [Require the complete task title for a proposed deletion](87-noPrefixDelete.md) · [Evidence](../evidence/087.txt)
 - [Stop ambiguous imports before selecting the oldest task](88-ambiguousImport.md) · [Evidence](../evidence/088.txt)
+- [Reject a mistyped task zone instead of moving its deadline](89-unknownRowZone.md) · [Evidence](../evidence/089.txt)

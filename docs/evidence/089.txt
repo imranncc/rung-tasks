@@ -1,0 +1,19 @@
+Reject a mistyped task zone instead of moving its deadline
+
+Decision file    ../checks/89-unknownRowZone.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 211 tests in 10 suites passed
+Passed    unknownRowZone()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    4c6ddf128081ef97931cefac999e1f54af544c9a638705643042b1e63088c342
+
+Files under review
+Tests/unknownRowZone.swift    fc5ac9175562095aebcc7ca6e9511330487bd32d837379554d35a1e25f45a301
+Shared/Import/TaskImport.swift    970248b41112034235c80a61d0a7ac1168ab57face2a763ad7e6d6515987c75c
+
+Scope
+Recheck with a signed disposable store.
