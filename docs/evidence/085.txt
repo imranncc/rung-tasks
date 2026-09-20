@@ -1,0 +1,19 @@
+Validate proposed ladders before inserting a preset
+
+Decision file    ../checks/85-proposalPreset.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 207 tests in 10 suites passed
+Passed    proposalPreset()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    ecdb0c4cea0e3f78f5f4849f02eb8d66f7fcbe3aafc39b692f4264ee52a4b340
+
+Files under review
+Tests/proposalPreset.swift    351f59cbafa84f727641b39f97f4fac51f182bce99381ad51d015a95ba8228d8
+Shared/AI/ChangeApplier.swift    b6c514d6e714159ce86212d0f84631b7354b68f0ca362d3dec6f26a24596ed6d
+
+Scope
+Recheck with a signed disposable store.

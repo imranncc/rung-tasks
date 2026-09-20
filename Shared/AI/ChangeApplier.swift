@@ -46,7 +46,8 @@ public enum ChangeApplier {
                       let mins = change.minutes, !mins.isEmpty,
                       !ladders.contains(where: { $0.name.caseInsensitiveCompare(name) == .orderedSame })
                 else { continue }
-                let preset = LadderPreset(name: name, minutes: mins,
+                guard mins.allSatisfy({ $0 >= 0 }) else { continue }
+                let preset = LadderPreset(name: name, minutes: Array(Set(mins)),
                                           sortIndex: (ladders.map(\.sortIndex).max() ?? 0) + 1)
                 context.insert(preset); ladders.append(preset); applied += 1
 
