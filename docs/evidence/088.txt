@@ -1,0 +1,19 @@
+Stop ambiguous imports before selecting the oldest task
+
+Decision file    ../checks/88-ambiguousImport.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 210 tests in 10 suites passed
+Passed    ambiguousImport()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    d8a7f845bff454339c2872423fa4f30b3cfeef314738c83e2a9213974b14548e
+
+Files under review
+Tests/ambiguousImport.swift    865f8f6f870ff2b705f9e652fd9abf66f335fea4235e997d0d028bfa647ff73f
+Shared/Import/TaskImport.swift    db5b354384a6b46975e1533793cce14d19a2dafa8114ec9e3d732ae88f087408
+
+Scope
+Recheck with a signed disposable store.

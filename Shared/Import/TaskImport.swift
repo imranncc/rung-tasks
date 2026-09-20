@@ -271,14 +271,8 @@ public enum TaskImporter {
         }
 
         let existing = (try? context.fetch(FetchDescriptor<TaskItem>())) ?? []
-        var byTitle: [String: TaskItem] = [:]
-        for task in existing {
-            let k = normalise(task.title)
-            // An existing duplicate would make the choice arbitrary; keep the
-            // oldest so a re-run is stable rather than alternating.
-            if let prior = byTitle[k], prior.createdAt <= task.createdAt { continue }
-            byTitle[k] = task
-        }
+        let matches = Dictionary(grouping: existing) { normalise($0.title) }
+        let byTitle = matches.compactMapValues { $0.count == 1 ? $0.first : nil }
 
         let boards = (try? context.fetch(FetchDescriptor<Board>())) ?? []
         var tags = (try? context.fetch(FetchDescriptor<Tag>())) ?? []
@@ -326,6 +320,11 @@ public enum TaskImporter {
             let key = normalise(entry.title)
             guard !key.isEmpty, applied.insert(key).inserted else { continue }
 
+            if (matches[key]?.count ?? 0) > 1 {
+                report.rows.append(.init(title: entry.title, action: "rejected", due: entry.due,
+                                         reminders: [], detail: "multiple matching tasks"))
+                continue
+            }
             let zone = entry.timeZone.flatMap(TimeZone.init(identifier:)) ?? fileZone
             if entry.timeZone != nil, TimeZone(identifier: entry.timeZone!) == nil {
                 report.problems.append("'\(entry.title)': unknown time zone '\(entry.timeZone!)'; used \(zone.identifier)")
