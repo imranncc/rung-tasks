@@ -75,6 +75,7 @@ struct DueDraft: Equatable {
         // Setting a real time answers the question the app was going to ask,
         // so it stops asking.
         if !isAllDay, date != nil { task.awaitsSchedule = false }
+        if !task.awaitsSchedule { task.scheduleAskedAt = nil }
     }
 }
 

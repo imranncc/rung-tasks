@@ -1,0 +1,19 @@
+Retire a waiting schedule when its time is supplied
+
+Decision file    ../checks/80-retireQuestionAnchor.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 202 tests in 10 suites passed
+Passed    retireQuestionAnchor()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    6835f373915681ea1f976f060e93cfb333f15867cf2ede0470fefb8f8d2090ad
+
+Files under review
+Tests/retireQuestionAnchor.swift    ead25d05030e514120537abe1a00c3fa1b26d2baf888f5322f3c3fef3c20e0ea
+Shared/Model/DueDraft.swift    24ee20c723a9e48d24ea8ace4b91b66e89e9f9d7e0d7e95b7ab1a7deb10f501e
+
+Scope
+Recheck with a signed disposable store.
