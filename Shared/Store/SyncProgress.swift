@@ -7,7 +7,7 @@ struct SyncProgress: Codable, Equatable {
         var failure: String?
 
         mutating func finish(at time: Date, failure message: String?) {
-            if let latest, time < latest { return }
+            if let latest, time < latest || (time == latest && failure != nil && message == nil) { return }
             latest = time
             failure = message
             if message == nil { success = time }

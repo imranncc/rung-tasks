@@ -1,0 +1,19 @@
+Keep a sync failure until a later success arrives
+
+Decision file    ../checks/100-tiedTransfer.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 222 tests in 10 suites passed
+Passed    tiedTransfer()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    4c8c7743afd1d21f0cce4e678d0a96621e17c74b406092655d53d10822b1be25
+
+Files under review
+Tests/tiedTransfer.swift    e8eabcd7fbe3a77975efc81d83689e7f58cb8013709278bb17c502d671e227bf
+Shared/Store/SyncProgress.swift    f8cad9e83c8cadb46d11c7e32801154dd13d2f20a77f61887e5693ed3d58b732
+
+Scope
+Recheck with a signed disposable store.
