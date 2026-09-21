@@ -103,3 +103,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Ignore ambiguous and completed snooze targets](99-safePostpone.md) · [Evidence](../evidence/099.txt)
 - [Keep a sync failure until a later success arrives](100-tiedTransfer.md) · [Evidence](../evidence/100.txt)
 - [Treat unfamiliar queue flags as an unavailable estimate](101-driftedQueue.md) · [Evidence](../evidence/101.txt)
+- [Pin scheduled instants across travel and repeated hours](102-pinnedTrigger.md) · [Evidence](../evidence/102.txt)

@@ -219,8 +219,11 @@ public final class NotificationScheduler {
             content.userInfo["uid"] = identifier
                 .components(separatedBy: NotificationScheduler.separator).first ?? identifier
 
-            let parts = Calendar.current.dateComponents(
-                [.year, .month, .day, .hour, .minute, .second], from: fireDate)
+            // Preserve the absolute deadline across travel and repeated local hours.
+            var calendar = Calendar(identifier: .gregorian)
+            calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+            let parts = calendar.dateComponents(
+                [.calendar, .timeZone, .year, .month, .day, .hour, .minute, .second], from: fireDate)
             return UNNotificationRequest(
                 identifier: identifier,
                 content: content,

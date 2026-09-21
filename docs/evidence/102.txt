@@ -1,0 +1,19 @@
+Pin scheduled instants across travel and repeated hours
+
+Decision file    ../checks/102-pinnedTrigger.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 224 tests in 10 suites passed
+Passed    pinnedTrigger()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    2354b65c51d982cbb375291657e535718d3f8d2931a8fb80f805d85e3c17fe6d
+
+Files under review
+Tests/pinnedTrigger.swift    17a991a0183ff2df03396b4bda9409a89063fcab7d23bc80080b00838dd9d478
+Shared/Notifications/NotificationScheduler.swift    92ebfe4b037834cadd4103f8d2e7a453297702e5a8cd138531c0863b7a66a681
+
+Scope
+Compare actual delivery after changing a disposable device zone.
