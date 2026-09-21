@@ -1,0 +1,19 @@
+Report a changed preset name even when offsets match
+
+Decision file    ../checks/92-previewPresetName.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 214 tests in 10 suites passed
+Passed    previewPresetName()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    5d74b33fe29687026b5ec072a8cc1ff760d789f11ec62ce568da57546f73f3ad
+
+Files under review
+Tests/previewPresetName.swift    ed417940930038ee1012ea95a96129200927f9aad62dfecd45cfb79552cfdb02
+Shared/Import/TaskImport.swift    288a8e5d5bd40032bc1b33e3380bc8a7bb5071ea3812aa683a870ff3c279ed11
+
+Scope
+Recheck with a signed disposable store.

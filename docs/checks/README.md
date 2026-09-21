@@ -93,3 +93,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Reject a mistyped task zone instead of moving its deadline](89-unknownRowZone.md) · [Evidence](../evidence/089.txt)
 - [Validate recurrence before creating an implicit course](90-invalidRepeatTag.md) · [Evidence](../evidence/090.txt)
 - [Show a newly assigned course during import preview](91-previewNewTag.md) · [Evidence](../evidence/091.txt)
+- [Report a changed preset name even when offsets match](92-previewPresetName.md) · [Evidence](../evidence/092.txt)

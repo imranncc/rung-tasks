@@ -498,6 +498,7 @@ public enum TaskImporter {
         parts.append(String(t.awaitsSchedule))
         parts.append(String(t.scheduleAskDays))
         parts.append(t.repeatRaw)
+        parts.append(t.ladderID ?? "")
         parts.append(tags)
         return parts.joined(separator: "|")
     }
@@ -517,6 +518,7 @@ public enum TaskImporter {
             || t.awaitsSchedule != (e.awaitsSchedule ?? false)
             || (e.askDays.map { max(1, $0) != t.scheduleAskDays } ?? false)
             || t.timeZoneID != zone.identifier
+            || t.ladderID != ladder
             || t.repeatRule != repeats
             || t.reminderMinutes != minutes.sorted(by: >)
             || (e.priority.map { $0 != t.priority } ?? false)
