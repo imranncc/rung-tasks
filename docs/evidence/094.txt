@@ -1,0 +1,19 @@
+Avoid rewriting unchanged tasks during import replay
+
+Decision file    ../checks/94-quietReplay.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 216 tests in 10 suites passed
+Passed    quietReplay()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    5b8b54fdc5855feac8c0e6f06f80fb50f680b929077748bcaac78220d098bc89
+
+Files under review
+Tests/quietReplay.swift    494b9c1ec754bc5589bb1c7849e030ea134b578116472534e49dd316dbae025e
+Shared/Import/TaskImport.swift    cc60e05863f301f036a96d006ab9917a730684e6c1a40c4f9885bd36cb51e392
+
+Scope
+Recheck with a signed disposable store.

@@ -95,3 +95,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Show a newly assigned course during import preview](91-previewNewTag.md) · [Evidence](../evidence/091.txt)
 - [Report a changed preset name even when offsets match](92-previewPresetName.md) · [Evidence](../evidence/092.txt)
 - [Keep the original board in a completed import receipt](93-moveReceipt.md) · [Evidence](../evidence/093.txt)
+- [Avoid rewriting unchanged tasks during import replay](94-quietReplay.md) · [Evidence](../evidence/094.txt)

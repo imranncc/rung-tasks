@@ -412,13 +412,11 @@ public enum TaskImporter {
 
             if let task = byTitle[key] {
                 let priorBoard = task.board?.name
-                let before = fingerprint(task)
-                if !dryRun { write(entry, into: task, due: due, allDay: allDay, zone: zone,
-                                   minutes: minutes, ladder: ladderName, board: board, tag: tag,
-                                   repeats: repeats) }
-                let changed = dryRun ? willChange(entry, task, due, allDay, zone,
-                                                  minutes, ladderName, board, tag, repeats)
-                                     : before != fingerprint(task)
+                let changed = willChange(entry, task, due, allDay, zone, minutes, ladderName, board, tag, repeats)
+                if changed && !dryRun {
+                    write(entry, into: task, due: due, allDay: allDay, zone: zone,
+                          minutes: minutes, ladder: ladderName, board: board, tag: tag, repeats: repeats)
+                }
                 let moved = board.map { $0.name != priorBoard } ?? false
                 var note = moved
                     ? "moving to \(board?.name ?? "?") from \(priorBoard ?? "no list")"
@@ -482,28 +480,6 @@ public enum TaskImporter {
         task.modifiedAt = .now
     }
 
-    /// Everything the importer is allowed to write, so a real run can tell
-    /// whether it actually changed anything. The list and the tags were both
-    /// missing, so moving a whole term between lists reported "unchanged".
-    private static func fingerprint(_ t: TaskItem) -> String {
-        let tags = (t.tags ?? []).map { $0.name }.sorted().joined(separator: ",")
-        var parts: [String] = []
-        parts.append(t.title)
-        parts.append(String(t.dueDate?.timeIntervalSince1970 ?? -1))
-        parts.append(t.reminderMinutes.map(String.init).joined(separator: "."))
-        parts.append(String(t.priority))
-        parts.append(t.notes)
-        parts.append(t.timeZoneID)
-        parts.append(t.board?.name ?? "-")
-        parts.append(String(t.isAllDay))
-        parts.append(String(t.awaitsSchedule))
-        parts.append(String(t.scheduleAskDays))
-        parts.append(t.repeatRaw)
-        parts.append(t.ladderID ?? "")
-        parts.append(tags)
-        return parts.joined(separator: "|")
-    }
-
     /// A dry run is only worth running if it tells the truth about everything
     /// the real run would touch. The list and the course tag were both left out,
     /// so moving a whole term from one list to another reported "unchanged" for
@@ -519,6 +495,7 @@ public enum TaskImporter {
             || t.awaitsSchedule != (e.awaitsSchedule ?? false)
             || (e.askDays.map { max(1, $0) != t.scheduleAskDays } ?? false)
             || t.timeZoneID != zone.identifier
+            || ((e.awaitsSchedule ?? false) && due == nil && t.scheduleAskedAt == nil)
             || t.ladderID != ladder
             || t.repeatRule != repeats
             || t.reminderMinutes != minutes.sorted(by: >)
