@@ -127,7 +127,7 @@ public final class NotificationScheduler {
             ?? request.identifier
         guard let task = open[uid] else { return true }
         // A question has no due-date window to fall out of.
-        if request.identifier.hasSuffix("\(separator)ask") { return false }
+        if request.identifier.hasSuffix("\(separator)ask") { return task.missingPiece == .nothing }
         guard let due = task.dueDate else { return false }
         // Earlier than the first rung of the current deadline could fire, with
         // a minute of slack for delivery jitter.

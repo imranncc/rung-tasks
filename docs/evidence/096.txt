@@ -1,0 +1,19 @@
+Clear delivered scheduling questions after a time is set
+
+Decision file    ../checks/96-answeredPrompt.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 218 tests in 10 suites passed
+Passed    answeredPrompt()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    cd36d60e2cdfee4d898ee1f447d61e0579af0bbee024a98fff07f92c3953b5fa
+
+Files under review
+Tests/answeredPrompt.swift    6e924cc722f14e5f5922f3f4cea6dcc74c3da386fd6eb8dde3cd4f6c6735a400
+Shared/Notifications/NotificationScheduler.swift    974e2db88765f70b911a63e340be4ffbdef65e0475994964633786586f5f9844
+
+Scope
+Recheck with a signed disposable store.

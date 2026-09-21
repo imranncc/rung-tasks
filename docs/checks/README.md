@@ -97,3 +97,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Keep the original board in a completed import receipt](93-moveReceipt.md) · [Evidence](../evidence/093.txt)
 - [Avoid rewriting unchanged tasks during import replay](94-quietReplay.md) · [Evidence](../evidence/094.txt)
 - [Stop imports when the existing inventory cannot be read](95-importReadGuard.md) · [Evidence](../evidence/095.txt)
+- [Clear delivered scheduling questions after a time is set](96-answeredPrompt.md) · [Evidence](../evidence/096.txt)
