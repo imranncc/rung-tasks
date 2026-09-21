@@ -107,3 +107,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Check category and interruption policy on real request objects](103-requestRouting.md) · [Evidence](../evidence/103.txt)
 - [Exclude conflicting request identities from the alarm window](104-requestConflict.md) · [Evidence](../evidence/104.txt)
 - [Stabilize tied widget rows built outside the store loader](105-directEntryOrder.md) · [Evidence](../evidence/105.txt)
+- [Reserve widget space for tasks with a usable checkbox](106-widgetConflictRows.md) · [Evidence](../evidence/106.txt)

@@ -31,7 +31,7 @@ public enum WidgetData {
         let dated = ListRules.ordered(tasks.filter { $0.dueDate != nil })
         let inScope = dated.filter { scope(options.scope, holds: $0, now: now) }
         let cutoff = now.addingTimeInterval(-WidgetAction.completedGrace)
-        let visible = inScope.filter { task in
+        let candidates = inScope.filter { task in
             guard task.isCompleted else { return true }
             guard options.showCompleted else { return false }
             return (task.completedAt ?? .distantPast) > cutoff
@@ -40,6 +40,8 @@ public enum WidgetData {
         // Open rows first, then take the limit. Taking the limit first let a
         // ticked row hold a slot that belonged to something still owed. Entry
         // still does the final ordering - see Entry.init.
+        let groups = Dictionary(grouping: tasks, by: \.uid)
+        let visible = candidates.filter { !$0.uid.isEmpty && groups[$0.uid]?.count == 1 }
         let ranked = visible.filter { !$0.isCompleted } + visible.filter(\.isCompleted)
         let items = ranked.prefix(max(0, limit)).map { task in
             let parts = NotificationScheduler.split(for: task)

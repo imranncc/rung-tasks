@@ -1,0 +1,19 @@
+Reserve widget space for tasks with a usable checkbox
+
+Decision file    ../checks/106-widgetConflictRows.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 228 tests in 10 suites passed
+Passed    widgetConflictRows()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    aee2e764801371d127433fc83613fb236de0e7f35be165fef2dd9e6d318c8a99
+
+Files under review
+Tests/widgetConflictRows.swift    c042edfc95f2d1d4a590180014d2b0f2ac02cc907c10e5adecb3ba24919f60e7
+Shared/Widget/WidgetData.swift    655ad5c67f3f28b025bb7d1492cb63db5e44ce2dc8c64daf0816107bf7ac001a
+
+Scope
+Review the count discrepancy and offer a conflict list before distribution.
