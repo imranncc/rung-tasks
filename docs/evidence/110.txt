@@ -1,0 +1,19 @@
+Sanitize older attachment blocks when resuming a thread
+
+Decision file    ../checks/110-legacyWire.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 232 tests in 10 suites passed
+Passed    legacyWire()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    efe995457611c5eb5f579a4e7dd3518e8d015d56dc3de7fc357f4624cf727a00
+
+Files under review
+Tests/legacyWire.swift    83b089f137366bda6064544b000958f6ed8add07f892a468f044a8bf7b99f9ef
+Shared/AI/ThreadStore.swift    c3f8d7ebd70be91ac21935549b945b9b5b4d38acc1dc4c3198fb3bae62fdf109
+
+Scope
+No automatic rewrite of previously synced messages is attempted.

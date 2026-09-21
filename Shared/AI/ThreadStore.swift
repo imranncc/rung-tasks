@@ -95,7 +95,7 @@ public enum ThreadStore {
         guard let data,
               let any = try? JSONSerialization.jsonObject(with: data),
               let rows = any as? [[String: Any]] else { return [] }
-        return rows
+        return sanitize(wire: rows)
     }
 
     /// A readable first line for the history list.
