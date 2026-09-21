@@ -1,0 +1,19 @@
+Limit attachment cleanup to orphaned regular files
+
+Decision file    ../checks/112-pruneOnlyOwned.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 234 tests in 10 suites passed
+Passed    pruneOnlyOwned()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    e3fc51c85f04f4d5715c40eda1ed3c96598d54628e4c0104072e59a4333ef7d8
+
+Files under review
+Tests/pruneOnlyOwned.swift    600bd82ed2ae3edbc5f3c45f1b34db9c28b843dc803890441cb66c7a3359c31b
+Shared/AI/AttachmentStore.swift    8a2308b47ad2bb68b3c0f65aa1759fc7e396f9dffb737a741fb94b37522cc395
+
+Scope
+Verify conversation fetch completeness before invoking cleanup on a signed build.

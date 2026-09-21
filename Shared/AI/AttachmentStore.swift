@@ -60,7 +60,14 @@ public enum AttachmentStore {
     public static func prune(keeping names: Set<String>) {
         guard let folder else { return }
         let all = (try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? []
-        for file in all where !names.contains(file) {
+        prune(in: folder, files: all, keeping: names)
+    }
+
+    static func prune(in folder: URL, files: [String], keeping names: Set<String>) {
+        for file in files where owns(file) && !names.contains(file) {
+            let url = folder.appendingPathComponent(file)
+            guard let values = try? url.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey]),
+                  values.isRegularFile == true, values.isSymbolicLink == false else { continue }
             try? FileManager.default.removeItem(at: folder.appendingPathComponent(file))
         }
     }
