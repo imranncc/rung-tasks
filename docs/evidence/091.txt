@@ -1,0 +1,19 @@
+Show a newly assigned course during import preview
+
+Decision file    ../checks/91-previewNewTag.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 213 tests in 10 suites passed
+Passed    previewNewTag()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    547e897d76eb6dedc096e8a580cbbb72fc4295c4f61e62f4990fc89bcf924c39
+
+Files under review
+Tests/previewNewTag.swift    c0447c3ee9d57b04d929d7fdfb070e805e8f2ebcc71970ad34e8617bf7e468aa
+Shared/Import/TaskImport.swift    ff7078cdfab0056125c6381d7ff4bd96438bd48f272a5a828c53500d0306e953
+
+Scope
+Recheck with a signed disposable store.

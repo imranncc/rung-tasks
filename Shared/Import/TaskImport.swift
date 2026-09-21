@@ -396,7 +396,9 @@ public enum TaskImporter {
             if let course = entry.course, !course.isEmpty {
                 if let found = tags.first(where: { $0.name.caseInsensitiveCompare(course) == .orderedSame }) {
                     tag = found
-                } else if !dryRun {
+                } else if dryRun {
+                    tag = Tag(name: course)
+                } else {
                     let made = Tag(name: course,
                                    colorHex: Palette.next(after: tags.map(\.colorHex)),
                                    sortIndex: tags.count)
