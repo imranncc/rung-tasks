@@ -122,3 +122,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Require a unique preset when applying a reminder proposal](118-ambiguousPreset.md) · [Evidence](../evidence/118.txt)
 - [Leave listless work unfiled during unrelated edits](119-noImplicitMove.md) · [Evidence](../evidence/119.txt)
 - [Render the imported all-day override in both receipts](120-overrideReceipt.md) · [Evidence](../evidence/120.txt)
+- [Mark import results unconfirmed when the local save fails](121-importSaveReceipt.md) · [Evidence](../evidence/121.txt)

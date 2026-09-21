@@ -1,0 +1,19 @@
+Mark import results unconfirmed when the local save fails
+
+Decision file    ../checks/121-importSaveReceipt.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 243 tests in 10 suites passed
+Passed    importSaveReceipt()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    d81114a9cd6f20205d14d1b99689ed756e2d07324d713a03db2068860701065d
+
+Files under review
+Tests/importSaveReceipt.swift    1f70a47bd600a27d43d2ff377e872028b35ed1f20a09a987fef6215d78831de5
+Shared/Import/TaskImport.swift    cc8ed91dafe3844703faf8c8318ee3bd06a73cc10414c3c4bb086006be0002a7
+
+Scope
+The success path ran against SwiftData. Failure injection and rollback policy still need review.

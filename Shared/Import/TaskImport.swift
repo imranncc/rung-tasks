@@ -447,7 +447,18 @@ public enum TaskImporter {
             }
         }
 
-        if !dryRun { try? context.save() }
+        if !dryRun && context.hasChanges {
+            do { try context.save() }
+            catch {
+                report.problems.append("Local save failed. Changes remain unconfirmed in this context.")
+                for i in report.rows.indices where ["created", "updated"].contains(report.rows[i].action) {
+                    report.rows[i].action = "unconfirmed"
+                }
+                for i in report.groups.indices where report.groups[i].action != "unchanged" {
+                    report.groups[i].action = "unconfirmed"
+                }
+            }
+        }
         return report
     }
 
