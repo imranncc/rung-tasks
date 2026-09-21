@@ -119,3 +119,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Check the exact boundary for automatic task removal](115-deletionLimit.md) · [Evidence](../evidence/115.txt)
 - [Show only offsets the deadline editor will save](116-previewDraftOffsets.md) · [Evidence](../evidence/116.txt)
 - [Resolve preset previews without guessing between case variants](117-previewLadderCase.md) · [Evidence](../evidence/117.txt)
+- [Require a unique preset when applying a reminder proposal](118-ambiguousPreset.md) · [Evidence](../evidence/118.txt)

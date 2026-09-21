@@ -1,0 +1,19 @@
+Require a unique preset when applying a reminder proposal
+
+Decision file    ../checks/118-ambiguousPreset.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 240 tests in 10 suites passed
+Passed    ambiguousPreset()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    181e3dacadf077f7f4b082a993512b3859c4c37e37e6a5b3f7f1d6aa4d745a78
+
+Files under review
+Tests/ambiguousPreset.swift    fad3498163e68e5a2b7c1668cdffb444763064a1abfa53f55c306695dc05b9bf
+Shared/AI/ChangeApplier.swift    e76ff54101ec9a3bb027e56097b0383458ff3544878fdb3065ff7974b06bd69e
+
+Scope
+Recheck with a signed disposable store.
