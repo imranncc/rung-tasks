@@ -1,0 +1,19 @@
+Stabilize tied widget rows built outside the store loader
+
+Decision file    ../checks/105-directEntryOrder.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 227 tests in 10 suites passed
+Passed    directEntryOrder()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    91207f24fe2bff92af42ee27a7bc019c4567018eb91ae409849a4ef6325aef9e
+
+Files under review
+Tests/directEntryOrder.swift    f0f1337f3a06241fa0c66414f0c97451e61f3b93aa52e46576c19e9f8dc94ca9
+Shared/Widget/WidgetSurface.swift    c6a7741546fa804f18de5e9440771f33d72384253b21c5f48a266a71ea8cbe3b
+
+Scope
+Recheck with a signed disposable store.

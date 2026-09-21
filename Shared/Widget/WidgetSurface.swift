@@ -135,7 +135,9 @@ public struct Entry: TimelineEntry {
         // one thing a harness must never do.
         self.items = items.sorted { a, b in
             if a.done != b.done { return !a.done }
-            return a.due < b.due
+            if a.due != b.due { return a.due < b.due }
+            let order = a.title.localizedStandardCompare(b.title)
+            return order == .orderedSame ? a.id < b.id : order == .orderedAscending
         }
         self.total = total
         self.options = options
