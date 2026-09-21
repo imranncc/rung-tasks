@@ -1,0 +1,18 @@
+Read a sanitized conversation from a second SwiftData context
+
+Decision file    ../checks/113-threadReadback.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 235 tests in 10 suites passed
+Passed    threadReadback()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    identical native files
+Native inputs SHA-256    e3fc51c85f04f4d5715c40eda1ed3c96598d54628e4c0104072e59a4333ef7d8
+
+Files under review
+Tests/threadReadback.swift    47a72ad919eee3db4a5c1cb18b4fea2793d5e4bcf1cd73fb074d79a7a3779431
+
+Scope
+Local persistence does not demonstrate cloud delivery or deletion.

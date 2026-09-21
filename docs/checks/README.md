@@ -114,3 +114,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Sanitize older attachment blocks when resuming a thread](110-legacyWire.md) · [Evidence](../evidence/110.txt)
 - [Recognize only app-owned attachment filenames on restore](111-attachmentName.md) · [Evidence](../evidence/111.txt)
 - [Limit attachment cleanup to orphaned regular files](112-pruneOnlyOwned.md) · [Evidence](../evidence/112.txt)
+- [Read a sanitized conversation from a second SwiftData context](113-threadReadback.md) · [Evidence](../evidence/113.txt)
