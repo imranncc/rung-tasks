@@ -1,0 +1,67 @@
+{
+  "events": [
+    [
+      "save",
+      "phone",
+      "lens",
+      1
+    ]
+  ],
+  "expect": "local-only",
+  "controls": [
+    {
+      "events": [
+        [
+          "save",
+          "phone",
+          "lens",
+          2
+        ],
+        [
+          "save",
+          "phone",
+          "lens",
+          1
+        ]
+      ],
+      "expect": "stale"
+    },
+    {
+      "events": [
+        [
+          "save",
+          "phone",
+          "lens",
+          0
+        ]
+      ],
+      "expect": "invalid"
+    },
+    {
+      "events": [
+        [
+          "save",
+          "phone",
+          "lens",
+          "true"
+        ]
+      ],
+      "expect": "invalid"
+    },
+    {
+      "events": [
+        [
+          "save",
+          "account",
+          "lens",
+          1
+        ]
+      ],
+      "expect": "invalid"
+    },
+    {
+      "events": [],
+      "expect": "invalid"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+"""Replay synthetic observations. This module never opens the application store."""
+import json
+import sys
+from pathlib import Path
+
+
+def replay(events):
+    """Apply a finite trace in observation order. Return a public status only."""
+    if type(events) is not list or not events or len(events) > 256:
+        raise ValueError("trace length")
+    state = {}
+    for event in events:
+        if type(event) is not list or not event or type(event[0]) is not str:
+            raise ValueError("event format")
+        action, *args = event
+        operation = OPERATIONS.get(action)
+        if operation is None:
+            raise ValueError("unknown action")
+        handler, signature = operation
+        if len(signature) != len(args):
+            raise ValueError("event shape")
+        for value, rule in zip(args, signature):
+            if rule is int:
+                if type(value) is not int or not 0 <= value <= 2**31 - 1:
+                    raise ValueError("integer range")
+            elif type(value) is not str or value not in rule:
+                raise ValueError("unknown label")
+        state["result"] = handler(state, *args)
+    return state["result"]
+
+
+DEVICES = ("phone", "mac")
+TASKS = ("lens", "dome", "chart")
+OPERATIONS = {}
+
+
+def operation(name, *signature):
+    def register(handler):
+        OPERATIONS[name] = handler, signature
+        return handler
+    return register
+
+
+@operation("save", DEVICES, TASKS, int)
+def save(s, device, task, revision):
+    if not revision:
+        raise ValueError("revision")
+    key = device, task
+    if revision <= s.setdefault("local", {}).get(key, 0):
+        return "stale"
+    s["local"][key] = revision
+    s.setdefault("pending", {})[key] = revision
+    return "local-only"
+
+
+if __name__ == "__main__":
+    try:
+        fixture = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+        result = replay(fixture["events"])
+        print(result)
+        sys.exit(0 if result == fixture["expect"] else 1)
+    except (IndexError, OSError, ValueError, TypeError, KeyError):
+        sys.exit("Invalid trace")

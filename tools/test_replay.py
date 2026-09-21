@@ -1,0 +1,20 @@
+import json
+import unittest
+from pathlib import Path
+from replay import replay
+
+
+class TraceChecks(unittest.TestCase):
+    def case(self, name):
+        path = Path(__file__).resolve().parents[1] / "examples" / "traces" / (name + ".json")
+        fixture = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(replay(fixture["events"]), fixture["expect"])
+        for control in fixture["controls"]:
+            if control["expect"] == "invalid":
+                with self.assertRaises(ValueError):
+                    replay(control["events"])
+            else:
+                self.assertEqual(replay(control["events"]), control["expect"])
+
+    def test_local(self):
+        self.case("local")

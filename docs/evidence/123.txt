@@ -1,0 +1,18 @@
+Track a local write without claiming an upload
+
+Decision file    ../checks/123-local.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+7 Python tests passed
+python3 -B tools/replay.py examples/traces/local.json
+local-only
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/local.json    6aafdd10eaa3873408828cc23960e65acf6aea3a8d8460a689b2e4f08590f51f
+tools/replay.py    b6c81272a438292461bf210f92d5bc72e8e276ea99b7afbbaab9870ac77449b9
+tools/test_replay.py    5695dec7b2f408ee0533bb0e38165066b1bc434af3443c7c2d9da7a9b6408280
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.
