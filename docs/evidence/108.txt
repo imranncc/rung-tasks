@@ -1,0 +1,18 @@
+Keep simultaneous list animations independent by task
+
+Decision file    ../checks/108-independentTickets.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 230 tests in 10 suites passed
+Passed    independentTickets()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    identical native files
+Native inputs SHA-256    aee2e764801371d127433fc83613fb236de0e7f35be165fef2dd9e6d318c8a99
+
+Files under review
+Tests/independentTickets.swift    48ccc7772ef017854fefb86bef0c9610c54eb104bffce0918a743f26d9034d01
+
+Scope
+Check list focus and reduced motion on a small screen.
