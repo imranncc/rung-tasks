@@ -1,0 +1,15 @@
+Replay a phone completion across two independent local stores
+
+Decision file    ../checks/122-quietDevicePair.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 244 tests in 10 suites passed
+Passed    quietDevicePair()
+Unsigned build passed for Mac and iOS.
+
+Files under review
+Tests/quietDevicePair.swift    cabe3939ed22f2e28bddc34c8f5cd40318fefeb5bf360404b212dfeb0384b5b6
+
+Scope
+The copy is manual in the fixture. It exercises no cloud transport.
