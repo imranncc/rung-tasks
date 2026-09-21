@@ -378,20 +378,6 @@ public enum TaskImporter {
                 report.problems.append("'\(entry.title)': no list called '\(wantedBoard)'; filed in \(board?.name ?? "Inbox")")
             }
 
-            var tag: Tag?
-            if let course = entry.course, !course.isEmpty {
-                if let found = tags.first(where: { $0.name.caseInsensitiveCompare(course) == .orderedSame }) {
-                    tag = found
-                } else if !dryRun {
-                    let made = Tag(name: course,
-                                   colorHex: Palette.next(after: tags.map(\.colorHex)),
-                                   sortIndex: tags.count)
-                    context.insert(made)
-                    tags.append(made)
-                    tag = made
-                }
-            }
-
             // A repeat that cannot be read is refused outright, for the same
             // reason a bad date is: a lecture quietly filed as a one-off is a
             // row that stops existing after its first week.
@@ -404,6 +390,20 @@ public enum TaskImporter {
                     continue
                 }
                 repeats = parsed
+            }
+
+            var tag: Tag?
+            if let course = entry.course, !course.isEmpty {
+                if let found = tags.first(where: { $0.name.caseInsensitiveCompare(course) == .orderedSame }) {
+                    tag = found
+                } else if !dryRun {
+                    let made = Tag(name: course,
+                                   colorHex: Palette.next(after: tags.map(\.colorHex)),
+                                   sortIndex: tags.count)
+                    context.insert(made)
+                    tags.append(made)
+                    tag = made
+                }
             }
 
             let dueText = due.map { iso($0, zone: zone, allDay: allDay) }

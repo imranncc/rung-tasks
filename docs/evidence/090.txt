@@ -1,0 +1,19 @@
+Validate recurrence before creating an implicit course
+
+Decision file    ../checks/90-invalidRepeatTag.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 212 tests in 10 suites passed
+Passed    invalidRepeatTag()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    27e9d89ac8dbd1360b6c6418e7096e3ae49a89185ac956ff5f4ad9271563bf9a
+
+Files under review
+Tests/invalidRepeatTag.swift    9df4dba599cdac0421f9dca893b0803088376c14350cabb8ae76e45d2b4a5433
+Shared/Import/TaskImport.swift    7db6d05c4d038ceca1f0797f2bcc16bd41eb6fa62a0175c5bb5891930cff5288
+
+Scope
+Recheck with a signed disposable store.
