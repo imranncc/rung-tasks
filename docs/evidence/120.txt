@@ -1,0 +1,19 @@
+Render the imported all-day override in both receipts
+
+Decision file    ../checks/120-overrideReceipt.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 242 tests in 10 suites passed
+Passed    overrideReceipt()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    acc50e7a86915b6e34148e2c5acec2c6f49d4925a97b1f8c02ca769afdc4a191
+
+Files under review
+Tests/overrideReceipt.swift    a4a1d6accdf6e6fa72046d18e37486a84a5aba512209ad445aac0778b02f6ae1
+Shared/Import/TaskImport.swift    6b6a213ca3b65bee931b000cd5d92bd5505e04a1378cedb63a9d8cce4ee0a037
+
+Scope
+Recheck with a signed disposable store.

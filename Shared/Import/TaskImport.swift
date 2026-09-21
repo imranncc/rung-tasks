@@ -252,7 +252,7 @@ public enum TaskImporter {
         report.dryRun = dryRun
 
         let zoneName = file.defaultTimeZone ?? defaultTimeZone
-        guard let fileZone = TimeZone(identifier: zoneName) else {
+        guard TimeZone(identifier: zoneName) != nil else {
             report.problems.append("unknown time zone '\(zoneName)' for the whole file; nothing applied")
             return report
         }
@@ -412,7 +412,7 @@ public enum TaskImporter {
                 }
             }
 
-            let dueText = due.map { iso($0, zone: zone, allDay: allDay) }
+            let dueText = due.map { iso($0, zone: zone, allDay: entry.allDay ?? allDay) }
 
             if let task = byTitle[key] {
                 let priorBoard = task.board?.name
