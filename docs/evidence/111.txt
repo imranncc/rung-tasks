@@ -1,0 +1,19 @@
+Recognize only app-owned attachment filenames on restore
+
+Decision file    ../checks/111-attachmentName.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 233 tests in 10 suites passed
+Passed    attachmentName()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    f361cbcb948a4b56ccd4e4160d8dd570f1269e3b07cba21b7b7ec46d240b8f24
+
+Files under review
+Tests/attachmentName.swift    afd21886ec57013e810a00da0b458cd68b298b51dbfe538077284765da67513b
+Shared/AI/AttachmentStore.swift    86f7e87578b1ee9ea53fec5f6423c272c4d3ce730190f999845800ab71892709
+
+Scope
+Check legacy naming conventions before distributing the reader.

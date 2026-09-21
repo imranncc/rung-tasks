@@ -36,8 +36,15 @@ public enum AttachmentStore {
         }
     }
 
+    static func owns(_ name: String) -> Bool {
+        let parts = name.split(separator: ".", omittingEmptySubsequences: false)
+        guard parts.count == 2, parts[1] == "img" || parts[1] == "pdf",
+              let value = UUID(uuidString: String(parts[0])) else { return false }
+        return value.uuidString == parts[0].uppercased()
+    }
+
     public static func load(_ name: String?) -> Data? {
-        guard let name, let folder else { return nil }
+        guard let name, owns(name), let folder else { return nil }
         return try? Data(contentsOf: folder.appendingPathComponent(name))
     }
 
