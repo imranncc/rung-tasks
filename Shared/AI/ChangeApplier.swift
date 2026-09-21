@@ -120,7 +120,7 @@ public enum ChangeApplier {
         if let name = change.list?.trimmed,
            let board = boards.first(where: { $0.name.caseInsensitiveCompare(name) == .orderedSame }) {
             task.board = board
-        } else if task.board == nil {
+        } else if change.kind == .createTask && task.board == nil {
             task.board = boards.first(where: \.isInbox) ?? boards.first
         }
 

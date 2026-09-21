@@ -1,0 +1,19 @@
+Leave listless work unfiled during unrelated edits
+
+Decision file    ../checks/119-noImplicitMove.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 241 tests in 10 suites passed
+Passed    noImplicitMove()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    bd996c2fd004e3899577539d81275b09164e083942ad20a2365171cff0dc52c7
+
+Files under review
+Tests/noImplicitMove.swift    71ac9971a01614e466dea342bb5d508d6e50e1b90b10bf1a35313f51eb9f73c8
+Shared/AI/ChangeApplier.swift    fa1068740970f2a51e25246150d0a3cdaabf6f7c3baff2328bb6beeb903b8c03
+
+Scope
+Recheck with a signed disposable store.
