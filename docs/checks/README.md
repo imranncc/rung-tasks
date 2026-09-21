@@ -102,3 +102,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Preserve scheduled alerts when the refresh fetch fails](98-alarmReadGuard.md) · [Evidence](../evidence/098.txt)
 - [Ignore ambiguous and completed snooze targets](99-safePostpone.md) · [Evidence](../evidence/099.txt)
 - [Keep a sync failure until a later success arrives](100-tiedTransfer.md) · [Evidence](../evidence/100.txt)
+- [Treat unfamiliar queue flags as an unavailable estimate](101-driftedQueue.md) · [Evidence](../evidence/101.txt)

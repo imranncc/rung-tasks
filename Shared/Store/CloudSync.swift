@@ -132,9 +132,13 @@ public final class CloudSync: ObservableObject {
         guard sqlite3_open_v2(url.path, &db, SQLITE_OPEN_READONLY, nil) == SQLITE_OK else { return nil }
         var stmt: OpaquePointer?
         defer { sqlite3_finalize(stmt) }
-        let sql = "select count(*) from ANSCKRECORDMETADATA where ZNEEDSUPLOAD = 1"
+        let sql = """
+            SELECT count(CASE WHEN ZNEEDSUPLOAD = 1 THEN 1 END),
+                   count(CASE WHEN ZNEEDSUPLOAD IS NULL OR ZNEEDSUPLOAD NOT IN (0,1) THEN 1 END)
+            FROM ANSCKRECORDMETADATA
+            """
         guard sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK,
-              sqlite3_step(stmt) == SQLITE_ROW else { return nil }
+              sqlite3_step(stmt) == SQLITE_ROW, sqlite3_column_int64(stmt, 1) == 0 else { return nil }
         return Int(sqlite3_column_int64(stmt, 0))
     }
 

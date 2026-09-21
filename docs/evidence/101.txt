@@ -1,0 +1,19 @@
+Treat unfamiliar queue flags as an unavailable estimate
+
+Decision file    ../checks/101-driftedQueue.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 223 tests in 10 suites passed
+Passed    driftedQueue()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    4f548e312136b2f8fd4d53694b1569a9b61984c02e896a9c2cf26e729c61537f
+
+Files under review
+Tests/driftedQueue.swift    2e2b8c2d246668302cd18e8b86d9847e2aa84d19ff572f283be793e783330bad
+Shared/Store/CloudSync.swift    68c9062307117d7761728bee02c041ff36e0222e851a09f834c3a32de893216a
+
+Scope
+The internal table is an optional diagnostic. Confirm no device decisions depend on its presence.
