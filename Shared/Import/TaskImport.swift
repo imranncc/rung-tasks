@@ -270,13 +270,17 @@ public enum TaskImporter {
             }
         }
 
-        let existing = (try? context.fetch(FetchDescriptor<TaskItem>())) ?? []
+        guard let existing = try? context.fetch(FetchDescriptor<TaskItem>()),
+              let boards = try? context.fetch(FetchDescriptor<Board>()),
+              var tags = try? context.fetch(FetchDescriptor<Tag>()),
+              let presets = try? context.fetch(FetchDescriptor<LadderPreset>()) else {
+            report.problems.append("Cannot read the existing task inventory. No import attempted.")
+            return report
+        }
         let matches = Dictionary(grouping: existing) { normalise($0.title) }
         let byTitle = matches.compactMapValues { $0.count == 1 ? $0.first : nil }
 
-        let boards = (try? context.fetch(FetchDescriptor<Board>())) ?? []
-        var tags = (try? context.fetch(FetchDescriptor<Tag>())) ?? []
-        let presets = (try? context.fetch(FetchDescriptor<LadderPreset>())) ?? []
+
 
         // Groups first, so a task's course lands on a group that already has
         // the colour it was told to have rather than one Palette.next guessed

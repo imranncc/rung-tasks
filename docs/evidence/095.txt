@@ -1,0 +1,19 @@
+Stop imports when the existing inventory cannot be read
+
+Decision file    ../checks/95-importReadGuard.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 217 tests in 10 suites passed
+Passed    importReadGuard()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    7ad6f2ce9146d5809449b27d8768f93acc1bfe3d238bae9c02e0deab4f5caa27
+
+Files under review
+Tests/importReadGuard.swift    56eb49a45c359b5aa56bac174a3cab96e168d896528cc9b02444f5f120c50d45
+Shared/Import/TaskImport.swift    f6e41fe30fd272bffd32b33c764ad1677b1244038a1244022623f0aa120ddff7
+
+Scope
+Inject a failed fetch with a test store before relying on the runtime failure path.
