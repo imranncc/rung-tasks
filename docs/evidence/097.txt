@@ -1,0 +1,19 @@
+Retire delivered reminders when their rung or date vanishes
+
+Decision file    ../checks/97-removedRung.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 219 tests in 10 suites passed
+Passed    removedRung()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    6309df7e8571b95f67f17cded7d3b8d5f470dfe89908e39a4056048320d46a4d
+
+Files under review
+Tests/removedRung.swift    ccfca21e3cd6ea782b44c51e792c4ee5e7dcd09027f4d89407769172f2fcb0a3
+Shared/Notifications/NotificationScheduler.swift    957b9b1a374684c7437a5bc61da9e5f99867291285ee23bfa4491059d4fe026f
+
+Scope
+Recheck with a signed disposable store.
