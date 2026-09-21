@@ -49,7 +49,7 @@ public final class NotificationScheduler {
     /// Recomputes the window and reconciles it with what's already pending.
     /// Cheap enough to call liberally - it diffs rather than tearing down.
     public func refresh(context: ModelContext, now: Date = .now) async {
-        let open = fetchOpenTasks(context: context)
+        guard let open = try? fetchOpenTasks(context: context) else { return }
         let desired = Self.window(from: open, now: now)
         let desiredByID = Dictionary(uniqueKeysWithValues: desired.map { ($0.identifier, $0) })
 
@@ -420,10 +420,10 @@ public final class NotificationScheduler {
     /// waiting for a date could never be chased: it had no date, so it was never
     /// looked at. Anything awaiting scheduling is included whether or not it has
     /// one yet.
-    private func fetchOpenTasks(context: ModelContext) -> [TaskItem] {
+    private func fetchOpenTasks(context: ModelContext) throws -> [TaskItem] {
         let descriptor = FetchDescriptor<TaskItem>(
             predicate: #Predicate { $0.isCompleted == false })
-        return ((try? context.fetch(descriptor)) ?? [])
+        return try context.fetch(descriptor)
             .filter { $0.dueDate != nil || $0.awaitsSchedule }
     }
 

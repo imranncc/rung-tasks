@@ -1,0 +1,19 @@
+Preserve scheduled alerts when the refresh fetch fails
+
+Decision file    ../checks/98-alarmReadGuard.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 220 tests in 10 suites passed
+Passed    alarmReadGuard()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    3bd80dd12d212350c281578664bf84741b7e52395fe460cbb02f04ba9810e66a
+
+Files under review
+Tests/alarmReadGuard.swift    75eda07bfd019b484d355ddce3d0c7cf8c2e230eb3d5bfb302836e5d07abbb0b
+Shared/Notifications/NotificationScheduler.swift    ba0d1bbf7de1bd786479fee9548af591458c110e9d21d26d9028830d36c1e00b
+
+Scope
+Source guard only. Inject an unavailable store on a disposable phone and compare pending requests.
