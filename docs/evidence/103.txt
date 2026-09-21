@@ -1,0 +1,18 @@
+Check category and interruption policy on real request objects
+
+Decision file    ../checks/103-requestRouting.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 225 tests in 10 suites passed
+Passed    requestRouting()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    identical native files
+Native inputs SHA-256    2354b65c51d982cbb375291657e535718d3f8d2931a8fb80f805d85e3c17fe6d
+
+Files under review
+Tests/requestRouting.swift    6ed5ff20bcbb6fd721342791dfd898744c24e9fdcd9cdd8e057ae44521478487
+
+Scope
+Exercise notification buttons with the phone locked and permission enabled.
