@@ -236,8 +236,15 @@ public final class NotificationScheduler {
                                    now: Date = .now,
                                    budget: Int = NotificationScheduler.budget) -> [Item] {
         guard budget > 0 else { return [] }
+        // A second instance with the same UID cannot safely receive an action.
+        let groups = Dictionary(grouping: tasks, by: \.uid)
+        let eligible = groups.values.compactMap { rows -> TaskItem? in
+            guard let row = rows.first, !row.uid.isEmpty, !row.uid.contains(separator),
+                  rows.allSatisfy({ $0 === row }) else { return nil }
+            return row
+        }
         var all: [Item] = []
-        for task in tasks where !task.isCompleted {
+        for task in eligible where !task.isCompleted {
             guard let due = task.dueDate else { continue }
             let triggers = task.triggers
             let nearest = triggers.last?.minutesBefore
@@ -259,7 +266,7 @@ public final class NotificationScheduler {
         // Questions compete for the same 64 slots as reminders, so they go
         // through the same nearest-first window rather than a reserve of their
         // own. There are only ever a handful.
-        for task in tasks where task.awaitsSchedule {
+        for task in eligible where task.awaitsSchedule {
             guard let ask = task.nextScheduleAsk(now: now), ask > now else { continue }
             all.append(Item(
                 identifier: "\(task.uid)\(separator)ask",

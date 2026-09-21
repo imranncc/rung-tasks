@@ -1,0 +1,19 @@
+Exclude conflicting request identities from the alarm window
+
+Decision file    ../checks/104-requestConflict.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 226 tests in 10 suites passed
+Passed    requestConflict()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    cca90c612e6cdf6099612e8f1645de8cbf16f6d0720a3cece180dfd9d8bdb8c4
+
+Files under review
+Tests/requestConflict.swift    76ad4d9916fdeb1cebb06e929bd9ae27b9d83fc68103f1b094be742d171451a9
+Shared/Notifications/NotificationScheduler.swift    e861252c0e8a26aeb7622450f644df72575e0d6107f259e831cf59aaa8b8ab94
+
+Scope
+Review missed reminder risk for unresolved conflicts. The refresh fetch only includes open tasks.

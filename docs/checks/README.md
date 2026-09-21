@@ -105,3 +105,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Treat unfamiliar queue flags as an unavailable estimate](101-driftedQueue.md) · [Evidence](../evidence/101.txt)
 - [Pin scheduled instants across travel and repeated hours](102-pinnedTrigger.md) · [Evidence](../evidence/102.txt)
 - [Check category and interruption policy on real request objects](103-requestRouting.md) · [Evidence](../evidence/103.txt)
+- [Exclude conflicting request identities from the alarm window](104-requestConflict.md) · [Evidence](../evidence/104.txt)
