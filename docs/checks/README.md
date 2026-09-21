@@ -94,3 +94,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Validate recurrence before creating an implicit course](90-invalidRepeatTag.md) · [Evidence](../evidence/090.txt)
 - [Show a newly assigned course during import preview](91-previewNewTag.md) · [Evidence](../evidence/091.txt)
 - [Report a changed preset name even when offsets match](92-previewPresetName.md) · [Evidence](../evidence/092.txt)
+- [Keep the original board in a completed import receipt](93-moveReceipt.md) · [Evidence](../evidence/093.txt)

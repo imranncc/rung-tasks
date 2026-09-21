@@ -411,6 +411,7 @@ public enum TaskImporter {
             let dueText = due.map { iso($0, zone: zone, allDay: allDay) }
 
             if let task = byTitle[key] {
+                let priorBoard = task.board?.name
                 let before = fingerprint(task)
                 if !dryRun { write(entry, into: task, due: due, allDay: allDay, zone: zone,
                                    minutes: minutes, ladder: ladderName, board: board, tag: tag,
@@ -418,9 +419,9 @@ public enum TaskImporter {
                 let changed = dryRun ? willChange(entry, task, due, allDay, zone,
                                                   minutes, ladderName, board, tag, repeats)
                                      : before != fingerprint(task)
-                let moved = board.map { $0.name != task.board?.name } ?? false
+                let moved = board.map { $0.name != priorBoard } ?? false
                 var note = moved
-                    ? "moving to \(board?.name ?? "?") from \(task.board?.name ?? "no list")"
+                    ? "moving to \(board?.name ?? "?") from \(priorBoard ?? "no list")"
                     : (changed ? "matched an existing task" : nil)
                 if repeats.isRepeating {
                     note = [note, repeats.label.lowercased()].compactMap { $0 }.joined(separator: ", ")

@@ -1,0 +1,19 @@
+Keep the original board in a completed import receipt
+
+Decision file    ../checks/93-moveReceipt.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 215 tests in 10 suites passed
+Passed    moveReceipt()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    5d4fea7fd1b275acc57b466b10fa4cd4aad32854d8e54990e48fdd2134685d73
+
+Files under review
+Tests/moveReceipt.swift    156aeb1c578761ba5db7b163f603decff896ed166923960b77a7c4b054b265af
+Shared/Import/TaskImport.swift    716bfe0c824ca6a869ee8c2ef3c0ed8a2734a9a300305a13f18fbaf30ee16fe3
+
+Scope
+Recheck with a signed disposable store.
