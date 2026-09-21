@@ -447,11 +447,18 @@ public final class NotificationScheduler {
         center.setNotificationCategories([category])
     }
 
+    nonisolated static func questionTarget(_ uid: String, in rows: [TaskItem]) -> TaskItem? {
+        let matches = rows.filter { $0.uid == uid }
+        guard !uid.isEmpty, matches.count == 1, let task = matches.first,
+              !task.isCompleted, task.missingPiece != .nothing else { return nil }
+        return task
+    }
+
     /// "Ask me again in a week" only means anything if the clock restarts, so
     /// the answer is recorded on the task and the window recomputed.
     public func postpone(uid: String, context: ModelContext, now: Date = .now) async {
         let all = (try? context.fetch(FetchDescriptor<TaskItem>())) ?? []
-        guard let task = all.first(where: { $0.uid == uid }) else { return }
+        guard let task = Self.questionTarget(uid, in: all) else { return }
         task.scheduleAskedAt = now
         // A dated task counts back from its due date, so postponing it has to
         // shorten the lead instead - otherwise the same moment is chosen again.

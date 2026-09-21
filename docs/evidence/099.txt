@@ -1,0 +1,19 @@
+Ignore ambiguous and completed snooze targets
+
+Decision file    ../checks/99-safePostpone.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 221 tests in 10 suites passed
+Passed    safePostpone()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    e741a47dd83741ed478b6b5c5351f3f069fecc2bff9008581ee3239a10a9ae9e
+
+Files under review
+Tests/safePostpone.swift    705d1b4772b2b9aa457fb895a3d27e79b9455193612d8df9448599ef12d441f5
+Shared/Notifications/NotificationScheduler.swift    419086dc83cc284ad08f5b4d04f451a6cd7922814688a0732097ef9947a8fa14
+
+Scope
+Recheck with a signed disposable store.
