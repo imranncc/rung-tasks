@@ -1,0 +1,19 @@
+Resolve preset previews without guessing between case variants
+
+Decision file    ../checks/117-previewLadderCase.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 239 tests in 10 suites passed
+Passed    previewLadderCase()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    9901edf8c8c5c4c1e0d0e4a490f412ec911e512d5feaae2aa146016490a226fb
+
+Files under review
+Tests/previewLadderCase.swift    01cf29d39c69cd687f91c68e8c4b292315e83d2a63201c287cc94e247380c7b9
+Shared/AI/AssistChange.swift    22246360ef45d71035f441472c8a13cb092a60e841da341752c984ac18b84d38
+
+Scope
+Recheck with a signed disposable store.

@@ -160,8 +160,10 @@ public enum ReminderResolver {
         if let explicit = change.reminders, !explicit.isEmpty {
             return Array(Set(explicit)).sorted(by: >)
         }
-        if let name = change.ladder, let mins = ladders[name] {
-            return mins.sorted(by: >)
+        if let name = change.ladder {
+            let candidates = ladders.filter { $0.key.caseInsensitiveCompare(name) == .orderedSame }
+            guard candidates.count == 1, let mins = candidates.first?.value else { return [] }
+            return Set(mins.filter { $0 >= 0 }).sorted(by: >)
         }
         return []
     }
