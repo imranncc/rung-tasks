@@ -1,0 +1,19 @@
+Show only offsets the deadline editor will save
+
+Decision file    ../checks/116-previewDraftOffsets.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 238 tests in 10 suites passed
+Passed    previewDraftOffsets()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    d1c383ea29512adb70c84f7362684e535dd35ca94fc792357a8d55da13d3e39e
+
+Files under review
+Tests/previewDraftOffsets.swift    52f15971e24a669b927bd64eb1f51f9c7d937c72159dffb1f7684e5a76de4ac4
+Shared/Model/DueDraft.swift    ea6a52e6391b1ed97c786f238461c86d39d8108816acb5a5376a0532d96570a7
+
+Scope
+Recheck with a signed disposable store.

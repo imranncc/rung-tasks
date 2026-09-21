@@ -37,7 +37,7 @@ struct DueDraft: Equatable {
     /// What the chosen ladder will actually fire at, whether it is one of the
     /// five or one he made.
     var summary: String {
-        ladderMinutes.sorted(by: >)
+        Set(ladderMinutes.filter { $0 >= 0 }).sorted(by: >)
             .map { Trigger(minutesBefore: $0).shortLabel }
             .joined(separator: " · ")
     }
