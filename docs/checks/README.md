@@ -108,3 +108,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Exclude conflicting request identities from the alarm window](104-requestConflict.md) · [Evidence](../evidence/104.txt)
 - [Stabilize tied widget rows built outside the store loader](105-directEntryOrder.md) · [Evidence](../evidence/105.txt)
 - [Reserve widget space for tasks with a usable checkbox](106-widgetConflictRows.md) · [Evidence](../evidence/106.txt)
+- [Check listless work in the dated Inbox widget](107-inboxScope.md) · [Evidence](../evidence/107.txt)

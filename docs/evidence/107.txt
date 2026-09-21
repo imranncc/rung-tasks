@@ -1,0 +1,18 @@
+Check listless work in the dated Inbox widget
+
+Decision file    ../checks/107-inboxScope.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 229 tests in 10 suites passed
+Passed    inboxScope()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    identical native files
+Native inputs SHA-256    aee2e764801371d127433fc83613fb236de0e7f35be165fef2dd9e6d318c8a99
+
+Files under review
+Tests/inboxScope.swift    c40a58237f8478fa443f3e39b82742e8c8f6cacd1939dc1cc53a75a3859332c8
+
+Scope
+Compare against the app where undated tasks can also appear.
