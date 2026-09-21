@@ -67,9 +67,15 @@ public enum ThreadStore {
             guard let blocks = message["content"] as? [[String: Any]] else { return message }
             message["content"] = blocks.map { block -> [String: Any] in
                 switch block["type"] as? String {
-                case "image":
+                case "tool_result":
+                    var result = block
+                    if let nested = block["content"] as? [[String: Any]] {
+                        result["content"] = sanitize(wire: [["content": nested]]).first?["content"]
+                    }
+                    return result
+                case "image", "image_url", "input_image":
                     return ["type": "text", "text": "[image the user attached earlier]"]
-                case "document":
+                case "document", "input_file":
                     return ["type": "text", "text": "[PDF the user attached earlier]"]
                 default:
                     return block

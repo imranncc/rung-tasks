@@ -1,0 +1,19 @@
+Strip embedded media from saved tool results
+
+Decision file    ../checks/109-nestedMedia.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 231 tests in 10 suites passed
+Passed    nestedMedia()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    aa123094adbb621e91bdd8cdfd66df818009fc4a029ea1464356cf58af206ee9
+
+Files under review
+Tests/nestedMedia.swift    de441a56b647269956702b3fa956a8e664340ef504c1a8f150d521771ae7d459
+Shared/AI/ThreadStore.swift    89adfc2f1129e9f8c2d6da5debdd8ea77ae67afae5492465dc5437217df017b8
+
+Scope
+Review every new provider content type before enabling it.

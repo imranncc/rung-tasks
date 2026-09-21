@@ -110,3 +110,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Reserve widget space for tasks with a usable checkbox](106-widgetConflictRows.md) · [Evidence](../evidence/106.txt)
 - [Check listless work in the dated Inbox widget](107-inboxScope.md) · [Evidence](../evidence/107.txt)
 - [Keep simultaneous list animations independent by task](108-independentTickets.md) · [Evidence](../evidence/108.txt)
+- [Strip embedded media from saved tool results](109-nestedMedia.md) · [Evidence](../evidence/109.txt)
