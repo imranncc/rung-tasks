@@ -21,3 +21,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_export(self):
         self.case("export")
+
+    def test_receive(self):
+        self.case("receive")

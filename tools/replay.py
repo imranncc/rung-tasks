@@ -66,6 +66,21 @@ def export(s, device, task, revision):
     return "exported"
 
 
+@operation("receive", DEVICES, TASKS, int)
+def receive(s, device, task, revision):
+    remote = s.get("remote", {}).get(task)
+    if remote is None or remote[1] != revision or remote[0] == device:
+        return "unconfirmed"
+    key = device, task
+    if key in s["pending"]:
+        return "conflict"
+    if s["local"].get(key, 0) >= revision:
+        return "already-seen"
+    s["local"][key] = revision
+    s.setdefault("received", {})[key] = revision
+    return "received"
+
+
 if __name__ == "__main__":
     try:
         fixture = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))

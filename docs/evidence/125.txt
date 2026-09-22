@@ -1,0 +1,18 @@
+Require independent receipt on the opposite device
+
+Decision file    ../checks/125-receive.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+9 Python tests passed
+python3 -B tools/replay.py examples/traces/receive.json
+received
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/receive.json    02d5f51ef05f0517459d177f64ea5695ec4fa5f2c2e92899eac41c3a553053e6
+tools/replay.py    4c53da43a06f3f087f530ecae0381e24af5d94f22a2b42a17fd56c784695a041
+tools/test_replay.py    d01436c07b788ca2f3380075ece857a20d65895bad70f765c1ecabf89df4ae37
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.
