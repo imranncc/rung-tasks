@@ -81,6 +81,11 @@ def receive(s, device, task, revision):
     return "received"
 
 
+@operation("outbox", DEVICES)
+def outbox(s, device):
+    return sum(owner == device for owner, _ in s.get("pending", {}))
+
+
 if __name__ == "__main__":
     try:
         fixture = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))

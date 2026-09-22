@@ -127,3 +127,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Track a local write without claiming an upload](123-local.md) · [Evidence](../evidence/123.txt)
 - [Bind export evidence to the outstanding task revision](124-export.md) · [Evidence](../evidence/124.txt)
 - [Require independent receipt on the opposite device](125-receive.md) · [Evidence](../evidence/125.txt)
+- [Report unsent work separately on each device](126-outbox.md) · [Evidence](../evidence/126.txt)

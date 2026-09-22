@@ -1,0 +1,77 @@
+{
+  "events": [
+    [
+      "save",
+      "phone",
+      "lens",
+      1
+    ],
+    [
+      "export",
+      "phone",
+      "lens",
+      1
+    ],
+    [
+      "save",
+      "mac",
+      "dome",
+      1
+    ],
+    [
+      "outbox",
+      "mac"
+    ]
+  ],
+  "expect": 1,
+  "controls": [
+    {
+      "events": [
+        [
+          "save",
+          "phone",
+          "lens",
+          1
+        ],
+        [
+          "export",
+          "phone",
+          "lens",
+          1
+        ],
+        [
+          "save",
+          "mac",
+          "dome",
+          1
+        ],
+        [
+          "outbox",
+          "phone"
+        ]
+      ],
+      "expect": 0
+    },
+    {
+      "events": [
+        [
+          "save",
+          "phone",
+          "lens",
+          1
+        ],
+        [
+          "save",
+          "phone",
+          "lens",
+          2
+        ],
+        [
+          "outbox",
+          "phone"
+        ]
+      ],
+      "expect": 1
+    }
+  ]
+}

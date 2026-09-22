@@ -24,3 +24,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_receive(self):
         self.case("receive")
+
+    def test_outbox(self):
+        self.case("outbox")

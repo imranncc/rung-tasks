@@ -1,0 +1,18 @@
+Report unsent work separately on each device
+
+Decision file    ../checks/126-outbox.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+10 Python tests passed
+python3 -B tools/replay.py examples/traces/outbox.json
+1
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/outbox.json    226c24e8d251090ee5e923d2963e808b55ca51965759e33da8ce8887be262cf3
+tools/replay.py    1ea84c29d809ddf3f629143b5ea09b3b62d0f1dc91f33153c47695daff006586
+tools/test_replay.py    730e4c9e80a00619bda18f677e4eab9e163f2dcd2c54d315e823f318116c788a
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.
