@@ -129,3 +129,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Require independent receipt on the opposite device](125-receive.md) · [Evidence](../evidence/125.txt)
 - [Report unsent work separately on each device](126-outbox.md) · [Evidence](../evidence/126.txt)
 - [Flag independent edits made from a shared checkpoint](127-simultaneous.md) · [Evidence](../evidence/127.txt)
+- [Block a newer counter from overwriting unseen server work](128-overwrite.md) · [Evidence](../evidence/128.txt)

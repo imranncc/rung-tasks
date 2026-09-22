@@ -30,3 +30,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_simultaneous(self):
         self.case("simultaneous")
+
+    def test_overwrite(self):
+        self.case("overwrite")

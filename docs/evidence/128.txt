@@ -1,0 +1,18 @@
+Block a newer counter from overwriting unseen server work
+
+Decision file    ../checks/128-overwrite.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+12 Python tests passed
+python3 -B tools/replay.py examples/traces/overwrite.json
+conflict
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/overwrite.json    4f09411238a67653cbdec674ee2c350f605de7ce48be0c8141690c0901ddab31
+tools/replay.py    f4806e554bf8287d5abaa59f95816f7a87025a4fa6ba51ff906c7b6a4a33f8fe
+tools/test_replay.py    662ccc687218407bbbca041e673f09f3a0e8be67d2f0c7ea4bd3caa39e560880
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.

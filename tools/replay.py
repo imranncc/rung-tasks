@@ -53,8 +53,7 @@ def save(s, device, task, revision):
     return "local-only"
 
 
-@operation("export", DEVICES, TASKS, int)
-def export(s, device, task, revision):
+def _base_export(s, device, task, revision):
     key = device, task
     if s.get("pending", {}).get(key) != revision:
         return "unmatched"
@@ -100,6 +99,13 @@ def inspect(s, task):
     if not remote:
         return "absent"
     return "matched" if all(s["local"].get((d, task)) == remote[1] for d in DEVICES) else "awaiting-peer"
+
+
+@operation("export", DEVICES, TASKS, int)
+def guarded_export(s, device, task, revision):
+    if inspect(s, task) == "diverged":
+        return "conflict"
+    return _base_export(s, device, task, revision)
 
 
 if __name__ == "__main__":
