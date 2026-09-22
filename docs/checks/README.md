@@ -130,3 +130,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Report unsent work separately on each device](126-outbox.md) · [Evidence](../evidence/126.txt)
 - [Flag independent edits made from a shared checkpoint](127-simultaneous.md) · [Evidence](../evidence/127.txt)
 - [Block a newer counter from overwriting unseen server work](128-overwrite.md) · [Evidence](../evidence/128.txt)
+- [Keep queued writes across a simulated process restart](129-relaunch.md) · [Evidence](../evidence/129.txt)

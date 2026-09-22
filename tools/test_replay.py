@@ -33,3 +33,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_overwrite(self):
         self.case("overwrite")
+
+    def test_relaunch(self):
+        self.case("relaunch")

@@ -108,6 +108,16 @@ def guarded_export(s, device, task, revision):
     return _base_export(s, device, task, revision)
 
 
+@operation("restart", DEVICES)
+def restart(s, device):
+    for name in ("local", "pending", "received"):
+        rows = [[d, task, rev] for (d, task), rev in s.get(name, {}).items()]
+        restored = json.loads(json.dumps(rows))
+        s[name] = {(d, task): rev for d, task, rev in restored}
+    s.get("watching", {}).pop(device, None)
+    return "reopened"
+
+
 if __name__ == "__main__":
     try:
         fixture = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))

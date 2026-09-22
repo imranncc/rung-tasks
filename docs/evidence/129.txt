@@ -1,0 +1,18 @@
+Keep queued writes across a simulated process restart
+
+Decision file    ../checks/129-relaunch.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+13 Python tests passed
+python3 -B tools/replay.py examples/traces/relaunch.json
+received
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/relaunch.json    42f3f3bc16eed1ef4f2382b6e9c624bcfad18c4a1fbfbb6901895758e2924833
+tools/replay.py    16361eeb310d4e5119b2662674e279634185c6638574609c15bf4ed3e318bedf
+tools/test_replay.py    bae1c2b8670c721265b8e94d566d1ecd92f19a7dc2420b137f94c8cb0f94cb9c
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.

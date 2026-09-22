@@ -1,0 +1,61 @@
+{
+  "events": [
+    [
+      "save",
+      "phone",
+      "lens",
+      1
+    ],
+    [
+      "restart",
+      "phone"
+    ],
+    [
+      "export",
+      "phone",
+      "lens",
+      1
+    ],
+    [
+      "receive",
+      "mac",
+      "lens",
+      1
+    ]
+  ],
+  "expect": "received",
+  "controls": [
+    {
+      "events": [
+        [
+          "save",
+          "phone",
+          "lens",
+          1
+        ],
+        [
+          "restart",
+          "phone"
+        ],
+        [
+          "outbox",
+          "phone"
+        ]
+      ],
+      "expect": 1
+    },
+    {
+      "events": [
+        [
+          "restart",
+          "mac"
+        ],
+        [
+          "outbox",
+          "mac"
+        ]
+      ],
+      "expect": 0
+    }
+  ]
+}
