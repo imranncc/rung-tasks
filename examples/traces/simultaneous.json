@@ -1,0 +1,131 @@
+{
+  "events": [
+    [
+      "save",
+      "phone",
+      "lens",
+      1
+    ],
+    [
+      "export",
+      "phone",
+      "lens",
+      1
+    ],
+    [
+      "receive",
+      "mac",
+      "lens",
+      1
+    ],
+    [
+      "save",
+      "phone",
+      "lens",
+      2
+    ],
+    [
+      "save",
+      "mac",
+      "lens",
+      3
+    ],
+    [
+      "inspect",
+      "lens"
+    ]
+  ],
+  "expect": "diverged",
+  "controls": [
+    {
+      "events": [
+        [
+          "save",
+          "phone",
+          "lens",
+          1
+        ],
+        [
+          "export",
+          "phone",
+          "lens",
+          1
+        ],
+        [
+          "receive",
+          "mac",
+          "lens",
+          1
+        ],
+        [
+          "save",
+          "mac",
+          "lens",
+          2
+        ],
+        [
+          "inspect",
+          "lens"
+        ]
+      ],
+      "expect": "unsent"
+    },
+    {
+      "events": [
+        [
+          "save",
+          "phone",
+          "lens",
+          1
+        ],
+        [
+          "export",
+          "phone",
+          "lens",
+          1
+        ],
+        [
+          "receive",
+          "mac",
+          "lens",
+          1
+        ],
+        [
+          "inspect",
+          "lens"
+        ]
+      ],
+      "expect": "matched"
+    },
+    {
+      "events": [
+        [
+          "save",
+          "phone",
+          "lens",
+          1
+        ],
+        [
+          "export",
+          "phone",
+          "lens",
+          1
+        ],
+        [
+          "inspect",
+          "lens"
+        ]
+      ],
+      "expect": "awaiting-peer"
+    },
+    {
+      "events": [
+        [
+          "inspect",
+          "lens"
+        ]
+      ],
+      "expect": "absent"
+    }
+  ]
+}

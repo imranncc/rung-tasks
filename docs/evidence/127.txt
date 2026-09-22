@@ -1,0 +1,18 @@
+Flag independent edits made from a shared checkpoint
+
+Decision file    ../checks/127-simultaneous.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+11 Python tests passed
+python3 -B tools/replay.py examples/traces/simultaneous.json
+diverged
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/simultaneous.json    36b01a193e629f0ba999bf6bb919040768ed6aa09cf40719a34a7759c0c1924e
+tools/replay.py    1bac482790688b4bea1d907eccfcc72da2b5462fb923e8a2ba81b1b8d5f92342
+tools/test_replay.py    48ce6d49aaf4ee9bbea0217276ffb0fbd782f72c42c24c6045e92b51c34465c2
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.

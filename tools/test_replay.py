@@ -27,3 +27,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_outbox(self):
         self.case("outbox")
+
+    def test_simultaneous(self):
+        self.case("simultaneous")

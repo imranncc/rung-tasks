@@ -86,6 +86,22 @@ def outbox(s, device):
     return sum(owner == device for owner, _ in s.get("pending", {}))
 
 
+@operation("inspect", TASKS)
+def inspect(s, task):
+    pending = [d for d in DEVICES if (d, task) in s.get("pending", {})]
+    if len(pending) == 2:
+        return "diverged"
+    remote = s.get("remote", {}).get(task)
+    if pending and remote and remote[0] != pending[0]:
+        if s.get("received", {}).get((pending[0], task)) != remote[1]:
+            return "diverged"
+    if pending:
+        return "unsent"
+    if not remote:
+        return "absent"
+    return "matched" if all(s["local"].get((d, task)) == remote[1] for d in DEVICES) else "awaiting-peer"
+
+
 if __name__ == "__main__":
     try:
         fixture = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
