@@ -53,6 +53,19 @@ def save(s, device, task, revision):
     return "local-only"
 
 
+@operation("export", DEVICES, TASKS, int)
+def export(s, device, task, revision):
+    key = device, task
+    if s.get("pending", {}).get(key) != revision:
+        return "unmatched"
+    existing = s.setdefault("remote", {}).get(task)
+    if existing and existing[1] >= revision:
+        return "conflict"
+    s["remote"][task] = key[0], revision
+    del s["pending"][key]
+    return "exported"
+
+
 if __name__ == "__main__":
     try:
         fixture = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))

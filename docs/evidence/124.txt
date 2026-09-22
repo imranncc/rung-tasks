@@ -1,0 +1,18 @@
+Bind export evidence to the outstanding task revision
+
+Decision file    ../checks/124-export.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+8 Python tests passed
+python3 -B tools/replay.py examples/traces/export.json
+exported
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/export.json    19148603777696387208afd32b5622574650dadff8956cee0102e27586a76ce4
+tools/replay.py    25813d1ac32307ea1cf63699240f5c3b7e871bed4c4e9e0c40a7f2a5e61a75c5
+tools/test_replay.py    136b7a415d1ff21af0252dbde649f3069682540aae2a701ce322baea17d972b2
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.

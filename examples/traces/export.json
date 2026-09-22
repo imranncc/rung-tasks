@@ -1,0 +1,76 @@
+{
+  "events": [
+    [
+      "save",
+      "phone",
+      "lens",
+      1
+    ],
+    [
+      "export",
+      "phone",
+      "lens",
+      1
+    ]
+  ],
+  "expect": "exported",
+  "controls": [
+    {
+      "events": [
+        [
+          "save",
+          "phone",
+          "lens",
+          1
+        ],
+        [
+          "export",
+          "phone",
+          "dome",
+          1
+        ]
+      ],
+      "expect": "unmatched"
+    },
+    {
+      "events": [
+        [
+          "save",
+          "phone",
+          "lens",
+          1
+        ],
+        [
+          "export",
+          "phone",
+          "lens",
+          2
+        ]
+      ],
+      "expect": "unmatched"
+    },
+    {
+      "events": [
+        [
+          "save",
+          "phone",
+          "lens",
+          1
+        ],
+        [
+          "export",
+          "phone",
+          "lens",
+          1
+        ],
+        [
+          "export",
+          "phone",
+          "lens",
+          1
+        ]
+      ],
+      "expect": "unmatched"
+    }
+  ]
+}

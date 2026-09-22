@@ -18,3 +18,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_local(self):
         self.case("local")
+
+    def test_export(self):
+        self.case("export")
