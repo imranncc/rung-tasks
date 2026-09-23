@@ -1,0 +1,60 @@
+{
+  "events": [
+    [
+      "save",
+      "phone",
+      "lens",
+      1
+    ],
+    [
+      "watch",
+      "phone"
+    ],
+    [
+      "restart",
+      "phone"
+    ],
+    [
+      "drain",
+      "phone",
+      "lens"
+    ]
+  ],
+  "expect": "observer-absent",
+  "controls": [
+    {
+      "events": [
+        [
+          "save",
+          "phone",
+          "lens",
+          1
+        ],
+        [
+          "watch",
+          "phone"
+        ],
+        [
+          "drain",
+          "phone",
+          "lens"
+        ]
+      ],
+      "expect": "exported"
+    },
+    {
+      "events": [
+        [
+          "watch",
+          "mac"
+        ],
+        [
+          "drain",
+          "mac",
+          "lens"
+        ]
+      ],
+      "expect": "idle"
+    }
+  ]
+}

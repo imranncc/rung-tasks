@@ -36,3 +36,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_relaunch(self):
         self.case("relaunch")
+
+    def test_observer(self):
+        self.case("observer")

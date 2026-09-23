@@ -1,0 +1,18 @@
+Expose imports that precede observer startup
+
+Decision file    ../checks/130-observer.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+14 Python tests passed
+python3 -B tools/replay.py examples/traces/observer.json
+observer-absent
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/observer.json    bdb9d85c78e305089c206303c8d9196d54e425e6b7b0adf6618c521085026260
+tools/replay.py    de55cec6303d8bc1147060b23f19be1491949b82bbbbc686d5b813b46aa7bef1
+tools/test_replay.py    80220059a581fe7873407fcfc4be2f37f925c18600c39691a00cf20316cebaef
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.

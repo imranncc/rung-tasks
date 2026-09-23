@@ -118,6 +118,22 @@ def restart(s, device):
     return "reopened"
 
 
+@operation("watch", DEVICES)
+def watch(s, device):
+    s.setdefault("watching", {})[device] = True
+    return "watching"
+
+
+@operation("drain", DEVICES, TASKS)
+def drain(s, device, task):
+    if not s.get("watching", {}).get(device):
+        return "observer-absent"
+    revision = s.get("pending", {}).get((device, task))
+    if revision is None:
+        return "idle"
+    return guarded_export(s, device, task, revision)
+
+
 if __name__ == "__main__":
     try:
         fixture = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
