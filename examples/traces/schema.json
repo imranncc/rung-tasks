@@ -1,0 +1,74 @@
+{
+  "events": [
+    [
+      "field",
+      "development",
+      "flag",
+      "boolean"
+    ],
+    [
+      "field",
+      "development",
+      "stamp",
+      "date"
+    ],
+    [
+      "field",
+      "production",
+      "flag",
+      "boolean"
+    ],
+    [
+      "schema",
+      "production"
+    ]
+  ],
+  "expect": "check-stamp",
+  "controls": [
+    {
+      "events": [
+        [
+          "field",
+          "production",
+          "flag",
+          "boolean"
+        ],
+        [
+          "field",
+          "production",
+          "stamp",
+          "text"
+        ]
+      ],
+      "expect": "check-stamp"
+    },
+    {
+      "events": [
+        [
+          "field",
+          "production",
+          "flag",
+          "boolean"
+        ],
+        [
+          "field",
+          "production",
+          "stamp",
+          "date"
+        ]
+      ],
+      "expect": "ready"
+    },
+    {
+      "events": [
+        [
+          "field",
+          "development",
+          "stamp",
+          "date"
+        ]
+      ],
+      "expect": "check-flag"
+    }
+  ]
+}

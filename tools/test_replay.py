@@ -39,3 +39,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_observer(self):
         self.case("observer")
+
+    def test_schema(self):
+        self.case("schema")

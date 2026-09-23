@@ -134,6 +134,24 @@ def drain(s, device, task):
     return guarded_export(s, device, task, revision)
 
 
+ENV = ("development", "production")
+
+
+@operation("field", ENV, ("flag", "stamp"), ("boolean", "date", "text"))
+def field(s, environment, column, kind):
+    s.setdefault("schema", {}).setdefault(environment, {})[column] = kind
+    return schema(s, environment)
+
+
+@operation("schema", ENV)
+def schema(s, environment):
+    table = s.get("schema", {}).get(environment, {})
+    for name, expected in (("flag", "boolean"), ("stamp", "date")):
+        if table.get(name) != expected:
+            return "check-" + name
+    return "ready"
+
+
 if __name__ == "__main__":
     try:
         fixture = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))

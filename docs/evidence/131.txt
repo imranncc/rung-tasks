@@ -1,0 +1,18 @@
+Compare completion field types across the two environments
+
+Decision file    ../checks/131-schema.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+15 Python tests passed
+python3 -B tools/replay.py examples/traces/schema.json
+check-stamp
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/schema.json    9a95ae434c5a70a6721d57ebc81bc6f77c8ca46c6450aa99a2da8c0b96508ea8
+tools/replay.py    386e0a801340ec0f73c9cc91260c527d1313232708db370ff3d20fc96be631fc
+tools/test_replay.py    e261b2185a6f0636a15b6b9198f72d67335de28d56c880fa92fd1b2630fb6531
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.
