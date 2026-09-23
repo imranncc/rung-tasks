@@ -133,3 +133,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Keep queued writes across a simulated process restart](129-relaunch.md) · [Evidence](../evidence/129.txt)
 - [Expose imports that precede observer startup](130-observer.md) · [Evidence](../evidence/130.txt)
 - [Compare completion field types across the two environments](131-schema.md) · [Evidence](../evidence/131.txt)
+- [Reproduce a completion rejected by a flag-only schema](132-blocked_completion.md) · [Evidence](../evidence/132.txt)

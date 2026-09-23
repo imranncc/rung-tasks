@@ -101,7 +101,6 @@ def inspect(s, task):
     return "matched" if all(s["local"].get((d, task)) == remote[1] for d in DEVICES) else "awaiting-peer"
 
 
-@operation("export", DEVICES, TASKS, int)
 def guarded_export(s, device, task, revision):
     if inspect(s, task) == "diverged":
         return "conflict"
@@ -131,7 +130,7 @@ def drain(s, device, task):
     revision = s.get("pending", {}).get((device, task))
     if revision is None:
         return "idle"
-    return guarded_export(s, device, task, revision)
+    return publish(s, device, task, revision)
 
 
 ENV = ("development", "production")
@@ -150,6 +149,29 @@ def schema(s, environment):
         if table.get(name) != expected:
             return "check-" + name
     return "ready"
+
+
+@operation("complete", DEVICES, TASKS, int, int)
+def complete(s, device, task, revision, stamp):
+    key = device, task
+    if key not in s.get("local", {}) or not stamp:
+        return "invalid-completion"
+    if save(s, device, task, revision) == "stale":
+        return "stale"
+    s.setdefault("completion", {})[key] = revision, stamp
+    return "completed-locally"
+
+
+@operation("publish", DEVICES, TASKS, int)
+@operation("export", DEVICES, TASKS, int)
+def publish(s, device, task, revision):
+    marker = s.get("completion", {}).get((device, task))
+    if marker and marker[0] == revision and schema(s, "production") != "ready":
+        return "partial-failure"
+    result = guarded_export(s, device, task, revision)
+    if result == "exported":
+        s.setdefault("payload", {})[task] = marker[1] if marker and marker[0] == revision else None
+    return result
 
 
 if __name__ == "__main__":

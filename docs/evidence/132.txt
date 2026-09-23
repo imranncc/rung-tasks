@@ -1,0 +1,18 @@
+Reproduce a completion rejected by a flag-only schema
+
+Decision file    ../checks/132-blocked_completion.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+16 Python tests passed
+python3 -B tools/replay.py examples/traces/blocked_completion.json
+partial-failure
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/blocked_completion.json    84be159cdf45d2aa12b53021bfb7a1580b6969499caca75b775169b88f6654e2
+tools/replay.py    d7d575cf2b0271828abe86ba04f03a4061bc181c5194da9ebf14060b4f6a7398
+tools/test_replay.py    c190f825a20b8f090779f0c15ac95beb76951c3458c0c4b64beb9bbf83bc2ea7
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.

@@ -1,0 +1,114 @@
+{
+  "events": [
+    [
+      "field",
+      "production",
+      "flag",
+      "boolean"
+    ],
+    [
+      "save",
+      "phone",
+      "lens",
+      1
+    ],
+    [
+      "complete",
+      "phone",
+      "lens",
+      2,
+      100
+    ],
+    [
+      "publish",
+      "phone",
+      "lens",
+      2
+    ]
+  ],
+  "expect": "partial-failure",
+  "controls": [
+    {
+      "events": [
+        [
+          "field",
+          "production",
+          "flag",
+          "boolean"
+        ],
+        [
+          "save",
+          "phone",
+          "lens",
+          1
+        ],
+        [
+          "complete",
+          "phone",
+          "lens",
+          2,
+          100
+        ],
+        [
+          "publish",
+          "phone",
+          "lens",
+          2
+        ],
+        [
+          "outbox",
+          "phone"
+        ]
+      ],
+      "expect": 1
+    },
+    {
+      "events": [
+        [
+          "field",
+          "production",
+          "flag",
+          "boolean"
+        ],
+        [
+          "save",
+          "phone",
+          "lens",
+          1
+        ],
+        [
+          "complete",
+          "phone",
+          "lens",
+          2,
+          100
+        ],
+        [
+          "field",
+          "production",
+          "stamp",
+          "date"
+        ],
+        [
+          "publish",
+          "phone",
+          "lens",
+          2
+        ]
+      ],
+      "expect": "exported"
+    },
+    {
+      "events": [
+        [
+          "complete",
+          "mac",
+          "lens",
+          1,
+          0
+        ]
+      ],
+      "expect": "invalid-completion"
+    }
+  ]
+}
