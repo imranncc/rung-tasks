@@ -1,0 +1,18 @@
+Verify both completion markers at the receiving store
+
+Decision file    ../checks/133-witness.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+17 Python tests passed
+python3 -B tools/replay.py examples/traces/witness.json
+verified
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/witness.json    781dd2614919cb404fe134fd1eb54c85cf000ea7a9b715a4b80297b6b7e7a12f
+tools/replay.py    700f9e6f19b731f47c1d48e480aab307cef56160fba6b569604906c827228b56
+tools/test_replay.py    e6acc116c95c7296ee452561e5dec3f0fec44ff73258a2b053c3cd564fd8cf6c
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.

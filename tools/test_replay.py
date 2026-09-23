@@ -45,3 +45,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_blocked_completion(self):
         self.case("blocked_completion")
+
+    def test_witness(self):
+        self.case("witness")

@@ -134,3 +134,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Expose imports that precede observer startup](130-observer.md) · [Evidence](../evidence/130.txt)
 - [Compare completion field types across the two environments](131-schema.md) · [Evidence](../evidence/131.txt)
 - [Reproduce a completion rejected by a flag-only schema](132-blocked_completion.md) · [Evidence](../evidence/132.txt)
+- [Verify both completion markers at the receiving store](133-witness.md) · [Evidence](../evidence/133.txt)

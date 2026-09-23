@@ -174,6 +174,21 @@ def publish(s, device, task, revision):
     return result
 
 
+@operation("witness", DEVICES, TASKS, int, ("open", "done"), int)
+def witness(s, device, task, revision, flag, stamp):
+    key = device, task
+    remote = s.get("remote", {}).get(task)
+    if not remote or remote[0] == device or remote[1] != revision:
+        return "no-peer"
+    if s.get("received", {}).get(key) != revision or s["local"].get(key) != revision:
+        return "unread"
+    payload = s.get("payload", {})
+    if task not in payload:
+        return "no-payload"
+    expected = payload[task]
+    return "verified" if (flag, stamp) == (("done", expected) if expected else ("open", 0)) else "mismatch"
+
+
 if __name__ == "__main__":
     try:
         fixture = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
