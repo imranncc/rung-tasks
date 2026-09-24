@@ -200,6 +200,17 @@ def undo(s, device, task, revision):
     return "reopened-locally"
 
 
+@operation("flush", DEVICES)
+def flush(s, device):
+    snapshot = list(s.get("pending", {}).items())
+    outcomes = [publish(s, d, t, rev) for (d, t), rev in snapshot if d == device]
+    if not outcomes:
+        return "idle"
+    if all(value == "exported" for value in outcomes):
+        return "complete"
+    return "partial" if "exported" in outcomes else "blocked"
+
+
 if __name__ == "__main__":
     try:
         fixture = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))

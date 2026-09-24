@@ -1,0 +1,18 @@
+Recover a rejected completion without replaying its sibling
+
+Decision file    ../checks/135-partial.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+19 Python tests passed
+python3 -B tools/replay.py examples/traces/partial.json
+partial
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/partial.json    3da5245a90f2bda4f81c53ccd54dc13aa1ef2d9888fbcfafe3012b87f4b363a0
+tools/replay.py    5c2a852b38b1de606d03a04629ef7ecdec5e2d18b628339c7c736c2a05b37d38
+tools/test_replay.py    b1db8415020d21b94be0e221867953a77f885e1b6216bb85e08330c9acb64b36
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.

@@ -51,3 +51,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_undo(self):
         self.case("undo")
+
+    def test_partial(self):
+        self.case("partial")
