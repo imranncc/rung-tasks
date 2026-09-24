@@ -189,6 +189,17 @@ def witness(s, device, task, revision, flag, stamp):
     return "verified" if (flag, stamp) == (("done", expected) if expected else ("open", 0)) else "mismatch"
 
 
+@operation("undo", DEVICES, TASKS, int)
+def undo(s, device, task, revision):
+    key = device, task
+    if not s.get("payload", {}).get(task) or inspect(s, task) != "matched":
+        return "not-synchronized"
+    if save(s, device, task, revision) != "local-only":
+        return "stale"
+    s.get("completion", {}).pop(key, None)
+    return "reopened-locally"
+
+
 if __name__ == "__main__":
     try:
         fixture = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))

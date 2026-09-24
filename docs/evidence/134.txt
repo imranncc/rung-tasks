@@ -1,0 +1,18 @@
+Verify that undo clears the timestamp on the return trip
+
+Decision file    ../checks/134-undo.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+18 Python tests passed
+python3 -B tools/replay.py examples/traces/undo.json
+verified
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/undo.json    08b071e0119724af793d7dd1fad77a85446ccce6cc89e886b57ff14d1af6ff17
+tools/replay.py    cf5ad7ce42e01f82de8295ceed076d0634574a5bd7b37f5758c0f0eba33b39f2
+tools/test_replay.py    78f39feee9804431c76c8441be7d470ecb46d5510237197bf816f3a695fc9f15
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.

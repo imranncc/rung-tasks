@@ -48,3 +48,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_witness(self):
         self.case("witness")
+
+    def test_undo(self):
+        self.case("undo")
