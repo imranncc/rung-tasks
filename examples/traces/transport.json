@@ -1,0 +1,100 @@
+{
+  "events": [
+    [
+      "save",
+      "phone",
+      "lens",
+      1
+    ],
+    [
+      "network",
+      "phone",
+      "down"
+    ],
+    [
+      "export",
+      "phone",
+      "lens",
+      1
+    ]
+  ],
+  "expect": "offline",
+  "controls": [
+    {
+      "events": [
+        [
+          "save",
+          "phone",
+          "lens",
+          1
+        ],
+        [
+          "watch",
+          "phone"
+        ],
+        [
+          "network",
+          "phone",
+          "down"
+        ],
+        [
+          "drain",
+          "phone",
+          "lens"
+        ]
+      ],
+      "expect": "offline"
+    },
+    {
+      "events": [
+        [
+          "save",
+          "phone",
+          "lens",
+          1
+        ],
+        [
+          "network",
+          "phone",
+          "down"
+        ],
+        [
+          "flush",
+          "phone"
+        ],
+        [
+          "outbox",
+          "phone"
+        ]
+      ],
+      "expect": 1
+    },
+    {
+      "events": [
+        [
+          "save",
+          "phone",
+          "lens",
+          1
+        ],
+        [
+          "network",
+          "phone",
+          "down"
+        ],
+        [
+          "network",
+          "phone",
+          "up"
+        ],
+        [
+          "export",
+          "phone",
+          "lens",
+          1
+        ]
+      ],
+      "expect": "exported"
+    }
+  ]
+}

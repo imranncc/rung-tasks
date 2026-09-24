@@ -1,0 +1,18 @@
+Hold writes while connectivity is unavailable
+
+Decision file    ../checks/136-transport.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+20 Python tests passed
+python3 -B tools/replay.py examples/traces/transport.json
+offline
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/transport.json    79009474f1a43bf8ba5ba193d9a85a76df7fac058cb717699bf0fdc9559911fd
+tools/replay.py    3b56ce92fb73d5ef2bb3d5cb7ba241e017763c5bc8a8c0087472705c24d2af48
+tools/test_replay.py    e8adc13f94fe26a07c4be137115c55988382119a0a39f524d2dc0b6c7acb451a
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.

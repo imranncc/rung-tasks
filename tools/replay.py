@@ -165,6 +165,8 @@ def complete(s, device, task, revision, stamp):
 @operation("publish", DEVICES, TASKS, int)
 @operation("export", DEVICES, TASKS, int)
 def publish(s, device, task, revision):
+    if s.get("network", {}).get(device) == "down":
+        return "offline"
     marker = s.get("completion", {}).get((device, task))
     if marker and marker[0] == revision and schema(s, "production") != "ready":
         return "partial-failure"
@@ -209,6 +211,12 @@ def flush(s, device):
     if all(value == "exported" for value in outcomes):
         return "complete"
     return "partial" if "exported" in outcomes else "blocked"
+
+
+@operation("network", DEVICES, ("up", "down"))
+def network(s, device, status):
+    s.setdefault("network", {})[device] = status
+    return status
 
 
 if __name__ == "__main__":

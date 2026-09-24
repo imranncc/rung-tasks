@@ -137,3 +137,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Verify both completion markers at the receiving store](133-witness.md) · [Evidence](../evidence/133.txt)
 - [Verify that undo clears the timestamp on the return trip](134-undo.md) · [Evidence](../evidence/134.txt)
 - [Recover a rejected completion without replaying its sibling](135-partial.md) · [Evidence](../evidence/135.txt)
+- [Hold writes while connectivity is unavailable](136-transport.md) · [Evidence](../evidence/136.txt)
