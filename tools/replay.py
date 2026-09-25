@@ -426,6 +426,18 @@ def restore(s, device, task):
         s.setdefault("alarms", {}).setdefault(key, old)
 
 
+@operation("roll", DEVICES, TASKS, int)
+def roll(s, device, task, next_due):
+    key = device, task
+    prior = s.get("alarms", {}).get(key)
+    if not prior or next_due <= prior[0]:
+        return "no-advance"
+    silence(s, device, task)
+    s["alarms"][key] = next_due, prior[1]
+    s["suppressed"].pop(key, None)
+    return "advanced"
+
+
 if __name__ == "__main__":
     try:
         fixture = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))

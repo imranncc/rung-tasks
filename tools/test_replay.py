@@ -96,3 +96,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_restore(self):
         self.case("restore")
+
+    def test_roll(self):
+        self.case("roll")

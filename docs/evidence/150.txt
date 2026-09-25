@@ -1,0 +1,18 @@
+Move a ladder to the next occurrence without stale notices
+
+Decision file    ../checks/150-roll.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+34 Python tests passed
+python3 -B tools/replay.py examples/traces/roll.json
+dome@250 dome@300
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/roll.json    43410aa203a13801fe702343d7a6a48d53892e75ee624cb5153f523adec8ae3f
+tools/replay.py    0dbb1930f2c30175902dedb871def0be5d56d78e3e307c6aa99f4580aabab7ed
+tools/test_replay.py    33ff7e70843d22efa4f5d3ca90becab020d1bfe27604b5ed89a0fc3091282343
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.

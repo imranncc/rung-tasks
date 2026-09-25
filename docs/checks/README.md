@@ -151,3 +151,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Project future alarm slots from a fictional reminder ladder](147-reminders.md) · [Evidence](../evidence/147.txt)
 - [Clear delivered alerts and future slots on completion](148-delivered.md) · [Evidence](../evidence/148.txt)
 - [Restore only future alerts after a cross-device undo](149-restore.md) · [Evidence](../evidence/149.txt)
+- [Move a ladder to the next occurrence without stale notices](150-roll.md) · [Evidence](../evidence/150.txt)

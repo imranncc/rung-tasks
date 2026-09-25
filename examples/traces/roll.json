@@ -1,0 +1,85 @@
+{
+  "events": [
+    [
+      "rung",
+      "mac",
+      "dome",
+      150,
+      50
+    ],
+    [
+      "rung",
+      "mac",
+      "dome",
+      150,
+      0
+    ],
+    [
+      "deliver",
+      "mac",
+      "dome",
+      100
+    ],
+    [
+      "roll",
+      "mac",
+      "dome",
+      300
+    ],
+    [
+      "window",
+      "mac",
+      130,
+      3
+    ]
+  ],
+  "expect": "dome@250 dome@300",
+  "controls": [
+    {
+      "events": [
+        [
+          "rung",
+          "mac",
+          "dome",
+          150,
+          50
+        ],
+        [
+          "deliver",
+          "mac",
+          "dome",
+          100
+        ],
+        [
+          "roll",
+          "mac",
+          "dome",
+          300
+        ],
+        [
+          "visible",
+          "mac"
+        ]
+      ],
+      "expect": 0
+    },
+    {
+      "events": [
+        [
+          "rung",
+          "mac",
+          "dome",
+          150,
+          50
+        ],
+        [
+          "roll",
+          "mac",
+          "dome",
+          150
+        ]
+      ],
+      "expect": "no-advance"
+    }
+  ]
+}
