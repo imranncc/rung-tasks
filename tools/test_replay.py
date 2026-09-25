@@ -60,3 +60,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_catchup(self):
         self.case("catchup")
+
+    def test_lane(self):
+        self.case("lane")

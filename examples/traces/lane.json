@@ -1,0 +1,93 @@
+{
+  "events": [
+    [
+      "event",
+      "mac",
+      "send",
+      4,
+      "quota"
+    ],
+    [
+      "event",
+      "mac",
+      "receive",
+      5,
+      "ok"
+    ],
+    [
+      "event",
+      "mac",
+      "send",
+      3,
+      "ok"
+    ],
+    [
+      "health",
+      "mac",
+      "send"
+    ]
+  ],
+  "expect": "quota",
+  "controls": [
+    {
+      "events": [
+        [
+          "event",
+          "mac",
+          "receive",
+          1,
+          "running"
+        ],
+        [
+          "health",
+          "mac",
+          "receive"
+        ]
+      ],
+      "expect": "unknown"
+    },
+    {
+      "events": [
+        [
+          "event",
+          "phone",
+          "send",
+          2,
+          "quota"
+        ],
+        [
+          "event",
+          "phone",
+          "send",
+          2,
+          "ok"
+        ]
+      ],
+      "expect": "ignored"
+    },
+    {
+      "events": [
+        [
+          "event",
+          "mac",
+          "send",
+          3,
+          "quota"
+        ],
+        [
+          "event",
+          "mac",
+          "send",
+          4,
+          "ok"
+        ],
+        [
+          "health",
+          "mac",
+          "send"
+        ]
+      ],
+      "expect": "ok"
+    }
+  ]
+}

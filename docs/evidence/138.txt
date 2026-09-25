@@ -1,0 +1,18 @@
+Reconstruct send and receive health independently
+
+Decision file    ../checks/138-lane.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+22 Python tests passed
+python3 -B tools/replay.py examples/traces/lane.json
+quota
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/lane.json    40f96af20fae99dd68490d443320603dc10cb7c58f76ab8cb1272f7534ef4379
+tools/replay.py    eff5c7e46d658d804282ed9ef35172ffe8303c3a1a6072ce314c90fe67e26db5
+tools/test_replay.py    1697b65ae61b960f00beec01138081c7beca6eba5a14b87d9ef853294df2ea9e
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.

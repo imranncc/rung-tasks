@@ -139,3 +139,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Recover a rejected completion without replaying its sibling](135-partial.md) · [Evidence](../evidence/135.txt)
 - [Hold writes while connectivity is unavailable](136-transport.md) · [Evidence](../evidence/136.txt)
 - [Fetch only the newest revision when a peer reconnects](137-catchup.md) · [Evidence](../evidence/137.txt)
+- [Reconstruct send and receive health independently](138-lane.md) · [Evidence](../evidence/138.txt)

@@ -229,6 +229,29 @@ def catchup(s, device, task):
     return receive(s, device, task, remote[1])
 
 
+DIRECTIONS = ("send", "receive")
+
+
+@operation("event", DEVICES, DIRECTIONS, int, ("ok", "quota", "schema", "running"))
+def event(s, device, direction, time, outcome):
+    lane = s.setdefault("lanes", {}).setdefault((device, direction), {})
+    if outcome == "running":
+        return "unfinished"
+    if time < lane.get("end", -1) or (lane.get("end") == time and lane.get("error") and outcome == "ok"):
+        return "ignored"
+    lane["end"] = time
+    lane["error"] = None if outcome == "ok" else outcome
+    if outcome == "ok":
+        lane["success"] = time
+    return outcome
+
+
+@operation("health", DEVICES, DIRECTIONS)
+def health(s, device, direction):
+    lane = s.get("lanes", {}).get((device, direction), {})
+    return lane.get("error") or ("ok" if "success" in lane else "unknown")
+
+
 if __name__ == "__main__":
     try:
         fixture = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
