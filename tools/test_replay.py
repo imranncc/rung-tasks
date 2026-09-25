@@ -84,3 +84,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_failure(self):
         self.case("failure")
+
+    def test_timeout_seed(self):
+        self.case("timeout_seed")

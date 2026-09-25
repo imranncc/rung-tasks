@@ -361,6 +361,16 @@ def summary(s, device):
     return " ".join(f"{key}={ledger[key]}" for key in sorted(ledger)) or "none"
 
 
+@operation("bootstrap", DEVICES, int, int)
+def bootstrap(s, device, started, now):
+    if now < started:
+        raise ValueError("clock")
+    lane = s.get("lanes", {}).get((device, "receive"), {})
+    if started <= lane.get("success", -1) <= min(now, started + 8):
+        return "imported"
+    return "fallback" if now >= started + 8 else "waiting"
+
+
 if __name__ == "__main__":
     try:
         fixture = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))

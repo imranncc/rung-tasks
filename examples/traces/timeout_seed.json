@@ -1,0 +1,92 @@
+{
+  "events": [
+    [
+      "event",
+      "phone",
+      "receive",
+      5,
+      "schema"
+    ],
+    [
+      "bootstrap",
+      "phone",
+      1,
+      9
+    ]
+  ],
+  "expect": "fallback",
+  "controls": [
+    {
+      "events": [
+        [
+          "event",
+          "mac",
+          "send",
+          4,
+          "ok"
+        ],
+        [
+          "bootstrap",
+          "mac",
+          1,
+          8
+        ]
+      ],
+      "expect": "waiting"
+    },
+    {
+      "events": [
+        [
+          "event",
+          "phone",
+          "receive",
+          4,
+          "running"
+        ],
+        [
+          "bootstrap",
+          "phone",
+          1,
+          8
+        ]
+      ],
+      "expect": "waiting"
+    },
+    {
+      "events": [
+        [
+          "event",
+          "phone",
+          "receive",
+          5,
+          "ok"
+        ],
+        [
+          "bootstrap",
+          "phone",
+          1,
+          7
+        ]
+      ],
+      "expect": "imported"
+    },
+    {
+      "events": [
+        [
+          "event",
+          "mac",
+          "receive",
+          1,
+          "ok"
+        ],
+        [
+          "bootstrap",
+          "mac",
+          4,
+          5
+        ]
+      ],
+      "expect": "waiting"
+    }
+  ]
+}

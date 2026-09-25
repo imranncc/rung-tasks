@@ -1,0 +1,18 @@
+Replay the grace period before installing default lists
+
+Decision file    ../checks/146-timeout_seed.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+30 Python tests passed
+python3 -B tools/replay.py examples/traces/timeout_seed.json
+fallback
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/timeout_seed.json    74d38334dbae84a76c3d8e34c777e5ddf5a83d76034dbc95973885e78cf7820f
+tools/replay.py    be8f73eec2e9963c7245267a521b02313a5432f37caede5b018ba5e7f7f155c1
+tools/test_replay.py    e68d9c3da9e5baee6aae8ff9bd91c13cb8576ee0ba18d195f4f800052e9e71dc
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.
