@@ -331,6 +331,23 @@ def diagnose(s, device, task):
     return "check-receiver"
 
 
+@operation("probe", DEVICES, ("present", "unknown"), int)
+def probe(s, device, status, count):
+    readings = s.setdefault("probes", {})
+    prior = readings.get(device)
+    if status == "unknown":
+        if count:
+            raise ValueError("unknown count")
+        readings.pop(device, None)
+        return "unavailable"
+    readings[device] = count
+    if prior is None:
+        return "baseline"
+    if prior == count:
+        return "unchanged"
+    return "draining" if count < prior else "growing"
+
+
 if __name__ == "__main__":
     try:
         fixture = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))

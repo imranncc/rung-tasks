@@ -1,0 +1,18 @@
+Keep unavailable queue readings out of progress comparisons
+
+Decision file    ../checks/144-queue.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+28 Python tests passed
+python3 -B tools/replay.py examples/traces/queue.json
+baseline
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/queue.json    6c46605021b8179cf60c88db8da8d2118a0c883ba292a94e31c3a2100f8b9065
+tools/replay.py    0ad4a7cc45e6fd6357123cf2a78c3c1a3a7452785b5674ebbab3f833a625993d
+tools/test_replay.py    af0872c9e1dcc4ff5dfff5b2ab29e65e47b4def40d225db3b57b8ed4cf2501ae
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.

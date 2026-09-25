@@ -78,3 +78,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_recovery(self):
         self.case("recovery")
+
+    def test_queue(self):
+        self.case("queue")

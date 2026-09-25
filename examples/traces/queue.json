@@ -1,0 +1,70 @@
+{
+  "events": [
+    [
+      "probe",
+      "phone",
+      "present",
+      3
+    ],
+    [
+      "probe",
+      "phone",
+      "unknown",
+      0
+    ],
+    [
+      "probe",
+      "phone",
+      "present",
+      0
+    ]
+  ],
+  "expect": "baseline",
+  "controls": [
+    {
+      "events": [
+        [
+          "probe",
+          "phone",
+          "present",
+          3
+        ],
+        [
+          "probe",
+          "phone",
+          "present",
+          0
+        ]
+      ],
+      "expect": "draining"
+    },
+    {
+      "events": [
+        [
+          "probe",
+          "mac",
+          "present",
+          0
+        ],
+        [
+          "probe",
+          "mac",
+          "present",
+          1
+        ]
+      ],
+      "expect": "growing"
+    },
+    {
+      "events": [
+        [
+          "probe",
+          "phone",
+          "unknown",
+          1
+        ]
+      ],
+      "expect": "invalid"
+    }
+  ]
+}
