@@ -141,3 +141,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Fetch only the newest revision when a peer reconnects](137-catchup.md) · [Evidence](../evidence/137.txt)
 - [Reconstruct send and receive health independently](138-lane.md) · [Evidence](../evidence/138.txt)
 - [Separate resend eligibility from evidence of freshness](139-resend.md) · [Evidence](../evidence/139.txt)
+- [Distinguish a timed-out retry from a completed export](140-retry.md) · [Evidence](../evidence/140.txt)

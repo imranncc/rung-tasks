@@ -263,6 +263,35 @@ def resend(s, device):
     return "review-only"
 
 
+@operation("wait", DEVICES, int)
+def wait(s, device, now):
+    if device in s.setdefault("waits", {}):
+        return "busy"
+    lane = s.get("lanes", {}).get((device, "send"), {})
+    s["waits"][device] = now, lane.get("end", -1)
+    return "waiting"
+
+
+@operation("poll", DEVICES, int)
+def poll(s, device, now):
+    pending = s.get("waits", {}).get(device)
+    if not pending:
+        return "no-wait"
+    start, previous = pending
+    if now < start:
+        raise ValueError("clock")
+    lane = s.get("lanes", {}).get((device, "send"), {})
+    end = lane.get("end", -1)
+    if end > previous and start <= end <= min(now, start + 30):
+        result = "failed" if lane["error"] else "export-observed"
+    elif now - start >= 30:
+        result = "timeout"
+    else:
+        return "waiting"
+    del s["waits"][device]
+    return result
+
+
 if __name__ == "__main__":
     try:
         fixture = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))

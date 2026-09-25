@@ -1,0 +1,18 @@
+Distinguish a timed-out retry from a completed export
+
+Decision file    ../checks/140-retry.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+24 Python tests passed
+python3 -B tools/replay.py examples/traces/retry.json
+timeout
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/retry.json    939dcc12b6c9fa0110afa57328c3fc796f1595e134dcda277d062307d3bfee27
+tools/replay.py    2e3b9509d6e13c514b32e2a4bcf2a88741e2c7d65260abc10111e8079c83b759
+tools/test_replay.py    48cbc12d4f236538a89090cf0fd3f82909bb2dc07586290680bc32bc9ead75be
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.

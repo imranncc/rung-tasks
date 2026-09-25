@@ -66,3 +66,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_resend(self):
         self.case("resend")
+
+    def test_retry(self):
+        self.case("retry")

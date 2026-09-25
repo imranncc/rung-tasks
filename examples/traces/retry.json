@@ -1,0 +1,120 @@
+{
+  "events": [
+    [
+      "event",
+      "mac",
+      "send",
+      1,
+      "ok"
+    ],
+    [
+      "wait",
+      "mac",
+      2
+    ],
+    [
+      "event",
+      "mac",
+      "receive",
+      15,
+      "ok"
+    ],
+    [
+      "poll",
+      "mac",
+      32
+    ]
+  ],
+  "expect": "timeout",
+  "controls": [
+    {
+      "events": [
+        [
+          "wait",
+          "mac",
+          2
+        ],
+        [
+          "poll",
+          "mac",
+          31
+        ]
+      ],
+      "expect": "waiting"
+    },
+    {
+      "events": [
+        [
+          "wait",
+          "mac",
+          2
+        ],
+        [
+          "wait",
+          "mac",
+          4
+        ]
+      ],
+      "expect": "busy"
+    },
+    {
+      "events": [
+        [
+          "wait",
+          "mac",
+          2
+        ],
+        [
+          "event",
+          "mac",
+          "send",
+          32,
+          "ok"
+        ],
+        [
+          "poll",
+          "mac",
+          32
+        ]
+      ],
+      "expect": "export-observed"
+    },
+    {
+      "events": [
+        [
+          "wait",
+          "mac",
+          2
+        ],
+        [
+          "event",
+          "mac",
+          "send",
+          33,
+          "ok"
+        ],
+        [
+          "poll",
+          "mac",
+          35
+        ]
+      ],
+      "expect": "timeout"
+    },
+    {
+      "events": [
+        [
+          "wait",
+          "mac",
+          5
+        ],
+        [
+          "poll",
+          "mac",
+          4
+        ]
+      ],
+      "expect": "invalid"
+    }
+  ]
+}
