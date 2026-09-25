@@ -1,0 +1,115 @@
+{
+  "events": [
+    [
+      "save",
+      "phone",
+      "lens",
+      1
+    ],
+    [
+      "export",
+      "phone",
+      "lens",
+      1
+    ],
+    [
+      "network",
+      "mac",
+      "down"
+    ],
+    [
+      "save",
+      "phone",
+      "lens",
+      2
+    ],
+    [
+      "export",
+      "phone",
+      "lens",
+      2
+    ],
+    [
+      "network",
+      "mac",
+      "up"
+    ],
+    [
+      "catchup",
+      "mac",
+      "lens"
+    ],
+    [
+      "inspect",
+      "lens"
+    ]
+  ],
+  "expect": "matched",
+  "controls": [
+    {
+      "events": [
+        [
+          "save",
+          "phone",
+          "lens",
+          1
+        ],
+        [
+          "export",
+          "phone",
+          "lens",
+          1
+        ],
+        [
+          "network",
+          "mac",
+          "down"
+        ],
+        [
+          "catchup",
+          "mac",
+          "lens"
+        ]
+      ],
+      "expect": "offline"
+    },
+    {
+      "events": [
+        [
+          "catchup",
+          "mac",
+          "chart"
+        ]
+      ],
+      "expect": "no-record"
+    },
+    {
+      "events": [
+        [
+          "save",
+          "phone",
+          "lens",
+          1
+        ],
+        [
+          "export",
+          "phone",
+          "lens",
+          1
+        ],
+        [
+          "save",
+          "mac",
+          "lens",
+          4
+        ],
+        [
+          "catchup",
+          "mac",
+          "lens"
+        ]
+      ],
+      "expect": "conflict"
+    }
+  ]
+}

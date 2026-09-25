@@ -57,3 +57,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_transport(self):
         self.case("transport")
+
+    def test_catchup(self):
+        self.case("catchup")

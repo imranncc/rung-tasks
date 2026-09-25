@@ -67,6 +67,8 @@ def _base_export(s, device, task, revision):
 
 @operation("receive", DEVICES, TASKS, int)
 def receive(s, device, task, revision):
+    if s.get("network", {}).get(device) == "down":
+        return "offline"
     remote = s.get("remote", {}).get(task)
     if remote is None or remote[1] != revision or remote[0] == device:
         return "unconfirmed"
@@ -217,6 +219,14 @@ def flush(s, device):
 def network(s, device, status):
     s.setdefault("network", {})[device] = status
     return status
+
+
+@operation("catchup", DEVICES, TASKS)
+def catchup(s, device, task):
+    remote = s.get("remote", {}).get(task)
+    if not remote:
+        return "no-record"
+    return receive(s, device, task, remote[1])
 
 
 if __name__ == "__main__":

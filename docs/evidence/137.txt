@@ -1,0 +1,18 @@
+Fetch only the newest revision when a peer reconnects
+
+Decision file    ../checks/137-catchup.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+21 Python tests passed
+python3 -B tools/replay.py examples/traces/catchup.json
+matched
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/catchup.json    3b87b586f835922c434bf484c4ef553588dce4f576d7e3ffe2bdd8a0fde5a102
+tools/replay.py    25fd7913345fca5426a25a84c1e3217a23a9c6f6b3315705d56139b596a8f491
+tools/test_replay.py    2be508a98e60959266a34fd201dc389d23e9a2842f987c6f25b5a85388d7062d
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.
