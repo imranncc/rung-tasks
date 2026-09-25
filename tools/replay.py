@@ -438,6 +438,19 @@ def roll(s, device, task, next_due):
     return "advanced"
 
 
+@operation("tick", TASKS, int)
+def tick(s, task, time):
+    s.setdefault("ticks", {})[task] = time
+    return "checked"
+
+
+@operation("shown", ("list", "widget", "hidden"), int)
+def shown(s, surface, time):
+    period = {"list": 700, "widget": 4000, "hidden": 0}[surface]
+    return " ".join(sorted(t for t, start in s.get("ticks", {}).items()
+                           if 0 <= time - start < period)) or "none"
+
+
 if __name__ == "__main__":
     try:
         fixture = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))

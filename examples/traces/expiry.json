@@ -1,0 +1,87 @@
+{
+  "events": [
+    [
+      "tick",
+      "lens",
+      0
+    ],
+    [
+      "tick",
+      "chart",
+      1000
+    ],
+    [
+      "shown",
+      "widget",
+      4000
+    ]
+  ],
+  "expect": "chart",
+  "controls": [
+    {
+      "events": [
+        [
+          "tick",
+          "lens",
+          0
+        ],
+        [
+          "shown",
+          "list",
+          699
+        ]
+      ],
+      "expect": "lens"
+    },
+    {
+      "events": [
+        [
+          "tick",
+          "lens",
+          0
+        ],
+        [
+          "shown",
+          "list",
+          700
+        ]
+      ],
+      "expect": "none"
+    },
+    {
+      "events": [
+        [
+          "tick",
+          "lens",
+          0
+        ],
+        [
+          "shown",
+          "hidden",
+          1
+        ]
+      ],
+      "expect": "none"
+    },
+    {
+      "events": [
+        [
+          "tick",
+          "lens",
+          0
+        ],
+        [
+          "tick",
+          "chart",
+          1000
+        ],
+        [
+          "shown",
+          "widget",
+          5000
+        ]
+      ],
+      "expect": "none"
+    }
+  ]
+}

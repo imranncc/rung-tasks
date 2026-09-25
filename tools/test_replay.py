@@ -99,3 +99,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_roll(self):
         self.case("roll")
+
+    def test_expiry(self):
+        self.case("expiry")

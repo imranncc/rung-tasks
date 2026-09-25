@@ -1,0 +1,18 @@
+Compare successive widget expiry events with the list pause
+
+Decision file    ../checks/151-expiry.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+35 Python tests passed
+python3 -B tools/replay.py examples/traces/expiry.json
+chart
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/expiry.json    3118c2fc03c48d9a8c87097707f2cddb3c623cd3e728167e4195d796471ab428
+tools/replay.py    d92cf3f3dd43b9a0018a99888c9d88be7ec8e3d83b2de9c38d3c512a80ed56f3
+tools/test_replay.py    71125479cf11448df909d0b4c5cfe4c9d3442e8953119ba2a4583b819c2b85fc
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.
