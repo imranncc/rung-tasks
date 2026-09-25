@@ -1,0 +1,108 @@
+{
+  "events": [
+    [
+      "store",
+      "phone",
+      "local",
+      "production"
+    ],
+    [
+      "save",
+      "phone",
+      "lens",
+      1
+    ],
+    [
+      "export",
+      "phone",
+      "lens",
+      1
+    ],
+    [
+      "diagnose",
+      "phone",
+      "lens"
+    ]
+  ],
+  "expect": "verify-stores",
+  "controls": [
+    {
+      "events": [
+        [
+          "store",
+          "phone",
+          "local",
+          "production"
+        ],
+        [
+          "save",
+          "phone",
+          "lens",
+          1
+        ],
+        [
+          "export",
+          "phone",
+          "lens",
+          1
+        ]
+      ],
+      "expect": "blocked-scope"
+    },
+    {
+      "events": [
+        [
+          "store",
+          "phone",
+          "shared",
+          "production"
+        ],
+        [
+          "store",
+          "mac",
+          "shared",
+          "production"
+        ],
+        [
+          "save",
+          "phone",
+          "lens",
+          1
+        ],
+        [
+          "diagnose",
+          "phone",
+          "lens"
+        ]
+      ],
+      "expect": "inspect-send"
+    },
+    {
+      "events": [
+        [
+          "store",
+          "phone",
+          "shared",
+          "production"
+        ],
+        [
+          "store",
+          "mac",
+          "shared",
+          "production"
+        ],
+        [
+          "network",
+          "mac",
+          "down"
+        ],
+        [
+          "diagnose",
+          "mac",
+          "lens"
+        ]
+      ],
+      "expect": "reconnect"
+    }
+  ]
+}

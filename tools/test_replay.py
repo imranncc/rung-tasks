@@ -75,3 +75,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_scope(self):
         self.case("scope")
+
+    def test_recovery(self):
+        self.case("recovery")

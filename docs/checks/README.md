@@ -144,3 +144,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Distinguish a timed-out retry from a completed export](140-retry.md) · [Evidence](../evidence/140.txt)
 - [Release a cancelled wait without dropping pending writes](141-cancel.md) · [Evidence](../evidence/141.txt)
 - [Diagnose local fallback separately from a cloud mismatch](142-scope.md) · [Evidence](../evidence/142.txt)
+- [Stop recovery at the first unsafe boundary](143-recovery.md) · [Evidence](../evidence/143.txt)

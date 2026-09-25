@@ -1,0 +1,18 @@
+Stop recovery at the first unsafe boundary
+
+Decision file    ../checks/143-recovery.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+27 Python tests passed
+python3 -B tools/replay.py examples/traces/recovery.json
+verify-stores
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/recovery.json    1bff903bd0c7400875bf7efd6351855f7ec1f25ab13e76f965f313f6cf6aa2fc
+tools/replay.py    35aad966f5f6a9f1ed09c9f2a32dcc61bbf75214990dcd1d481f0a18604bb1cc
+tools/test_replay.py    1ef03554a4962577e9735c4e646fe88abb1c42092b222b0caa45c6d0fd25e38c
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.

@@ -67,6 +67,8 @@ def _base_export(s, device, task, revision):
 
 @operation("receive", DEVICES, TASKS, int)
 def receive(s, device, task, revision):
+    if s.get("stores") and scope(s) != "comparable":
+        return "blocked-scope"
     if s.get("network", {}).get(device) == "down":
         return "offline"
     remote = s.get("remote", {}).get(task)
@@ -168,6 +170,8 @@ def complete(s, device, task, revision, stamp):
 @operation("publish", DEVICES, TASKS, int)
 @operation("export", DEVICES, TASKS, int)
 def publish(s, device, task, revision):
+    if s.get("stores") and scope(s) != "comparable":
+        return "blocked-scope"
     if s.get("network", {}).get(device) == "down":
         return "offline"
     marker = s.get("completion", {}).get((device, task))
@@ -312,6 +316,19 @@ def scope(s):
     if any(mode != "shared" for mode, env in stores.values()):
         return "isolated"
     return "comparable" if len(set(stores.values())) == 1 else "environment-split"
+
+
+@operation("diagnose", DEVICES, TASKS)
+def diagnose(s, device, task):
+    if scope(s) != "comparable":
+        return "verify-stores"
+    if s.get("network", {}).get(device) == "down":
+        return "reconnect"
+    if inspect(s, task) == "diverged":
+        return "preserve-both"
+    if (device, task) in s.get("pending", {}):
+        return "inspect-send"
+    return "check-receiver"
 
 
 if __name__ == "__main__":
