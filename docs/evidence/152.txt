@@ -1,0 +1,18 @@
+Ignore expiry callbacks from an older completion
+
+Decision file    ../checks/152-ticket.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+36 Python tests passed
+python3 -B tools/replay.py examples/traces/ticket.json
+lens
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/ticket.json    139e6bcd7000597f8c05b620a430449d497b524399080c1b7f41be93c15fefde
+tools/replay.py    8bfd2b57ec0991f6e6876eb6add8965f023c5630b239d34d3e025d4dcb64cf01
+tools/test_replay.py    e66a02d9e1d32d19298f134740152a869d6b877b09148b51b3cce4a404c79888
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.

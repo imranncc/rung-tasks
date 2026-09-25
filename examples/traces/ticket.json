@@ -1,0 +1,60 @@
+{
+  "events": [
+    [
+      "tick",
+      "lens",
+      1
+    ],
+    [
+      "tick",
+      "lens",
+      500
+    ],
+    [
+      "expire",
+      "lens",
+      1,
+      701
+    ],
+    [
+      "shown",
+      "list",
+      702
+    ]
+  ],
+  "expect": "lens",
+  "controls": [
+    {
+      "events": [
+        [
+          "tick",
+          "lens",
+          1
+        ],
+        [
+          "expire",
+          "lens",
+          1,
+          700
+        ]
+      ],
+      "expect": "early"
+    },
+    {
+      "events": [
+        [
+          "tick",
+          "lens",
+          1
+        ],
+        [
+          "expire",
+          "lens",
+          1,
+          701
+        ]
+      ],
+      "expect": "expired"
+    }
+  ]
+}

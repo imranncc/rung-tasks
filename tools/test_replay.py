@@ -102,3 +102,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_expiry(self):
         self.case("expiry")
+
+    def test_ticket(self):
+        self.case("ticket")

@@ -451,6 +451,16 @@ def shown(s, surface, time):
                            if 0 <= time - start < period)) or "none"
 
 
+@operation("expire", TASKS, int, int)
+def expire(s, task, ticket, now):
+    if s.get("ticks", {}).get(task) != ticket:
+        return "superseded"
+    if now < ticket + 700:
+        return "early"
+    del s["ticks"][task]
+    return "expired"
+
+
 if __name__ == "__main__":
     try:
         fixture = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
