@@ -1,0 +1,76 @@
+{
+  "events": [
+    [
+      "store",
+      "mac",
+      "shared",
+      "production"
+    ],
+    [
+      "store",
+      "phone",
+      "fallback",
+      "production"
+    ],
+    [
+      "scope"
+    ]
+  ],
+  "expect": "isolated",
+  "controls": [
+    {
+      "events": [
+        [
+          "store",
+          "phone",
+          "shared",
+          "production"
+        ],
+        [
+          "store",
+          "mac",
+          "shared",
+          "development"
+        ],
+        [
+          "scope"
+        ]
+      ],
+      "expect": "environment-split"
+    },
+    {
+      "events": [
+        [
+          "store",
+          "phone",
+          "shared",
+          "development"
+        ],
+        [
+          "store",
+          "mac",
+          "shared",
+          "development"
+        ],
+        [
+          "scope"
+        ]
+      ],
+      "expect": "comparable"
+    },
+    {
+      "events": [
+        [
+          "store",
+          "phone",
+          "local",
+          "production"
+        ],
+        [
+          "scope"
+        ]
+      ],
+      "expect": "unknown"
+    }
+  ]
+}

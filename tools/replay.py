@@ -298,6 +298,22 @@ def cancel(s, device):
     return "stopped-waiting" if s.get("waits", {}).pop(device, None) else "idle"
 
 
+@operation("store", DEVICES, ("local", "shared", "fallback"), ENV)
+def store(s, device, mode, environment):
+    s.setdefault("stores", {})[device] = mode, environment
+    return "configured"
+
+
+@operation("scope")
+def scope(s):
+    stores = s.get("stores", {})
+    if len(stores) != len(DEVICES):
+        return "unknown"
+    if any(mode != "shared" for mode, env in stores.values()):
+        return "isolated"
+    return "comparable" if len(set(stores.values())) == 1 else "environment-split"
+
+
 if __name__ == "__main__":
     try:
         fixture = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))

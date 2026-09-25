@@ -143,3 +143,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Separate resend eligibility from evidence of freshness](139-resend.md) · [Evidence](../evidence/139.txt)
 - [Distinguish a timed-out retry from a completed export](140-retry.md) · [Evidence](../evidence/140.txt)
 - [Release a cancelled wait without dropping pending writes](141-cancel.md) · [Evidence](../evidence/141.txt)
+- [Diagnose local fallback separately from a cloud mismatch](142-scope.md) · [Evidence](../evidence/142.txt)

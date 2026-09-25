@@ -72,3 +72,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_cancel(self):
         self.case("cancel")
+
+    def test_scope(self):
+        self.case("scope")

@@ -1,0 +1,18 @@
+Diagnose local fallback separately from a cloud mismatch
+
+Decision file    ../checks/142-scope.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+26 Python tests passed
+python3 -B tools/replay.py examples/traces/scope.json
+isolated
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/scope.json    5a4380b225cc814aaf4a07a5a81e081d83240e7214ea54c32257d651a1732475
+tools/replay.py    44cf1f0307f792923ec5b8fcfba292395793bcecedaf91cfff82a6d936cace0e
+tools/test_replay.py    34713044e79d0b3953af8618806793a8040161a0b7a6e876a72a54ec459e7e8a
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.
