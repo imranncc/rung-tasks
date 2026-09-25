@@ -1,0 +1,18 @@
+Clear delivered alerts and future slots on completion
+
+Decision file    ../checks/148-delivered.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+32 Python tests passed
+python3 -B tools/replay.py examples/traces/delivered.json
+0
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/delivered.json    6fa45e8eeb64161dc09efa5b5056b8299566efdf5e93d577328315d5bf70233c
+tools/replay.py    6bd3307301e0555f72a1c37c7588eb1da237fc9b41a4803dc39ee083941c3438
+tools/test_replay.py    6e93fa0dd692724089bb704744b9bee580f47e6a3acf75e8e0ec371c47d7406d
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.

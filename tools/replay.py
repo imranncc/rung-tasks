@@ -81,6 +81,8 @@ def receive(s, device, task, revision):
         return "already-seen"
     s["local"][key] = revision
     s.setdefault("received", {})[key] = revision
+    if s.get("payload", {}).get(task):
+        silence(s, device, task)
     return "received"
 
 
@@ -164,6 +166,7 @@ def complete(s, device, task, revision, stamp):
     if save(s, device, task, revision) == "stale":
         return "stale"
     s.setdefault("completion", {})[key] = revision, stamp
+    silence(s, device, task)
     return "completed-locally"
 
 
@@ -389,6 +392,28 @@ def window(s, device, now, budget):
                   for (d, task), (due, offsets) in s.get("alarms", {}).items()
                   if d == device for offset in offsets if due - offset > now]
     return " ".join(f"{task}@{fire}" for fire, task, _ in sorted(candidates)[:min(budget, 60)]) or "empty"
+
+
+@operation("deliver", DEVICES, TASKS, int)
+def deliver(s, device, task, when):
+    alarm = s.get("alarms", {}).get((device, task))
+    if not alarm or alarm[0] - when not in alarm[1]:
+        return "unexpected"
+    s.setdefault("delivered", set()).add((device, task, when))
+    return "visible"
+
+
+def silence(s, device, task):
+    key = device, task
+    old = s.get("alarms", {}).pop(key, None)
+    if old:
+        s.setdefault("suppressed", {})[key] = old
+    s["delivered"] = {row for row in s.get("delivered", set()) if row[:2] != key}
+
+
+@operation("visible", DEVICES)
+def visible(s, device):
+    return sum(d == device for d, task, when in s.get("delivered", set()))
 
 
 if __name__ == "__main__":

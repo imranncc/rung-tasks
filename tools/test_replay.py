@@ -90,3 +90,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_reminders(self):
         self.case("reminders")
+
+    def test_delivered(self):
+        self.case("delivered")
