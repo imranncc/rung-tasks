@@ -69,3 +69,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_retry(self):
         self.case("retry")
+
+    def test_cancel(self):
+        self.case("cancel")

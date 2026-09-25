@@ -1,0 +1,80 @@
+{
+  "events": [
+    [
+      "save",
+      "phone",
+      "lens",
+      1
+    ],
+    [
+      "wait",
+      "phone",
+      1
+    ],
+    [
+      "cancel",
+      "phone"
+    ],
+    [
+      "event",
+      "phone",
+      "send",
+      3,
+      "ok"
+    ],
+    [
+      "outbox",
+      "phone"
+    ]
+  ],
+  "expect": 1,
+  "controls": [
+    {
+      "events": [
+        [
+          "wait",
+          "phone",
+          1
+        ],
+        [
+          "cancel",
+          "phone"
+        ],
+        [
+          "poll",
+          "phone",
+          4
+        ]
+      ],
+      "expect": "no-wait"
+    },
+    {
+      "events": [
+        [
+          "wait",
+          "phone",
+          1
+        ],
+        [
+          "restart",
+          "phone"
+        ],
+        [
+          "wait",
+          "phone",
+          2
+        ]
+      ],
+      "expect": "waiting"
+    },
+    {
+      "events": [
+        [
+          "cancel",
+          "mac"
+        ]
+      ],
+      "expect": "idle"
+    }
+  ]
+}

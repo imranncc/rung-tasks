@@ -1,0 +1,18 @@
+Release a cancelled wait without dropping pending writes
+
+Decision file    ../checks/141-cancel.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+25 Python tests passed
+python3 -B tools/replay.py examples/traces/cancel.json
+1
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/cancel.json    799b3ceb799d0011b5aabcdbd2824360f6e00236a0df682794d655eb05b2c1ee
+tools/replay.py    593db0999b4d5cd14bbf7c7625c5410de3139835cd8ca6879310a9f0afc3cc6f
+tools/test_replay.py    e34ef5a187e991b5b1fede621ca3256de616d30d6c8dfbfe6c8fea9543ab7bd8
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.

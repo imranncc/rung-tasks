@@ -116,6 +116,7 @@ def restart(s, device):
         restored = json.loads(json.dumps(rows))
         s[name] = {(d, task): rev for d, task, rev in restored}
     s.get("watching", {}).pop(device, None)
+    s.get("waits", {}).pop(device, None)
     return "reopened"
 
 
@@ -290,6 +291,11 @@ def poll(s, device, now):
         return "waiting"
     del s["waits"][device]
     return result
+
+
+@operation("cancel", DEVICES)
+def cancel(s, device):
+    return "stopped-waiting" if s.get("waits", {}).pop(device, None) else "idle"
 
 
 if __name__ == "__main__":
