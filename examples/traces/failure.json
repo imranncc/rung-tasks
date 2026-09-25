@@ -1,0 +1,55 @@
+{
+  "events": [
+    [
+      "cause",
+      "phone",
+      "schema"
+    ],
+    [
+      "cause",
+      "mac",
+      "quota"
+    ],
+    [
+      "cause",
+      "phone",
+      "schema"
+    ],
+    [
+      "cause",
+      "phone",
+      "quota"
+    ],
+    [
+      "summary",
+      "phone"
+    ]
+  ],
+  "expect": "quota=1 schema=2",
+  "controls": [
+    {
+      "events": [
+        [
+          "cause",
+          "mac",
+          "schema"
+        ],
+        [
+          "summary",
+          "phone"
+        ]
+      ],
+      "expect": "none"
+    },
+    {
+      "events": [
+        [
+          "cause",
+          "phone",
+          "payload"
+        ]
+      ],
+      "expect": "invalid"
+    }
+  ]
+}

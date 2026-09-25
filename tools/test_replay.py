@@ -81,3 +81,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_queue(self):
         self.case("queue")
+
+    def test_failure(self):
+        self.case("failure")

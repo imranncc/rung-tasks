@@ -1,0 +1,18 @@
+Summarize a rejected batch without retaining record text
+
+Decision file    ../checks/145-failure.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+29 Python tests passed
+python3 -B tools/replay.py examples/traces/failure.json
+quota=1 schema=2
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/failure.json    409b7b8a7de49fc7ef3d68016a2709bac1bc3e3abed95dbb9e3fecad3e295538
+tools/replay.py    e078fb83ddaf834a86ed0b8d57e27ee80b9d7ed5678c80581cfd7f9b1f5126cc
+tools/test_replay.py    4a5cd5ae479f8af8e58498fbc57e1a8bf600482b214e7ce3571306238f21a51f
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.

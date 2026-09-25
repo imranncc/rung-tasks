@@ -348,6 +348,19 @@ def probe(s, device, status, count):
     return "draining" if count < prior else "growing"
 
 
+@operation("cause", DEVICES, ("schema", "quota", "network", "unknown"))
+def cause(s, device, reason):
+    ledger = s.setdefault("causes", {}).setdefault(device, {})
+    ledger[reason] = ledger.get(reason, 0) + 1
+    return "counted"
+
+
+@operation("summary", DEVICES)
+def summary(s, device):
+    ledger = s.get("causes", {}).get(device, {})
+    return " ".join(f"{key}={ledger[key]}" for key in sorted(ledger)) or "none"
+
+
 if __name__ == "__main__":
     try:
         fixture = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
