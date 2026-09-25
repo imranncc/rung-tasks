@@ -93,3 +93,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_delivered(self):
         self.case("delivered")
+
+    def test_restore(self):
+        self.case("restore")

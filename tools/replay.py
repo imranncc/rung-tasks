@@ -83,6 +83,8 @@ def receive(s, device, task, revision):
     s.setdefault("received", {})[key] = revision
     if s.get("payload", {}).get(task):
         silence(s, device, task)
+    else:
+        restore(s, device, task)
     return "received"
 
 
@@ -209,6 +211,7 @@ def undo(s, device, task, revision):
     if save(s, device, task, revision) != "local-only":
         return "stale"
     s.get("completion", {}).pop(key, None)
+    restore(s, device, task)
     return "reopened-locally"
 
 
@@ -414,6 +417,13 @@ def silence(s, device, task):
 @operation("visible", DEVICES)
 def visible(s, device):
     return sum(d == device for d, task, when in s.get("delivered", set()))
+
+
+def restore(s, device, task):
+    key = device, task
+    old = s.get("suppressed", {}).pop(key, None)
+    if old:
+        s.setdefault("alarms", {}).setdefault(key, old)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,18 @@
+Restore only future alerts after a cross-device undo
+
+Decision file    ../checks/149-restore.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+33 Python tests passed
+python3 -B tools/replay.py examples/traces/restore.json
+lens@150
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/restore.json    153ed16f624c9d2495cbbc33192471113ea5455527f9cc7fda6f32a0b41c8d16
+tools/replay.py    91a11de0a604e69bc6e8af84b85ef067c692148d2a23a1154eb8fa1a0f8b3b4c
+tools/test_replay.py    4165e45c1c8fb4080e6f061f2245b09b7847dbd1b4f161f2c4ad34315cff3ad5
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.
