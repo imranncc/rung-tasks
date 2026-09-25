@@ -154,3 +154,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Move a ladder to the next occurrence without stale notices](150-roll.md) · [Evidence](../evidence/150.txt)
 - [Compare successive widget expiry events with the list pause](151-expiry.md) · [Evidence](../evidence/151.txt)
 - [Ignore expiry callbacks from an older completion](152-ticket.md) · [Evidence](../evidence/152.txt)
+- [Consume a widget capture request once across activations](153-capture.md) · [Evidence](../evidence/153.txt)

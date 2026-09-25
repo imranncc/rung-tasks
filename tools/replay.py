@@ -461,6 +461,21 @@ def expire(s, task, ticket, now):
     return "expired"
 
 
+@operation("capture", DEVICES)
+def capture(s, device):
+    s.setdefault("capture", set()).add(device)
+    return "requested"
+
+
+@operation("activate", DEVICES)
+def activate(s, device):
+    requests = s.setdefault("capture", set())
+    if device not in requests:
+        return "no-sheet"
+    requests.remove(device)
+    return "add-sheet"
+
+
 if __name__ == "__main__":
     try:
         fixture = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))

@@ -1,0 +1,18 @@
+Consume a widget capture request once across activations
+
+Decision file    ../checks/153-capture.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+37 Python tests passed
+python3 -B tools/replay.py examples/traces/capture.json
+no-sheet
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/capture.json    99121aec1ad398dd9f532f98a94c43263cb57c4d8c492488a313a2371aaaebc1
+tools/replay.py    8076ba587e4e5d58d0a45b0990dca11f7a06e9ca0ba1757db8ad0a7ea436d372
+tools/test_replay.py    354ddf8f58041ed7110169c9c7713bcfd7b586fef2ba7f8ffcf3e0ac013aa796
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.

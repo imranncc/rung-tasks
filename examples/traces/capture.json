@@ -1,0 +1,74 @@
+{
+  "events": [
+    [
+      "capture",
+      "phone"
+    ],
+    [
+      "restart",
+      "phone"
+    ],
+    [
+      "activate",
+      "phone"
+    ],
+    [
+      "activate",
+      "phone"
+    ]
+  ],
+  "expect": "no-sheet",
+  "controls": [
+    {
+      "events": [
+        [
+          "capture",
+          "phone"
+        ],
+        [
+          "restart",
+          "phone"
+        ],
+        [
+          "activate",
+          "phone"
+        ]
+      ],
+      "expect": "add-sheet"
+    },
+    {
+      "events": [
+        [
+          "capture",
+          "phone"
+        ],
+        [
+          "activate",
+          "mac"
+        ]
+      ],
+      "expect": "no-sheet"
+    },
+    {
+      "events": [
+        [
+          "capture",
+          "phone"
+        ],
+        [
+          "activate",
+          "phone"
+        ],
+        [
+          "capture",
+          "phone"
+        ],
+        [
+          "activate",
+          "phone"
+        ]
+      ],
+      "expect": "add-sheet"
+    }
+  ]
+}

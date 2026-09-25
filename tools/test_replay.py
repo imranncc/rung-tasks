@@ -105,3 +105,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_ticket(self):
         self.case("ticket")
+
+    def test_capture(self):
+        self.case("capture")
