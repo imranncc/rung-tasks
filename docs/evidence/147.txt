@@ -1,0 +1,18 @@
+Project future alarm slots from a fictional reminder ladder
+
+Decision file    ../checks/147-reminders.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+31 Python tests passed
+python3 -B tools/replay.py examples/traces/reminders.json
+lens@660 lens@705
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/reminders.json    e599480b9b0d250e295a379cd9b930286f9800e74465754907daa4c2392c7460
+tools/replay.py    10ba197172cf796a42e701728850661c1cb8ee225cd763d65704057fb44e7a9a
+tools/test_replay.py    2fd1bfe82f58d07dec2020b48f704470f73396a3d878abcca4ea4e4a6a2a4c00
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.

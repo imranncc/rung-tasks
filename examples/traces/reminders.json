@@ -1,0 +1,102 @@
+{
+  "events": [
+    [
+      "rung",
+      "phone",
+      "lens",
+      720,
+      60
+    ],
+    [
+      "rung",
+      "phone",
+      "lens",
+      720,
+      60
+    ],
+    [
+      "rung",
+      "phone",
+      "lens",
+      720,
+      15
+    ],
+    [
+      "rung",
+      "phone",
+      "dome",
+      750,
+      30
+    ],
+    [
+      "window",
+      "phone",
+      600,
+      2
+    ]
+  ],
+  "expect": "lens@660 lens@705",
+  "controls": [
+    {
+      "events": [
+        [
+          "rung",
+          "mac",
+          "lens",
+          720,
+          60
+        ],
+        [
+          "window",
+          "mac",
+          660,
+          2
+        ]
+      ],
+      "expect": "empty"
+    },
+    {
+      "events": [
+        [
+          "rung",
+          "phone",
+          "chart",
+          120,
+          0
+        ],
+        [
+          "window",
+          "phone",
+          10,
+          0
+        ]
+      ],
+      "expect": "empty"
+    },
+    {
+      "events": [
+        [
+          "rung",
+          "phone",
+          "lens",
+          100,
+          0
+        ],
+        [
+          "rung",
+          "phone",
+          "dome",
+          100,
+          0
+        ],
+        [
+          "window",
+          "phone",
+          1,
+          1
+        ]
+      ],
+      "expect": "dome@100"
+    }
+  ]
+}

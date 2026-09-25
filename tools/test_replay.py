@@ -87,3 +87,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_timeout_seed(self):
         self.case("timeout_seed")
+
+    def test_reminders(self):
+        self.case("reminders")

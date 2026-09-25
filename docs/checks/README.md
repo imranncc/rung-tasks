@@ -148,3 +148,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Keep unavailable queue readings out of progress comparisons](144-queue.md) · [Evidence](../evidence/144.txt)
 - [Summarize a rejected batch without retaining record text](145-failure.md) · [Evidence](../evidence/145.txt)
 - [Replay the grace period before installing default lists](146-timeout_seed.md) · [Evidence](../evidence/146.txt)
+- [Project future alarm slots from a fictional reminder ladder](147-reminders.md) · [Evidence](../evidence/147.txt)

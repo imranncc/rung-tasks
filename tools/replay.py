@@ -371,6 +371,26 @@ def bootstrap(s, device, started, now):
     return "fallback" if now >= started + 8 else "waiting"
 
 
+@operation("rung", DEVICES, TASKS, int, int)
+def rung(s, device, task, due, offset):
+    if not due:
+        raise ValueError("due")
+    alarms = s.setdefault("alarms", {})
+    key = device, task
+    if key not in alarms or alarms[key][0] != due:
+        alarms[key] = due, set()
+    alarms[key][1].add(offset)
+    return "scheduled"
+
+
+@operation("window", DEVICES, int, int)
+def window(s, device, now, budget):
+    candidates = [(due - offset, task, offset)
+                  for (d, task), (due, offsets) in s.get("alarms", {}).items()
+                  if d == device for offset in offsets if due - offset > now]
+    return " ".join(f"{task}@{fire}" for fire, task, _ in sorted(candidates)[:min(budget, 60)]) or "empty"
+
+
 if __name__ == "__main__":
     try:
         fixture = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
