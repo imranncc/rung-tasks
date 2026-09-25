@@ -252,6 +252,17 @@ def health(s, device, direction):
     return lane.get("error") or ("ok" if "success" in lane else "unknown")
 
 
+@operation("resend", DEVICES)
+def resend(s, device):
+    if health(s, device, "receive") != "ok":
+        return "need-import"
+    if health(s, device, "send") not in ("ok", "unknown"):
+        return "send-error"
+    if any(inspect(s, t) == "diverged" for t in TASKS):
+        return "review-conflict"
+    return "review-only"
+
+
 if __name__ == "__main__":
     try:
         fixture = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))

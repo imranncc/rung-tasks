@@ -1,0 +1,18 @@
+Separate resend eligibility from evidence of freshness
+
+Decision file    ../checks/139-resend.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+23 Python tests passed
+python3 -B tools/replay.py examples/traces/resend.json
+review-conflict
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/resend.json    73d99b79767d564bdc39894dfcf94640f37dbc6887e013a3d56e7f9f0917aaca
+tools/replay.py    caf54434692d13a3ffbf137c999e94190728f035087f9a6687ef1914f3dc8f4a
+tools/test_replay.py    8d4dfcd7acdec0642c119a16a6b577112436aee5fbbf069b0da8c35ffbeb086f
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.

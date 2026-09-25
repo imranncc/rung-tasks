@@ -1,0 +1,85 @@
+{
+  "events": [
+    [
+      "event",
+      "phone",
+      "receive",
+      1,
+      "ok"
+    ],
+    [
+      "save",
+      "phone",
+      "lens",
+      1
+    ],
+    [
+      "save",
+      "mac",
+      "lens",
+      2
+    ],
+    [
+      "resend",
+      "phone"
+    ]
+  ],
+  "expect": "review-conflict",
+  "controls": [
+    {
+      "events": [
+        [
+          "event",
+          "phone",
+          "send",
+          1,
+          "ok"
+        ],
+        [
+          "resend",
+          "phone"
+        ]
+      ],
+      "expect": "need-import"
+    },
+    {
+      "events": [
+        [
+          "event",
+          "phone",
+          "receive",
+          1,
+          "ok"
+        ],
+        [
+          "event",
+          "phone",
+          "send",
+          3,
+          "quota"
+        ],
+        [
+          "resend",
+          "phone"
+        ]
+      ],
+      "expect": "send-error"
+    },
+    {
+      "events": [
+        [
+          "event",
+          "phone",
+          "receive",
+          1,
+          "ok"
+        ],
+        [
+          "resend",
+          "phone"
+        ]
+      ],
+      "expect": "review-only"
+    }
+  ]
+}

@@ -140,3 +140,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Hold writes while connectivity is unavailable](136-transport.md) · [Evidence](../evidence/136.txt)
 - [Fetch only the newest revision when a peer reconnects](137-catchup.md) · [Evidence](../evidence/137.txt)
 - [Reconstruct send and receive health independently](138-lane.md) · [Evidence](../evidence/138.txt)
+- [Separate resend eligibility from evidence of freshness](139-resend.md) · [Evidence](../evidence/139.txt)

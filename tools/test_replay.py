@@ -63,3 +63,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_lane(self):
         self.case("lane")
+
+    def test_resend(self):
+        self.case("resend")
