@@ -117,3 +117,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_retain(self):
         self.case("retain")
+
+    def test_isolation(self):
+        self.case("isolation")

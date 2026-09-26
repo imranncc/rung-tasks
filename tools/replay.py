@@ -319,7 +319,12 @@ def cancel(s, device):
 
 @operation("store", DEVICES, ("local", "shared", "fallback"), ENV)
 def store(s, device, mode, environment):
-    s.setdefault("stores", {})[device] = mode, environment
+    stores = s.setdefault("stores", {})
+    if stores.get(device) == (mode, environment):
+        return "configured"
+    if device in stores or s.get("local"):
+        raise ValueError("start a new trace")
+    stores[device] = mode, environment
     return "configured"
 
 
@@ -492,6 +497,9 @@ def share(s, offered, loaded):
     if not loaded:
         return "close-empty"
     return "review-missing" if loaded < offered else "fresh-draft"
+
+
+
 
 
 

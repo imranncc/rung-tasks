@@ -1,0 +1,77 @@
+{
+  "events": [
+    [
+      "store",
+      "phone",
+      "shared",
+      "development"
+    ],
+    [
+      "store",
+      "mac",
+      "shared",
+      "development"
+    ],
+    [
+      "save",
+      "phone",
+      "lens",
+      1
+    ],
+    [
+      "store",
+      "phone",
+      "shared",
+      "development"
+    ]
+  ],
+  "expect": "configured",
+  "controls": [
+    {
+      "events": [
+        [
+          "store",
+          "phone",
+          "shared",
+          "development"
+        ],
+        [
+          "store",
+          "mac",
+          "shared",
+          "development"
+        ],
+        [
+          "store",
+          "mac",
+          "shared",
+          "production"
+        ]
+      ],
+      "expect": "invalid"
+    },
+    {
+      "events": [
+        [
+          "save",
+          "phone",
+          "lens",
+          1
+        ],
+        [
+          "export",
+          "phone",
+          "lens",
+          1
+        ],
+        [
+          "store",
+          "phone",
+          "shared",
+          "development"
+        ]
+      ],
+      "expect": "invalid"
+    }
+  ]
+}

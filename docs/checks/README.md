@@ -158,3 +158,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Expose partial share loss before submitting a draft](154-batch.md) · [Evidence](../evidence/154.txt)
 - [Evaluate completion fields in the selected environment](155-sandbox.md) · [Evidence](../evidence/155.txt)
 - [Preserve a received completion through an ordinary edit](156-retain.md) · [Evidence](../evidence/156.txt)
+- [Require a fresh trace when switching cloud stores](157-isolation.md) · [Evidence](../evidence/157.txt)

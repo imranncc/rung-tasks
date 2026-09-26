@@ -1,0 +1,18 @@
+Require a fresh trace when switching cloud stores
+
+Decision file    ../checks/157-isolation.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+41 Python tests passed
+python3 -B tools/replay.py examples/traces/isolation.json
+configured
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/isolation.json    1a6ef17db777123226157e571e718070483db62531b36970f71101dd89376826
+tools/replay.py    7506fbb2487f6389eac0321be8cd6704ae6b13bd15ecd3bb16f5153c2d60cdad
+tools/test_replay.py    068ed94a77159ffdd2d2085b33e959c414b914668a1d59b648c7524a5dd1993b
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.
