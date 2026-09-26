@@ -476,6 +476,15 @@ def activate(s, device):
     return "add-sheet"
 
 
+@operation("share", int, int)
+def share(s, offered, loaded):
+    if loaded > offered:
+        raise ValueError("unexpected item")
+    if not loaded:
+        return "close-empty"
+    return "review-missing" if loaded < offered else "fresh-draft"
+
+
 if __name__ == "__main__":
     try:
         fixture = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))

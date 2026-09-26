@@ -1,0 +1,18 @@
+Expose partial share loss before submitting a draft
+
+Decision file    ../checks/154-batch.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+38 Python tests passed
+python3 -B tools/replay.py examples/traces/batch.json
+review-missing
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/batch.json    12d2d66e0be2a94fe308252aa444e6cd91f271a79dacb47afc9690a1304a708a
+tools/replay.py    9e258645a0407a68de6b8dd8e2ecd30fe4b281c9602d63d07f495aec39f63ded
+tools/test_replay.py    5d0185c2de4fab3bc9a25f25840009318b922135acb48240a356eca98ce8d921
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.

@@ -1,0 +1,42 @@
+{
+  "events": [
+    [
+      "share",
+      3,
+      2
+    ]
+  ],
+  "expect": "review-missing",
+  "controls": [
+    {
+      "events": [
+        [
+          "share",
+          1,
+          0
+        ]
+      ],
+      "expect": "close-empty"
+    },
+    {
+      "events": [
+        [
+          "share",
+          1,
+          1
+        ]
+      ],
+      "expect": "fresh-draft"
+    },
+    {
+      "events": [
+        [
+          "share",
+          2,
+          3
+        ]
+      ],
+      "expect": "invalid"
+    }
+  ]
+}
