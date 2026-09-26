@@ -111,3 +111,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_batch(self):
         self.case("batch")
+
+    def test_sandbox(self):
+        self.case("sandbox")

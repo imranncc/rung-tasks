@@ -1,0 +1,18 @@
+Evaluate completion fields in the selected environment
+
+Decision file    ../checks/155-sandbox.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+39 Python tests passed
+python3 -B tools/replay.py examples/traces/sandbox.json
+exported
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/sandbox.json    88d96e1b8c46aaad370b8b14d66a4331e7648144b313ae3e9708b4c53b6f7050
+tools/replay.py    d6e970bdba43f88a9330c00e26713458878c4145cdff848baae2dddf22f3b004
+tools/test_replay.py    7cf34d1106e920b496d4c38975dfbd6e92c762fbcd57aaa12350f4907495ff18
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.

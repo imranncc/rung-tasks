@@ -180,7 +180,7 @@ def publish(s, device, task, revision):
     if s.get("network", {}).get(device) == "down":
         return "offline"
     marker = s.get("completion", {}).get((device, task))
-    if marker and marker[0] == revision and schema(s, "production") != "ready":
+    if marker and marker[0] == revision and schema(s, s.get("stores", {}).get(device, (None, "production"))[1]) != "ready":
         return "partial-failure"
     result = guarded_export(s, device, task, revision)
     if result == "exported":
@@ -483,6 +483,9 @@ def share(s, offered, loaded):
     if not loaded:
         return "close-empty"
     return "review-missing" if loaded < offered else "fresh-draft"
+
+
+
 
 
 if __name__ == "__main__":
