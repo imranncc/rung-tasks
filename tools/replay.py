@@ -48,6 +48,15 @@ def save(s, device, task, revision):
     key = device, task
     if revision <= s.setdefault("local", {}).get(key, 0):
         return "stale"
+    previous = s["local"].get(key)
+    marker = s.get("completion", {}).get(key)
+    stamp = None
+    if marker and marker[0] == previous:
+        stamp = marker[1]
+    elif previous and s.get("received", {}).get(key) == previous:
+        stamp = s.get("payload", {}).get(task)
+    if stamp:
+        s.setdefault("completion", {})[key] = revision, stamp
     s["local"][key] = revision
     s.setdefault("pending", {})[key] = revision
     return "local-only"
@@ -483,6 +492,9 @@ def share(s, offered, loaded):
     if not loaded:
         return "close-empty"
     return "review-missing" if loaded < offered else "fresh-draft"
+
+
+
 
 
 

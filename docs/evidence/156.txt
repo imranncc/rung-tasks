@@ -1,0 +1,18 @@
+Preserve a received completion through an ordinary edit
+
+Decision file    ../checks/156-retain.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+40 Python tests passed
+python3 -B tools/replay.py examples/traces/retain.json
+verified
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/retain.json    19a88ea375f3e1c81d0104326ef92b072a59ad5fd4ddf4c6f263c653ced3b0ff
+tools/replay.py    3c80dd35dddd63130b671651274efcc6d11550b0b4c1d0c6a9446a935c52b4f2
+tools/test_replay.py    8fc5f88583db449f76defbd7309bd69e3456fc088e30d482a974b8e9fbce6698
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.

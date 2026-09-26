@@ -157,3 +157,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Consume a widget capture request once across activations](153-capture.md) · [Evidence](../evidence/153.txt)
 - [Expose partial share loss before submitting a draft](154-batch.md) · [Evidence](../evidence/154.txt)
 - [Evaluate completion fields in the selected environment](155-sandbox.md) · [Evidence](../evidence/155.txt)
+- [Preserve a received completion through an ordinary edit](156-retain.md) · [Evidence](../evidence/156.txt)
