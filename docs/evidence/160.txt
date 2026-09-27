@@ -1,0 +1,17 @@
+Require a single shared app group across all five profiles
+
+Decision file    ../checks/160-groups.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+44 Python tests passed
+python3 -B tools/target_check.py
+Example configuration matched
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+tools/target_check.py    c989cfd1c6930a8cf7ee66fde31d61a80371bbc57a8a6a608ac6e4633b9f0eec
+tools/test_targets.py    f34f38b00c6f219e101ad49527ac8b9ea3fc2a7c953d9b2f7d7edaf65e180a79
+
+Scope
+The test mutates the parsed dictionary in memory. Review generated bundles and signed entitlements separately.

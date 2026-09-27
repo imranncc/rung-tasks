@@ -1,0 +1,23 @@
+"""Check the unsigned example configuration before generating an Xcode project."""
+from pathlib import Path
+import plistlib
+
+
+def load():
+    config = Path(__file__).resolve().parents[1] / "Config"
+    return {p.name: plistlib.loads(p.read_bytes()) for p in config.iterdir()
+            if p.suffix in (".entitlements", ".plist", ".xcprivacy")}
+
+
+TARGETS = ("Rung", "Rung-macOS", "RungShare", "RungWidget", "RungWidget-macOS")
+
+
+def check(files):
+    for name in TARGETS:
+        row = files[name + ".entitlements"]
+        if row.get("com.apple.security.application-groups") != ["group.com.example.Rung"]:
+            raise ValueError("group mismatch")
+
+if __name__ == "__main__":
+    check(load())
+    print("Example configuration matched")

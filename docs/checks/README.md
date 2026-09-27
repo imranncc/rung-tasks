@@ -161,3 +161,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Require a fresh trace when switching cloud stores](157-isolation.md) · [Evidence](../evidence/157.txt)
 - [Reject a stale witness while the sender has a newer edit](158-receipt.md) · [Evidence](../evidence/158.txt)
 - [Keep a disconnected retry from recommending a resend](159-offline_retry.md) · [Evidence](../evidence/159.txt)
+- [Require a single shared app group across all five profiles](160-groups.md) · [Evidence](../evidence/160.txt)
