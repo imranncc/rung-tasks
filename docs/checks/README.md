@@ -159,3 +159,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Evaluate completion fields in the selected environment](155-sandbox.md) · [Evidence](../evidence/155.txt)
 - [Preserve a received completion through an ordinary edit](156-retain.md) · [Evidence](../evidence/156.txt)
 - [Require a fresh trace when switching cloud stores](157-isolation.md) · [Evidence](../evidence/157.txt)
+- [Reject a stale witness while the sender has a newer edit](158-receipt.md) · [Evidence](../evidence/158.txt)

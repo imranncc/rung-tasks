@@ -120,3 +120,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_isolation(self):
         self.case("isolation")
+
+    def test_receipt(self):
+        self.case("receipt")

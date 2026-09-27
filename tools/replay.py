@@ -205,6 +205,8 @@ def witness(s, device, task, revision, flag, stamp):
         return "no-peer"
     if s.get("received", {}).get(key) != revision or s["local"].get(key) != revision:
         return "unread"
+    if inspect(s, task) != "matched":
+        return "superseded"
     payload = s.get("payload", {})
     if task not in payload:
         return "no-payload"
@@ -497,6 +499,9 @@ def share(s, offered, loaded):
     if not loaded:
         return "close-empty"
     return "review-missing" if loaded < offered else "fresh-draft"
+
+
+
 
 
 

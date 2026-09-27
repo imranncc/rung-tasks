@@ -1,0 +1,18 @@
+Reject a stale witness while the sender has a newer edit
+
+Decision file    ../checks/158-receipt.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+42 Python tests passed
+python3 -B tools/replay.py examples/traces/receipt.json
+superseded
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/receipt.json    22c74ea5f3abf762d6c6be81b6f968b959cbe7012bfe30aab871e8223aa7f943
+tools/replay.py    ff4954af9070581c8e810b5f0353a9b23b13ab99fd54220be5d458658e94f628
+tools/test_replay.py    9e753e533f66131824fa941a0c13330b56049be52f2cbd097e2272a5e813423c
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.
