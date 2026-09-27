@@ -11,3 +11,8 @@ class TargetTests(unittest.TestCase):
         self.files["RungWidget-macOS.entitlements"]["com.apple.security.application-groups"].append("extra")
         with self.assertRaises(ValueError):
             check(self.files)
+
+    def test_container(self):
+        self.files["RungShare.entitlements"].pop("com.apple.developer.icloud-services")
+        with self.assertRaises(ValueError):
+            check(self.files)

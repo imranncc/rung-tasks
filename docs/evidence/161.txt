@@ -1,0 +1,17 @@
+Check cloud container access on each extension
+
+Decision file    ../checks/161-container.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+45 Python tests passed
+python3 -B tools/target_check.py
+Example configuration matched
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+tools/target_check.py    594edbd46729e1347e762866c4c16f8eb78bb79f0617db2fdfbba839e944b652
+tools/test_targets.py    252dca78c1bd10a099611e750d64481171adbb0c2dd9148b83c29262483059f7
+
+Scope
+The test mutates the parsed dictionary in memory. Review generated bundles and signed entitlements separately.

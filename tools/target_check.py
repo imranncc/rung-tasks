@@ -17,6 +17,9 @@ def check(files):
         row = files[name + ".entitlements"]
         if row.get("com.apple.security.application-groups") != ["group.com.example.Rung"]:
             raise ValueError("group mismatch")
+        if (row.get("com.apple.developer.icloud-container-identifiers") != ["iCloud.com.example.Rung"]
+                or row.get("com.apple.developer.icloud-services") != ["CloudKit"]):
+            raise ValueError("cloud access")
 
 if __name__ == "__main__":
     check(load())
