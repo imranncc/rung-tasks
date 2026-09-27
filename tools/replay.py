@@ -276,6 +276,10 @@ def health(s, device, direction):
 
 @operation("resend", DEVICES)
 def resend(s, device):
+    if s.get("network", {}).get(device) == "down":
+        return "offline"
+    if s.get("stores") and scope(s) != "comparable":
+        return "verify-stores"
     if health(s, device, "receive") != "ok":
         return "need-import"
     if health(s, device, "send") not in ("ok", "unknown"):
@@ -499,6 +503,9 @@ def share(s, offered, loaded):
     if not loaded:
         return "close-empty"
     return "review-missing" if loaded < offered else "fresh-draft"
+
+
+
 
 
 

@@ -123,3 +123,6 @@ class TraceChecks(unittest.TestCase):
 
     def test_receipt(self):
         self.case("receipt")
+
+    def test_offline_retry(self):
+        self.case("offline_retry")

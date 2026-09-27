@@ -1,0 +1,18 @@
+Keep a disconnected retry from recommending a resend
+
+Decision file    ../checks/159-offline_retry.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+43 Python tests passed
+python3 -B tools/replay.py examples/traces/offline_retry.json
+offline
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+examples/traces/offline_retry.json    a531906d4d25f23ccaf647a78c361eb5dd8a03d32981d3f8857f0d841da8b777
+tools/replay.py    2191fd008759d9213a74b6665d6fc2e095bb5a1d5168f990faa2fc95443cd1ed
+tools/test_replay.py    dc16d46ac33d16870c283dbbe4fcb671b23b13ca2f9cd4a4879c8830c6fade51
+
+Scope
+Collect a separate signed-device observation before applying this rule to real delivery.

@@ -1,0 +1,71 @@
+{
+  "events": [
+    [
+      "event",
+      "phone",
+      "receive",
+      1,
+      "ok"
+    ],
+    [
+      "network",
+      "phone",
+      "down"
+    ],
+    [
+      "resend",
+      "phone"
+    ]
+  ],
+  "expect": "offline",
+  "controls": [
+    {
+      "events": [
+        [
+          "event",
+          "phone",
+          "receive",
+          1,
+          "ok"
+        ],
+        [
+          "store",
+          "phone",
+          "local",
+          "production"
+        ],
+        [
+          "resend",
+          "phone"
+        ]
+      ],
+      "expect": "verify-stores"
+    },
+    {
+      "events": [
+        [
+          "event",
+          "phone",
+          "receive",
+          1,
+          "ok"
+        ],
+        [
+          "network",
+          "phone",
+          "down"
+        ],
+        [
+          "network",
+          "phone",
+          "up"
+        ],
+        [
+          "resend",
+          "phone"
+        ]
+      ],
+      "expect": "review-only"
+    }
+  ]
+}
