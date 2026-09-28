@@ -15,20 +15,24 @@ enum SharedItems {
 
     /// - Returns: the files he shared, plus any text that came with them, which
     ///   becomes the opening message.
-    static func read(_ items: [NSExtensionItem]) async -> (files: [AssistAttachment], note: String) {
+    static func read(_ items: [NSExtensionItem]) async -> (files: [AssistAttachment], note: String, batch: ShareInput.Batch) {
         var files: [AssistAttachment] = []
         var notes: [String] = []
+        var offered = 0
 
         for item in items {
             for provider in item.attachments ?? [] {
+                offered += 1
                 if let file = await attachment(from: provider) {
                     files.append(file)
-                } else if let text = await text(from: provider) {
+                } else if let text = await text(from: provider),
+                          !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                     notes.append(text)
                 }
             }
         }
-        return (files, notes.joined(separator: "\n"))
+        return (files, notes.joined(separator: "\n"),
+                ShareInput.batch(offered: offered, readable: files.count + notes.count))
     }
 
     private static func attachment(from provider: NSItemProvider) async -> AssistAttachment? {

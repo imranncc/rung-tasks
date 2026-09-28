@@ -7,6 +7,7 @@ import SwiftData
 struct ShareRoot: View {
     let files: [AssistAttachment]
     let note: String
+    let batch: ShareInput.Batch
     let done: () -> Void
 
     @State private var container: ModelContainer?
@@ -34,7 +35,11 @@ struct ShareRoot: View {
         }
         .task {
             // Empty input would otherwise restore the most recent conversation.
-            guard ShareInput.canStart(hasAttachments: !files.isEmpty, note: note) else {
+            if batch == .incomplete {
+                failure = "Some items could not be read. Close and share each item separately."
+                return
+            }
+            guard batch == .ready, ShareInput.canStart(hasAttachments: !files.isEmpty, note: note) else {
                 failure = "No readable content. Try sharing text, an image or a PDF."
                 return
             }

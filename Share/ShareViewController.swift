@@ -16,15 +16,15 @@ final class ShareViewController: UIViewController {
         // allow - and there is nothing slow here to get off the main thread for.
         Task {
             let items = (self.extensionContext?.inputItems as? [NSExtensionItem]) ?? []
-            let (files, note) = await SharedItems.read(items)
-            self.show(files, note: note)
+            let (files, note, batch) = await SharedItems.read(items)
+            self.show(files, note: note, batch: batch)
         }
     }
 
     @MainActor
-    private func show(_ files: [AssistAttachment], note: String) {
+    private func show(_ files: [AssistAttachment], note: String, batch: ShareInput.Batch) {
         let host = UIHostingController(
-            rootView: ShareRoot(files: files, note: note) { [weak self] in
+            rootView: ShareRoot(files: files, note: note, batch: batch) { [weak self] in
                 self?.extensionContext?.completeRequest(returningItems: nil)
             })
         addChild(host)

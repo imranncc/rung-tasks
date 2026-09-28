@@ -1,0 +1,23 @@
+Stop an incomplete share before opening a conversation
+
+Decision file    ../checks/178-stop-an-incomplete-share-before-opening-a-conversation.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 251 tests in 10 suites passed
+Passed    partialCapture()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    c7859235b8bf524f39b82e6b6ff2772e872fad70040c78b0abf4fc88fb27c6a5
+
+Files under review
+Share/ShareRoot.swift    0160a061f7ddaeed7ef6e538900de2327c5cabd78a81a101c7b8ef4e7313fb80
+Share/ShareViewController.swift    ec3b3796b5bab79749a4b930199bf06b18e091da7cc81fa08b8078d9ea9c147b
+Share/SharedItems.swift    b0c3a76b210c5dfc059dbfdcb5fbccfbb3e253e6d24d76ba7e8500ef280af0e0
+Shared/AI/ShareInput.swift    f043318b3e353eac440c1d28c5abe0564fe1bdd91689c95356341c68ab8f6eb8
+Tests/partialCapture.swift    f975562c7ce5d491e36d912614f9427e892cb6f86241b1e01a8353d05fde5c06
+runbooks/surfaces.md    c44d3d3fe59531d570b6b11878d8f24e8bb97cb9d438ccfaf0c6ffdaa862c987
+
+Scope
+Use an iOS host with a failing item provider to check actual callbacks. No partial submission or bypass is offered.
