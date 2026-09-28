@@ -46,3 +46,8 @@ class TargetTests(unittest.TestCase):
         self.files["RungShare-Info.plist"]["CFBundleVersion"] = "999"
         with self.assertRaises(ValueError):
             check(self.files)
+
+    def test_defaults(self):
+        self.files["PrivacyInfo.xcprivacy"]["NSPrivacyAccessedAPITypes"][0]["NSPrivacyAccessedAPITypeReasons"].remove("1C8F.1")
+        with self.assertRaises(ValueError):
+            check(self.files)

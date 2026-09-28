@@ -1,0 +1,17 @@
+Check both defaults scopes in the privacy manifest
+
+Decision file    ../checks/168-defaults.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+52 Python tests passed
+python3 -B tools/target_check.py
+Example configuration matched
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+tools/target_check.py    fe44dbd090e205601aa6cee429e1992955a15f6f4618fd0148da6e57eedef864
+tools/test_targets.py    e5125314b70acc63ee5efddfd0e127bc8d62b88b3b6c3eced4113a71b203573b
+
+Scope
+The test mutates the parsed dictionary in memory. Review generated bundles and signed entitlements separately.

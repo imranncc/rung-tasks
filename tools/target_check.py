@@ -44,6 +44,11 @@ def check(files):
         value = files["RungShare-Info.plist"].get(field)
         if not value or value != files["RungWidget-Info.plist"].get(field):
             raise ValueError("extension version")
+    declarations = files["PrivacyInfo.xcprivacy"]["NSPrivacyAccessedAPITypes"]
+    reasons = [r["NSPrivacyAccessedAPITypeReasons"] for r in declarations
+               if r["NSPrivacyAccessedAPIType"] == "NSPrivacyAccessedAPICategoryUserDefaults"]
+    if len(reasons) != 1 or set(reasons[0]) != {"CA92.1", "1C8F.1"}:
+        raise ValueError("defaults declaration")
 
 if __name__ == "__main__":
     check(load())
