@@ -21,3 +21,7 @@ Share fictional text, then a blank PNG and a one-page fictional PDF separately. 
 The extension advertises text, one web URL, four files and eight images. These are activation rules. The reader tries PDF, image and file URL before plain text and web URL. The image path scales after decoding and the file URL path reads the file into memory. Neither guarantees a memory ceiling. Stop on memory warnings. The checked-in plist and entitlement test cannot prove the signing profile, real provider behavior or extension survival.
 
 In a disposable group with one fictional prior conversation, share only whitespace or an unsupported attachment that yields no text. Expect a close action and a message that no readable content arrived. The prior conversation must stay hidden. Repeat with a readable image and no text. The image should open a fresh draft. If a mixed batch drops just one file, compare the attachment count before submission. The empty-input guard cannot detect partial loss.
+
+## Spoken actions
+
+In both sizes turn on VoiceOver for the disposable test. Move from the plus button to an open row with a long title. Listen for Add task and Complete followed by the full title. Complete a one-time task with Show Completed enabled and listen for Reopen during the grace period. Repeat with a daily row. It should advance and remain open. A missing announcement or an inaccessible undo needs a separate device report.

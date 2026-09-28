@@ -178,3 +178,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Check reminder identities before filtering out closed tasks](174-check-reminder-identities-before-filtering-out-closed-tasks.md) · [Evidence](../evidence/174.txt)
 - [Expire the previous occurrence against its own reminder offset](175-expire-the-previous-occurrence-against-its-own-reminder-offset.md) · [Evidence](../evidence/175.txt)
 - [Match widget row eligibility to the full tap lookup](176-match-widget-row-eligibility-to-the-full-tap-lookup.md) · [Evidence](../evidence/176.txt)
+- [Name widget controls by their action and full task title](177-name-widget-controls-by-their-action-and-full-task-title.md) · [Evidence](../evidence/177.txt)

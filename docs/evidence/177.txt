@@ -1,0 +1,20 @@
+Name widget controls by their action and full task title
+
+Decision file    ../checks/177-name-widget-controls-by-their-action-and-full-task-title.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 250 tests in 10 suites passed
+Passed    spokenWidget()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    cc02ac4526af382ba7dca3413605c8a1beea78ae3170d78156cac264dc4192d8
+
+Files under review
+Shared/Widget/WidgetSurface.swift    896aa11fea75eea0a2ff82000716f9afaea60583a4b07edb167d13586546c997
+Tests/spokenWidget.swift    f4fd0bce5f0abf2ce10220cadddb6d427283b226c20aeadbb97ab1e91f8c8607
+runbooks/surfaces.md    f80b9d764363fb8dce01382ad4dfcd6ee334a695bed7fd3da2bb000c151f801b
+
+Scope
+Verify VoiceOver order, truncation and speech with both widget sizes on hardware.

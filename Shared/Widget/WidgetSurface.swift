@@ -44,6 +44,11 @@ public struct ToggleTaskIntent: AppIntent {
 /// repeating one forward rather than closing it - impossible to test without
 /// writing to the real store. The decision lives here and takes its context.
 public enum WidgetAction {
+    static func spokenAction(title: String, done: Bool) -> String {
+        let name = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        return (done ? "Reopen " : "Complete ") + (name.isEmpty ? "task" : name)
+    }
+
     @discardableResult
     public static func toggle(uid: String, in context: ModelContext) -> Bool {
         guard !uid.isEmpty else { return false }
@@ -253,6 +258,7 @@ public struct RungWidgetView: View {
                     .foregroundStyle(Color.accentColor)
             }
             .buttonStyle(.plain)
+            .accessibilityLabel("Add task")
         }
     }
 }
@@ -327,6 +333,7 @@ public struct WidgetTaskRow: View {
                         }
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel(Text(WidgetAction.spokenAction(title: item.title, done: item.done)))
             }
 
             if small {
