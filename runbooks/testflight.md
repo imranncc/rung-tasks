@@ -24,3 +24,7 @@ The example stops at processed. It makes no connection to Apple. The checker acc
 | Acceptance | Observed phone and Mac results for the same task | A local save is the only evidence |
 
 Store no credential, account ID, signing file, console export or private tester details here. This project uses example identifiers, excludes icons and is unsuitable for direct distribution. A Git tag and a TestFlight build have separate identifiers. If a beta fails, pause rollout and verify the prior build against a disposable copy of the store before any downgrade.
+
+## Check an upgrade
+
+Run `python3 -B tools/upgrade_check.py examples/upgrade.json`. Use the [fictional upgrade](../examples/upgrade.json) only. The candidate must advance within the same numeric build series. The app, share extension and widget observations must all match the intended install. Change only the observed widget to 41. Expect `stop-build-mismatch` and a nonzero exit. If a target cannot be inspected, stop and record the gap privately. Do not infer installation from assignment.

@@ -73,3 +73,5 @@ Expect `verified` for the fictional undo. Follow the [trace guide](runbooks/repl
 For a Swift comparison run `swift test --jobs 4 --no-parallel --filter quietDevicePair`. The test moves values explicitly between two local stores. Neither exercise contacts iCloud.
 
 [Browse individual decisions and recorded checks](docs/checks/README.md)
+
+Try the [fictional upgrade](runbooks/testflight.md#check-an-upgrade) after the single-build example.

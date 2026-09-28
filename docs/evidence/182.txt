@@ -1,0 +1,22 @@
+Compare observed extension builds after a fictional upgrade
+
+Decision file    ../checks/182-compare-observed-extension-builds-after-a-fictional-upgrade.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+59 Python tests passed
+python3 -B tools/upgrade_check.py examples/upgrade.json
+targets-match
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    identical native files
+Native inputs SHA-256    7ee914920e157f20f8992430b3ca37ca633e8945c2d9e8beeaab2be8ac4163c4
+
+Files under review
+examples/upgrade.json    eb2f2d20dd7637bfe457c9d1b2a27c31f1af5a286e55eebd3c569de719f22d39
+runbooks/testflight.md    8c1b61c61487ae5aa0d666ebabcc687c91f65c662bcc819ad75bc3d434a12c72
+tools/test_upgrade.py    88a873e4f487bafc2afe9fc781573063f61ffcccd2cb0b38dbb36948b32b4220
+tools/upgrade_check.py    3e206a36e04eedbff54928834236edbb1a097d2343b1e0ba55ab93722dc8d236
+
+Scope
+This checks a fictional same-series record. No contact with Apple or a tester occurs.

@@ -1,0 +1,28 @@
+{
+  "before": {
+    "app": "41",
+    "widget": "41",
+    "share": "41",
+    "validated": true,
+    "uploaded": true,
+    "processed": true,
+    "assigned": true,
+    "installed": true
+  },
+  "candidate": {
+    "app": "42",
+    "widget": "42",
+    "share": "42",
+    "validated": true,
+    "uploaded": true,
+    "processed": true,
+    "assigned": true,
+    "installed": true
+  },
+  "observed": {
+    "app": "42",
+    "widget": "42",
+    "share": "42"
+  },
+  "after": null
+}
