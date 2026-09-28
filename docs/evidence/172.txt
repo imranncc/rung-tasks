@@ -1,0 +1,19 @@
+Stop bulk resend before rewriting an ambiguous task set
+
+Decision file    ../checks/172-stop-bulk-resend-before-rewriting-an-ambiguous-task-set.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 245 tests in 10 suites passed
+Passed    resendCollision()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    a23e7431f9cea3fad5e9558e2927092c36430dedf8bf12212521b954b60cbf45
+
+Files under review
+Shared/Store/CloudSync.swift    91c062675c3e4fe096b45a8bc9f656d92dee2dad6792ab8e5db81fc44b39d046
+Tests/resendCollision.swift    a1511c718fd8d92554d7ff324da69dcd53962c71412bcdee7c98e49767a0f544
+
+Scope
+Review the authoritative device and import state separately. This check cannot prove ownership.

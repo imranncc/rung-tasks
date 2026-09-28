@@ -187,6 +187,18 @@ public final class CloudSync: ObservableObject {
         return note ?? ""
     }
 
+    static func resendBlock(_ tasks: [TaskItem]) -> String? {
+        guard !tasks.isEmpty else { return "No local tasks to resend." }
+        var seen = Set<String>()
+        for task in tasks {
+            let uid = task.uid.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !uid.isEmpty, uid == task.uid, !uid.contains("~"), seen.insert(uid).inserted else {
+                return "Resolve missing or conflicting task identifiers before resending."
+            }
+        }
+        return nil
+    }
+
     /// Puts every task back into the persistent history the exporter watches.
     ///
     /// The heavy option, and the one with a cost: re-stamping makes this
@@ -208,6 +220,10 @@ public final class CloudSync: ObservableObject {
         let tasks: [TaskItem]
         do { tasks = try context.fetch(FetchDescriptor<TaskItem>()) }
         catch { note = "Cannot read the local tasks."; return note ?? "" }
+        if let reason = Self.resendBlock(tasks) {
+            note = reason
+            return reason
+        }
         let stamp = Date.now
         for task in tasks { task.modifiedAt = stamp }
         do {

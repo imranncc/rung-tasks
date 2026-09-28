@@ -173,3 +173,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Explain partial imports and uncertain save receipts](169-contract.md) · [Evidence](../evidence/169.txt)
 - [Run every replay control and distinguish counts from flags](170-catalog.md) · [Evidence](../evidence/170.txt)
 - [Walk through a failed receipt and an explicit undo](171-walkthrough.md) · [Evidence](../evidence/171.txt)
+- [Stop bulk resend before rewriting an ambiguous task set](172-stop-bulk-resend-before-rewriting-an-ambiguous-task-set.md) · [Evidence](../evidence/172.txt)
