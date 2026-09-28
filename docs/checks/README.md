@@ -180,3 +180,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Match widget row eligibility to the full tap lookup](176-match-widget-row-eligibility-to-the-full-tap-lookup.md) · [Evidence](../evidence/176.txt)
 - [Name widget controls by their action and full task title](177-name-widget-controls-by-their-action-and-full-task-title.md) · [Evidence](../evidence/177.txt)
 - [Stop an incomplete share before opening a conversation](178-stop-an-incomplete-share-before-opening-a-conversation.md) · [Evidence](../evidence/178.txt)
+- [Keep file URLs out of shared web link drafts](179-keep-file-urls-out-of-shared-web-link-drafts.md) · [Evidence](../evidence/179.txt)

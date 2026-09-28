@@ -1,0 +1,20 @@
+Keep file URLs out of shared web link drafts
+
+Decision file    ../checks/179-keep-file-urls-out-of-shared-web-link-drafts.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 252 tests in 10 suites passed
+Passed    shareURLBoundary()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    79c207b61392d0863aeb35abd23d945c2a04b3e7f3a8646350314ecb053e5c93
+
+Files under review
+Share/SharedItems.swift    25bcafe9bd4b8631d0815c9c74af6745b2380d7a744dd2c5cea9a7801b74ef22
+Shared/AI/ShareInput.swift    649a89500586202a25c67b9a2444e3ebe8a22f2db74ba443498f60f593659ce4
+Tests/shareURLBoundary.swift    683dc801ab814f1c7056527467f9a406fbe0e5a87340663fa450e298b1618760
+
+Scope
+Plain text is intentionally free form. Review typed text and links before sending to a provider.

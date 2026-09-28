@@ -61,7 +61,7 @@ enum SharedItems {
                 switch value {
                 case let url as URL:
                     let name = url.deletingPathExtension().lastPathComponent
-                    if let data = try? Data(contentsOf: url) {
+                    if url.isFileURL, let data = try? Data(contentsOf: url) {
                         continuation.resume(returning: (data, name.isEmpty ? fallback : name))
                     } else {
                         continuation.resume(returning: nil)
@@ -86,7 +86,7 @@ enum SharedItems {
             provider.loadItem(forTypeIdentifier: type.identifier) { value, _ in
                 switch value {
                 case let string as String: continuation.resume(returning: string)
-                case let url as URL: continuation.resume(returning: url.absoluteString)
+                case let url as URL: continuation.resume(returning: ShareInput.webLink(url))
                 default: continuation.resume(returning: nil)
                 }
             }
