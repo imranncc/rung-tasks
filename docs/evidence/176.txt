@@ -1,0 +1,19 @@
+Match widget row eligibility to the full tap lookup
+
+Decision file    ../checks/176-match-widget-row-eligibility-to-the-full-tap-lookup.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 249 tests in 10 suites passed
+Passed    hiddenWidgetTwin()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    a13b7495ed7af782216cfb3023431c496ddca4227a749379e27ab0a7cd658eee
+
+Files under review
+Shared/Widget/WidgetData.swift    25275aeea3cdd21fc09733dd048377212dec78cfd6a73c4961c54938fbc4eab1
+Tests/hiddenWidgetTwin.swift    15d9ba61ebb8bdf997b28f96ee2c0a3be2e3283f19ccb2aacadd91deb6d14ad1
+
+Scope
+Measure memory on extension hardware and verify actual refresh timing.

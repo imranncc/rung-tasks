@@ -15,16 +15,13 @@ public enum WidgetData {
             return Entry(date: now, items: [], total: 0, options: options)
         }
         let context = ModelContext(container)
-        // Every dated task, completed or not, then filtered here: a #Predicate
-        // cannot express "outstanding, or finished in the last hour" against an
-        // optional date, and the widget's store is small enough that it need
-        // not try.
-        let descriptor = FetchDescriptor<TaskItem>(
-            predicate: #Predicate { $0.dueDate != nil },
-            sortBy: [SortDescriptor(\.dueDate, order: .forward)])
-        let dated = (try? context.fetch(descriptor)) ?? []
+        return snapshot(in: context, limit: limit, options: options, now: now)
+    }
 
-        return project(dated, limit: limit, options: options, now: now)
+    static func snapshot(in context: ModelContext, limit: Int, options: WidgetOptions, now: Date) -> Entry {
+        // Toggle checks every owner, including an undated duplicate.
+        let tasks = (try? context.fetch(FetchDescriptor<TaskItem>())) ?? []
+        return project(tasks, limit: limit, options: options, now: now)
     }
 
     static func project(_ tasks: [TaskItem], limit: Int, options: WidgetOptions, now: Date) -> Entry {

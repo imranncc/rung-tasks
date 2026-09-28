@@ -177,3 +177,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Restore original edit dates when a resend cannot save](173-restore-original-edit-dates-when-a-resend-cannot-save.md) · [Evidence](../evidence/173.txt)
 - [Check reminder identities before filtering out closed tasks](174-check-reminder-identities-before-filtering-out-closed-tasks.md) · [Evidence](../evidence/174.txt)
 - [Expire the previous occurrence against its own reminder offset](175-expire-the-previous-occurrence-against-its-own-reminder-offset.md) · [Evidence](../evidence/175.txt)
+- [Match widget row eligibility to the full tap lookup](176-match-widget-row-eligibility-to-the-full-tap-lookup.md) · [Evidence](../evidence/176.txt)
