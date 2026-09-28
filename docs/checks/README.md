@@ -168,3 +168,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Limit time-sensitive privileges to notification owners](164-urgency.md) · [Evidence](../evidence/164.txt)
 - [Check extension routing before opening the share sheet](165-route.md) · [Evidence](../evidence/165.txt)
 - [Bound share offers before loading attachments](166-offers.md) · [Evidence](../evidence/166.txt)
+- [Detect stale extension versions before generating a build](167-versions.md) · [Evidence](../evidence/167.txt)

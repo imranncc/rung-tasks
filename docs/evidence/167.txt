@@ -1,0 +1,17 @@
+Detect stale extension versions before generating a build
+
+Decision file    ../checks/167-versions.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+51 Python tests passed
+python3 -B tools/target_check.py
+Example configuration matched
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+tools/target_check.py    349060823efe63ccfe25e7267f69327113016c5914df9e0bd2983927519c2a04
+tools/test_targets.py    27d879f51395bdbc280e8d13baf71a0acc268df352f01a404602a9f5a175daf7
+
+Scope
+The test mutates the parsed dictionary in memory. Review generated bundles and signed entitlements separately.

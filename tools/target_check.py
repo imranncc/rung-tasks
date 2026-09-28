@@ -40,6 +40,10 @@ def check(files):
     keys = {"NSExtensionActivationSupports" + k: v for k, v in expected.items()}
     if rule != keys or any(type(rule[k]) is not type(v) for k, v in keys.items()):
         raise ValueError("activation rule")
+    for field in ("CFBundleVersion", "CFBundleShortVersionString"):
+        value = files["RungShare-Info.plist"].get(field)
+        if not value or value != files["RungWidget-Info.plist"].get(field):
+            raise ValueError("extension version")
 
 if __name__ == "__main__":
     check(load())
