@@ -1,0 +1,17 @@
+Run every replay control and distinguish counts from flags
+
+Decision file    ../checks/170-catalog.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+55 Python tests passed
+python3 -B tools/review.py
+37 traces and 102 controls passed
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+tools/review.py    8936d8893ccea803531b10dabfeaf0d2f65ac46f7e4ee50866438f0bdf731233
+tools/test_review.py    0974993b5dc970c7f566850b6db1c14406c706652a381f1f920315da8cd7dead
+
+Scope
+Inputs must be local fictional fixtures. This does not parse production logs.

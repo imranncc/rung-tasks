@@ -171,3 +171,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Detect stale extension versions before generating a build](167-versions.md) · [Evidence](../evidence/167.txt)
 - [Check both defaults scopes in the privacy manifest](168-defaults.md) · [Evidence](../evidence/168.txt)
 - [Explain partial imports and uncertain save receipts](169-contract.md) · [Evidence](../evidence/169.txt)
+- [Run every replay control and distinguish counts from flags](170-catalog.md) · [Evidence](../evidence/170.txt)
