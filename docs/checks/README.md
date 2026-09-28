@@ -170,3 +170,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Bound share offers before loading attachments](166-offers.md) · [Evidence](../evidence/166.txt)
 - [Detect stale extension versions before generating a build](167-versions.md) · [Evidence](../evidence/167.txt)
 - [Check both defaults scopes in the privacy manifest](168-defaults.md) · [Evidence](../evidence/168.txt)
+- [Explain partial imports and uncertain save receipts](169-contract.md) · [Evidence](../evidence/169.txt)

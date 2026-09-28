@@ -1,0 +1,14 @@
+Explain partial imports and uncertain save receipts
+
+Decision file    ../checks/169-contract.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+52 Python tests passed
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+docs/import.md    5f5659a55ba41a3343a25a19c157659d0035a42bbda0a08f12fa095039e685f3
+
+Scope
+Run the Swift checks unknownRowZone, ambiguousImport and importSaveReceipt. A failed disk write still needs fault injection.
