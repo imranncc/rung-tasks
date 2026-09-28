@@ -182,3 +182,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Stop an incomplete share before opening a conversation](178-stop-an-incomplete-share-before-opening-a-conversation.md) · [Evidence](../evidence/178.txt)
 - [Keep file URLs out of shared web link drafts](179-keep-file-urls-out-of-shared-web-link-drafts.md) · [Evidence](../evidence/179.txt)
 - [Replace raw storage errors with safe share recovery steps](180-replace-raw-storage-errors-with-safe-share-recovery-steps.md) · [Evidence](../evidence/180.txt)
+- [Verify recurrence and alert identity after a cold store reopen](181-verify-recurrence-and-alert-identity-after-a-cold-store-reopen.md) · [Evidence](../evidence/181.txt)

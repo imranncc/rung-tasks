@@ -1,0 +1,18 @@
+Verify recurrence and alert identity after a cold store reopen
+
+Decision file    ../checks/181-verify-recurrence-and-alert-identity-after-a-cold-store-reopen.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 254 tests in 10 suites passed
+Passed    reopenOccurrence()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    identical native files
+Native inputs SHA-256    7ee914920e157f20f8992430b3ca37ca633e8945c2d9e8beeaab2be8ac4163c4
+
+Files under review
+Tests/reopenOccurrence.swift    daacda2b52ffffd42f493220888fdde3a6cabcb78de299fd79bededc106dbd18
+
+Scope
+The file uses the current schema twice. This does not exercise an older production schema or background delivery.
