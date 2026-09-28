@@ -20,6 +20,9 @@ def check(files):
         if (row.get("com.apple.developer.icloud-container-identifiers") != ["iCloud.com.example.Rung"]
                 or row.get("com.apple.developer.icloud-services") != ["CloudKit"]):
             raise ValueError("cloud access")
+        environment = row.get("com.apple.developer.icloud-container-environment")
+        if environment != ("Development" if name.endswith("-macOS") else None):
+            raise ValueError("unexpected environment")
 
 if __name__ == "__main__":
     check(load())

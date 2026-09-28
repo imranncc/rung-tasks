@@ -1,0 +1,17 @@
+Keep the Mac widget on the development container
+
+Decision file    ../checks/162-environment.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+46 Python tests passed
+python3 -B tools/target_check.py
+Example configuration matched
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+tools/target_check.py    1ef54f526a03cd572cf5201de7b084ba61c9fb80f6363c7966041ae166542a21
+tools/test_targets.py    a114072e8ca4b33b5c9699cedc4ad519fa14d3f62f0fba2ef99fc16b9d3b4f24
+
+Scope
+The test mutates the parsed dictionary in memory. Review generated bundles and signed entitlements separately.

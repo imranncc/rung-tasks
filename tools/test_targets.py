@@ -16,3 +16,8 @@ class TargetTests(unittest.TestCase):
         self.files["RungShare.entitlements"].pop("com.apple.developer.icloud-services")
         with self.assertRaises(ValueError):
             check(self.files)
+
+    def test_environment(self):
+        self.files["RungWidget-macOS.entitlements"]["com.apple.developer.icloud-container-environment"] = "Production"
+        with self.assertRaises(ValueError):
+            check(self.files)
