@@ -172,3 +172,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Check both defaults scopes in the privacy manifest](168-defaults.md) · [Evidence](../evidence/168.txt)
 - [Explain partial imports and uncertain save receipts](169-contract.md) · [Evidence](../evidence/169.txt)
 - [Run every replay control and distinguish counts from flags](170-catalog.md) · [Evidence](../evidence/170.txt)
+- [Walk through a failed receipt and an explicit undo](171-walkthrough.md) · [Evidence](../evidence/171.txt)

@@ -1,0 +1,18 @@
+Walk through a failed receipt and an explicit undo
+
+Decision file    ../checks/171-walkthrough.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+55 Python tests passed
+python3 -B tools/review.py
+37 traces and 102 controls passed
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+docs/adr/005-witness.md    2231c8578343c677b0c2802aeecbc8403b3cba73c8f8e510d190d16210fff605
+runbooks/replay.md    fcd66c5b0adac9ae7b290a31ad16ea953e78daa61f1f0cad4e6d1db61aac8820
+README.md    01f6f9d54ae788c931e2a7197549e6dd6c80973045cb252823f8c55156b41cf8
+
+Scope
+Inspect the peer separately on authorized hardware before drawing any delivery conclusion.

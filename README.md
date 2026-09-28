@@ -61,4 +61,15 @@ The fixture creates three rows. Two carry the same identifier and disagree about
 
 Use the [recovery guide](runbooks/recovery.md) for an uncertain export and the [surface walkthrough](runbooks/surfaces.md) to compare the list, widget and share extension. Neither requires a live account for its package checks.
 
+## Reproduce a blocked completion offline
+
+    python3 -B tools/replay.py examples/traces/undo.json
+    python3 -B tools/review.py
+    python3 -B tools/target_check.py
+    python3 -B -m unittest discover -s tools -v
+
+Expect `verified` for the fictional undo. Follow the [trace guide](runbooks/replay.md) to break the receipt and inspect the failure. The [decision record](docs/adr/005-witness.md) explains why both fields matter. Run the configuration check on the untouched example before customizing identifiers. It reads source plists and cannot validate a signed archive.
+
+For a Swift comparison run `swift test --jobs 4 --no-parallel --filter quietDevicePair`. The test moves values explicitly between two local stores. Neither exercise contacts iCloud.
+
 [Browse individual decisions and recorded checks](docs/checks/README.md)
