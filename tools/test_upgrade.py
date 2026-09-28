@@ -29,3 +29,24 @@ class UpgradeChecks(unittest.TestCase):
         self.row["tester"] = "fictional"
         with self.assertRaises(ValueError):
             assess(self.row)
+
+    def test_store_fallback(self):
+        self.row["after"]["scope"] = "fallback"
+        self.assertEqual(assess(self.row), "stop-store-scope")
+
+    def test_completion_stamp_lost(self):
+        self.row["after"]["rows"][0]["stamp"] = 0
+        self.assertEqual(assess(self.row), "stop-store-drift")
+
+    def test_duplicate_owner(self):
+        rows = self.row["after"]["rows"]
+        rows.append(rows[0])
+        self.assertEqual(assess(self.row), "stop-store-drift")
+
+    def test_stale_reminder(self):
+        self.row["after"]["pending"].append("lens~60")
+        self.assertEqual(assess(self.row), "stop-reminders")
+
+    def test_order_is_irrelevant(self):
+        self.row["after"]["rows"].reverse()
+        self.assertEqual(assess(self.row), "fixture-preserved")

@@ -28,3 +28,5 @@ Store no credential, account ID, signing file, console export or private tester 
 ## Check an upgrade
 
 Run `python3 -B tools/upgrade_check.py examples/upgrade.json`. Use the [fictional upgrade](../examples/upgrade.json) only. The candidate must advance within the same numeric build series. The app, share extension and widget observations must all match the intended install. Change only the observed widget to 41. Expect `stop-build-mismatch` and a nonzero exit. If a target cannot be inspected, stop and record the gap privately. Do not infer installation from assignment.
+
+Before a disposable upgrade, establish the two-row baseline. Lens is done with synthetic timestamp 100. Dome is open with one 60-minute reminder. Preserve the test installation and its data during the upgrade. After launch, check the intended shared store, both unique identities, completion fields and the full pending set. The checker expects these fixed synthetic values and prints `fixture-preserved`. This exercises the comparison only. Keep observations from real devices separate. Stop on fallback, loss or duplicates. Preserve both copies and avoid resets or bulk resend.

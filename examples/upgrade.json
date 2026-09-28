@@ -24,5 +24,22 @@
     "widget": "42",
     "share": "42"
   },
-  "after": null
+  "after": {
+    "scope": "shared",
+    "rows": [
+      {
+        "id": "lens",
+        "done": true,
+        "stamp": 100
+      },
+      {
+        "id": "dome",
+        "done": false,
+        "stamp": 0
+      }
+    ],
+    "pending": [
+      "dome~60"
+    ]
+  }
 }

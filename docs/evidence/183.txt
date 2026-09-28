@@ -1,0 +1,22 @@
+Require preserved completion and reminder state after upgrade
+
+Decision file    ../checks/183-require-preserved-completion-and-reminder-state-after-upgrade.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+64 Python tests passed
+python3 -B tools/upgrade_check.py examples/upgrade.json
+fixture-preserved
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    identical native files
+Native inputs SHA-256    7ee914920e157f20f8992430b3ca37ca633e8945c2d9e8beeaab2be8ac4163c4
+
+Files under review
+examples/upgrade.json    9eab7ea2a9bfb51713015a27b6eb61cd7a16ecc3d79a62aed9a613d835e66b64
+runbooks/testflight.md    4a54c7fa989455919632e22f14ad0e30dc6e29fcb22741b82bb7d688855cf4b2
+tools/test_upgrade.py    b16c6588b98f516b933e99ca61637fa0a6966b964d7c60b35f8c6ed29a108db9
+tools/upgrade_check.py    56f6db76ad0312993f7ab7ea40518687d3b7e9c411883604dfa9413ef22a0472
+
+Scope
+A signed in-place upgrade across actual versions still needs a disposable device and a recovery checkpoint.

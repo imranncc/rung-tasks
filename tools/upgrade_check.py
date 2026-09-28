@@ -25,7 +25,23 @@ def assess(record):
         raise ValueError("check three installed targets")
     if any(observed[k] != candidate[k] for k in observed):
         return "stop-build-mismatch"
-    return "targets-match"
+    state = record["after"]
+    if type(state) is not dict or set(state) != {"scope", "rows", "pending"}:
+        raise ValueError("missing store observation")
+    if state["scope"] != "shared":
+        return "stop-store-scope"
+    rows = state["rows"]
+    if type(rows) is not list or any(type(r) is not dict or set(r) != {"id", "done", "stamp"}
+                                     or type(r["done"]) is not bool or type(r["stamp"]) is not int
+                                     or r["id"] not in ("lens", "dome") for r in rows):
+        raise ValueError("fixture rows")
+    if len(rows) != 2 or {r["id"]: (r["done"], r["stamp"]) for r in rows} != {
+        "lens": (True, 100), "dome": (False, 0)
+    }:
+        return "stop-store-drift"
+    if state["pending"] != ["dome~60"]:
+        return "stop-reminders"
+    return "fixture-preserved"
 
 
 if __name__ == "__main__":
@@ -34,4 +50,4 @@ if __name__ == "__main__":
     except (IndexError, OSError, ValueError, TypeError):
         sys.exit("Invalid fictional upgrade record")
     print(result)
-    sys.exit(0 if result == "targets-match" else 1)
+    sys.exit(0 if result == "fixture-preserved" else 1)
