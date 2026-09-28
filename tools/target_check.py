@@ -23,6 +23,9 @@ def check(files):
         environment = row.get("com.apple.developer.icloud-container-environment")
         if environment != ("Development" if name.endswith("-macOS") else None):
             raise ValueError("unexpected environment")
+        expected = None if name.startswith("RungWidget") else ["$(AppIdentifierPrefix)com.example.Rung"]
+        if row.get("keychain-access-groups") != expected:
+            raise ValueError("credential scope")
 
 if __name__ == "__main__":
     check(load())

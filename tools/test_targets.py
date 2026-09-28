@@ -21,3 +21,8 @@ class TargetTests(unittest.TestCase):
         self.files["RungWidget-macOS.entitlements"]["com.apple.developer.icloud-container-environment"] = "Production"
         with self.assertRaises(ValueError):
             check(self.files)
+
+    def test_keychain(self):
+        self.files["RungWidget.entitlements"]["keychain-access-groups"] = self.files["RungShare.entitlements"]["keychain-access-groups"]
+        with self.assertRaises(ValueError):
+            check(self.files)

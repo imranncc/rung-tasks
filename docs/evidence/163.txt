@@ -1,0 +1,17 @@
+Restrict shared credential access to capture and app targets
+
+Decision file    ../checks/163-keychain.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+47 Python tests passed
+python3 -B tools/target_check.py
+Example configuration matched
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+tools/target_check.py    669a25cc1ff657637638dc87d31a8162de969254f017c055535c2072d3bf93e8
+tools/test_targets.py    b09d7347c1b495e69fb3cc5cd3088031cb450655595fdb00e30280399e3d1c6d
+
+Scope
+The test mutates the parsed dictionary in memory. Review generated bundles and signed entitlements separately.
