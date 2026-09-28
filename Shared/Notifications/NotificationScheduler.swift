@@ -431,10 +431,16 @@ public final class NotificationScheduler {
     /// looked at. Anything awaiting scheduling is included whether or not it has
     /// one yet.
     private func fetchOpenTasks(context: ModelContext) throws -> [TaskItem] {
-        let descriptor = FetchDescriptor<TaskItem>(
-            predicate: #Predicate { $0.isCompleted == false })
-        return try context.fetch(descriptor)
-            .filter { $0.dueDate != nil || $0.awaitsSchedule }
+        try Self.readEligible(in: context)
+    }
+
+    nonisolated static func readEligible(in context: ModelContext) throws -> [TaskItem] {
+        let descriptor = FetchDescriptor<TaskItem>()
+        let tasks = try context.fetch(descriptor)
+        let grouped = Dictionary(grouping: tasks, by: \.uid)
+        return tasks.filter {
+            grouped[$0.uid]?.count == 1 && !$0.isCompleted && ($0.dueDate != nil || $0.awaitsSchedule)
+        }
     }
 
     // MARK: Questions

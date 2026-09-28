@@ -12,5 +12,5 @@ import SQLite3
     let read = try #require(source.range(of: "guard let open = try? fetchOpenTasks(context: context) else { return }"))
     let remove = try #require(source.range(of: "center.removePendingNotificationRequests"))
     #expect(read.upperBound < remove.lowerBound)
-    #expect(source.contains("return try context.fetch(descriptor)"))
+    #expect(source.contains("let tasks = try context.fetch(descriptor)"))
 }

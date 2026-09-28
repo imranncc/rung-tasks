@@ -1,0 +1,20 @@
+Check reminder identities before filtering out closed tasks
+
+Decision file    ../checks/174-check-reminder-identities-before-filtering-out-closed-tasks.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 247 tests in 10 suites passed
+Passed    hiddenAlarmTwin()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    696e818dbbf585c6350cdc0796601fa2ee454abd75c6c11c69771ef140e8cbdf
+
+Files under review
+Shared/Notifications/NotificationScheduler.swift    c5b68dd93a4ad2fef0fdfedd1b4cb14d320646b924bb9021a374d28c2b5f03a2
+Tests/alarmReadGuard.swift    68d4ead589b9295f1e7f483f9aac6759697aacdba5250944b04d4fdd3105d117
+Tests/hiddenAlarmTwin.swift    2bead8f0228c2551c911da64b75b380530306b2962b1d56c67c977e502e8a39c
+
+Scope
+Measure the all-row fetch on large stores. Delivery remains a system check.

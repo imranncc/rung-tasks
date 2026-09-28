@@ -175,3 +175,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Walk through a failed receipt and an explicit undo](171-walkthrough.md) · [Evidence](../evidence/171.txt)
 - [Stop bulk resend before rewriting an ambiguous task set](172-stop-bulk-resend-before-rewriting-an-ambiguous-task-set.md) · [Evidence](../evidence/172.txt)
 - [Restore original edit dates when a resend cannot save](173-restore-original-edit-dates-when-a-resend-cannot-save.md) · [Evidence](../evidence/173.txt)
+- [Check reminder identities before filtering out closed tasks](174-check-reminder-identities-before-filtering-out-closed-tasks.md) · [Evidence](../evidence/174.txt)
