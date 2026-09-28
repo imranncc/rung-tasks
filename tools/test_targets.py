@@ -31,3 +31,8 @@ class TargetTests(unittest.TestCase):
         self.files["RungWidget.entitlements"]["com.apple.developer.usernotifications.time-sensitive"] = True
         with self.assertRaises(ValueError):
             check(self.files)
+
+    def test_route(self):
+        self.files["RungShare-Info.plist"]["NSExtension"]["NSExtensionPointIdentifier"] = "com.apple.widgetkit-extension"
+        with self.assertRaises(ValueError):
+            check(self.files)

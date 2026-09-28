@@ -1,0 +1,17 @@
+Check extension routing before opening the share sheet
+
+Decision file    ../checks/165-route.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+49 Python tests passed
+python3 -B tools/target_check.py
+Example configuration matched
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+tools/target_check.py    59216bf30862881dc39699b0f02086ace62a14cf70c162964465161f20904f47
+tools/test_targets.py    263e11763293fcce804cc49c7a3f17be71b5f0f6fd7150c308d32423d707d907
+
+Scope
+The test mutates the parsed dictionary in memory. Review generated bundles and signed entitlements separately.

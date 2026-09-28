@@ -166,3 +166,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Keep the Mac widget on the development container](162-environment.md) · [Evidence](../evidence/162.txt)
 - [Restrict shared credential access to capture and app targets](163-keychain.md) · [Evidence](../evidence/163.txt)
 - [Limit time-sensitive privileges to notification owners](164-urgency.md) · [Evidence](../evidence/164.txt)
+- [Check extension routing before opening the share sheet](165-route.md) · [Evidence](../evidence/165.txt)

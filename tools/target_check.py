@@ -29,6 +29,12 @@ def check(files):
         urgent = row.get("com.apple.developer.usernotifications.time-sensitive", False)
         if urgent is not (name in ("Rung", "Rung-macOS")):
             raise ValueError("notification privilege")
+    share = files["RungShare-Info.plist"]["NSExtension"]
+    widget = files["RungWidget-Info.plist"]["NSExtension"]
+    if (share.get("NSExtensionPointIdentifier") != "com.apple.share-services"
+            or share.get("NSExtensionPrincipalClass") != "$(PRODUCT_MODULE_NAME).ShareViewController"
+            or widget.get("NSExtensionPointIdentifier") != "com.apple.widgetkit-extension"):
+        raise ValueError("extension route")
 
 if __name__ == "__main__":
     check(load())
