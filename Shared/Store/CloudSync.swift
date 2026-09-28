@@ -187,6 +187,16 @@ public final class CloudSync: ObservableObject {
         return note ?? ""
     }
 
+    static func commitResend(_ tasks: [TaskItem], at stamp: Date, save: () throws -> Void) throws {
+        let previous = tasks.map { $0.modifiedAt }
+        for task in tasks { task.modifiedAt = stamp }
+        do { try save() }
+        catch {
+            for (task, date) in zip(tasks, previous) { task.modifiedAt = date }
+            throw error
+        }
+    }
+
     static func resendBlock(_ tasks: [TaskItem]) -> String? {
         guard !tasks.isEmpty else { return "No local tasks to resend." }
         var seen = Set<String>()
@@ -224,10 +234,8 @@ public final class CloudSync: ObservableObject {
             note = reason
             return reason
         }
-        let stamp = Date.now
-        for task in tasks { task.modifiedAt = stamp }
         do {
-            try context.save()
+            try Self.commitResend(tasks, at: .now) { try context.save() }
         } catch {
             note = "Could not write: \(error.localizedDescription)"
             return note ?? ""

@@ -174,3 +174,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Run every replay control and distinguish counts from flags](170-catalog.md) · [Evidence](../evidence/170.txt)
 - [Walk through a failed receipt and an explicit undo](171-walkthrough.md) · [Evidence](../evidence/171.txt)
 - [Stop bulk resend before rewriting an ambiguous task set](172-stop-bulk-resend-before-rewriting-an-ambiguous-task-set.md) · [Evidence](../evidence/172.txt)
+- [Restore original edit dates when a resend cannot save](173-restore-original-edit-dates-when-a-resend-cannot-save.md) · [Evidence](../evidence/173.txt)

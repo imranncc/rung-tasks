@@ -1,0 +1,19 @@
+Restore original edit dates when a resend cannot save
+
+Decision file    ../checks/173-restore-original-edit-dates-when-a-resend-cannot-save.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 246 tests in 10 suites passed
+Passed    resendRollback()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    14cb8d24b136333c52033b7370ede52ac4424dd2138b9972dc00a382e7578c09
+
+Files under review
+Shared/Store/CloudSync.swift    9532b1fd341cab28b892cecf6b458151a0333a24367b1d5a9fbbb79f9bffb63b
+Tests/resendRollback.swift    9f66447c8fdc350e5b11db7a7500a694a2183e54fd992caf097d477a8e3761b7
+
+Scope
+An injected closure models a thrown save. Disk exhaustion and remote retries require separate checks.
