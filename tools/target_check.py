@@ -26,6 +26,9 @@ def check(files):
         expected = None if name.startswith("RungWidget") else ["$(AppIdentifierPrefix)com.example.Rung"]
         if row.get("keychain-access-groups") != expected:
             raise ValueError("credential scope")
+        urgent = row.get("com.apple.developer.usernotifications.time-sensitive", False)
+        if urgent is not (name in ("Rung", "Rung-macOS")):
+            raise ValueError("notification privilege")
 
 if __name__ == "__main__":
     check(load())

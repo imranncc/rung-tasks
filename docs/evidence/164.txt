@@ -1,0 +1,17 @@
+Limit time-sensitive privileges to notification owners
+
+Decision file    ../checks/164-urgency.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+48 Python tests passed
+python3 -B tools/target_check.py
+Example configuration matched
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+tools/target_check.py    b294227e4cee868763ca2d2e93e96eb83544c008bb540d147a1305897ce0976e
+tools/test_targets.py    23f908ac10f69a4e6481f7c17f0c5e7e89accbfd28b8f378d6740a596e4343a7
+
+Scope
+The test mutates the parsed dictionary in memory. Review generated bundles and signed entitlements separately.

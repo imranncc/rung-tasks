@@ -165,3 +165,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Check cloud container access on each extension](161-container.md) · [Evidence](../evidence/161.txt)
 - [Keep the Mac widget on the development container](162-environment.md) · [Evidence](../evidence/162.txt)
 - [Restrict shared credential access to capture and app targets](163-keychain.md) · [Evidence](../evidence/163.txt)
+- [Limit time-sensitive privileges to notification owners](164-urgency.md) · [Evidence](../evidence/164.txt)

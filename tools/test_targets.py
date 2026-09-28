@@ -26,3 +26,8 @@ class TargetTests(unittest.TestCase):
         self.files["RungWidget.entitlements"]["keychain-access-groups"] = self.files["RungShare.entitlements"]["keychain-access-groups"]
         with self.assertRaises(ValueError):
             check(self.files)
+
+    def test_urgency(self):
+        self.files["RungWidget.entitlements"]["com.apple.developer.usernotifications.time-sensitive"] = True
+        with self.assertRaises(ValueError):
+            check(self.files)
