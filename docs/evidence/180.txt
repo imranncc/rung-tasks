@@ -1,0 +1,20 @@
+Replace raw storage errors with safe share recovery steps
+
+Decision file    ../checks/180-replace-raw-storage-errors-with-safe-share-recovery-steps.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 253 tests in 10 suites passed
+Passed    privateShareError()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    7ee914920e157f20f8992430b3ca37ca633e8945c2d9e8beeaab2be8ac4163c4
+
+Files under review
+Share/ShareRoot.swift    2c85ee3e30ef7206accd8f579baceee4e67bef1a1fe283b6ebf41a2aff399406
+Shared/AI/ShareInput.swift    748c587cc7f1d13c7d38781f78a28f32f3301cf203e4b08a1db1704401b2580d
+Tests/privateShareError.swift    ac104a3e859e15bde94b8e01eff93c1163c963e58ff5f9b17cf91d1c7d7f6d4b
+
+Scope
+Check wrapping and VoiceOver announcements with a long system text size.

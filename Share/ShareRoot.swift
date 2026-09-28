@@ -44,7 +44,7 @@ struct ShareRoot: View {
                 return
             }
             do { container = try RungStore.container() }
-            catch { failure = String(describing: error) }
+            catch { failure = ShareInput.storeFailure(error) }
         }
     }
 }

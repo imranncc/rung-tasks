@@ -7,6 +7,14 @@ enum ShareInput {
         return url.absoluteString
     }
 
+    static func storeFailure(_ error: Error) -> String {
+        let issue = error as NSError
+        if issue.domain == NSCocoaErrorDomain && issue.code == NSFileWriteOutOfSpaceError {
+            return "Storage is full. Free space before trying again."
+        }
+        return "Open the app to check storage, then share again."
+    }
+
     enum Batch { case empty, incomplete, ready }
 
     static func batch(offered: Int, readable: Int) -> Batch {
