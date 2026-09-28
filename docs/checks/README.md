@@ -176,3 +176,4 @@ Each result belongs to the implementation examined at the time. Later decisions 
 - [Stop bulk resend before rewriting an ambiguous task set](172-stop-bulk-resend-before-rewriting-an-ambiguous-task-set.md) · [Evidence](../evidence/172.txt)
 - [Restore original edit dates when a resend cannot save](173-restore-original-edit-dates-when-a-resend-cannot-save.md) · [Evidence](../evidence/173.txt)
 - [Check reminder identities before filtering out closed tasks](174-check-reminder-identities-before-filtering-out-closed-tasks.md) · [Evidence](../evidence/174.txt)
+- [Expire the previous occurrence against its own reminder offset](175-expire-the-previous-occurrence-against-its-own-reminder-offset.md) · [Evidence](../evidence/175.txt)

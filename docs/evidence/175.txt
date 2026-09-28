@@ -1,0 +1,19 @@
+Expire the previous occurrence against its own reminder offset
+
+Decision file    ../checks/175-expire-the-previous-occurrence-against-its-own-reminder-offset.md
+
+Checks on the implementation before review notes
+swift test --jobs 4 --no-parallel
+Test run with 248 tests in 10 suites passed
+Passed    overlapDelivery()
+
+Unsigned Debug builds passed for generic macOS and iOS.
+Basis    direct
+Native inputs SHA-256    2f6125ba68d9707082330acd32d3d487f1dc9361fe0d1aeb5ffc412fcec95933
+
+Files under review
+Shared/Notifications/NotificationScheduler.swift    22ca298cce8a0cc6da02416f1ce0cb44d8aee1e960be5c4a495b730f291567e6
+Tests/overlapDelivery.swift    aa9792a6f8be2b65f167dd43cf038b2911cfc47aa9f2f3fb7f2c945d458f5c51
+
+Scope
+Check real delayed notification timestamps on a signed device.
