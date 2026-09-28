@@ -36,3 +36,8 @@ class TargetTests(unittest.TestCase):
         self.files["RungShare-Info.plist"]["NSExtension"]["NSExtensionPointIdentifier"] = "com.apple.widgetkit-extension"
         with self.assertRaises(ValueError):
             check(self.files)
+
+    def test_offers(self):
+        self.files["RungShare-Info.plist"]["NSExtension"]["NSExtensionAttributes"]["NSExtensionActivationRule"]["NSExtensionActivationSupportsImageWithMaxCount"] = 9
+        with self.assertRaises(ValueError):
+            check(self.files)

@@ -1,0 +1,17 @@
+Bound share offers before loading attachments
+
+Decision file    ../checks/166-offers.md
+
+Checks on the implementation before review notes
+python3 -B -m unittest discover -s tools -v
+50 Python tests passed
+python3 -B tools/target_check.py
+Example configuration matched
+Native files unchanged from the unsigned Mac and iOS build.
+
+Files under review
+tools/target_check.py    3428c6b252ada9864b089b9443d2348b4578bef2b708ade6e02f71543c836c6f
+tools/test_targets.py    83e5f5c87ba8d8ea92328077e089347c1f392526f2424934c716d17635ff9360
+
+Scope
+The test mutates the parsed dictionary in memory. Review generated bundles and signed entitlements separately.

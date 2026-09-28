@@ -35,6 +35,11 @@ def check(files):
             or share.get("NSExtensionPrincipalClass") != "$(PRODUCT_MODULE_NAME).ShareViewController"
             or widget.get("NSExtensionPointIdentifier") != "com.apple.widgetkit-extension"):
         raise ValueError("extension route")
+    rule = share["NSExtensionAttributes"]["NSExtensionActivationRule"]
+    expected = {"ImageWithMaxCount": 8, "FileWithMaxCount": 4, "Text": True, "WebURLWithMaxCount": 1}
+    keys = {"NSExtensionActivationSupports" + k: v for k, v in expected.items()}
+    if rule != keys or any(type(rule[k]) is not type(v) for k, v in keys.items()):
+        raise ValueError("activation rule")
 
 if __name__ == "__main__":
     check(load())
